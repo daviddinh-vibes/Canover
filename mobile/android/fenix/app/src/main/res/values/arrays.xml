@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<resources>
+    <string name="total_protection">total-protection</string>
+    <string name="social">social</string>
+    <string name="unvisited">unvisited</string>
+    <string name="third_party">third-party</string>
+    <string name="all">all</string>
+    <string name="private_string">private</string>
+
+    <string-array name="cookies_options_entries">
+        <item>@string/preference_enhanced_tracking_protection_custom_cookies_5</item>
+        <item>@string/preference_enhanced_tracking_protection_custom_cookies_1</item>
+        <item>@string/preference_enhanced_tracking_protection_custom_cookies_2</item>
+        <item>@string/preference_enhanced_tracking_protection_custom_cookies_3</item>
+        <item>@string/preference_enhanced_tracking_protection_custom_cookies_4</item>
+    </string-array>
+
+    <string-array name="cookies_options_entry_values">
+        <item>@string/total_protection</item>
+        <item>@string/social</item>
+        <item>@string/unvisited</item>
+        <item>@string/third_party</item>
+        <item>@string/all</item>
+    </string-array>
+
+    <string-array name="tracking_content_options_entries">
+        <item>@string/preference_enhanced_tracking_protection_custom_tracking_content_1</item>
+        <item>@string/preference_enhanced_tracking_protection_custom_tracking_content_2</item>
+    </string-array>
+
+    <string-array name="tracking_content_options_entry_values">
+        <item>@string/all</item>
+        <item>@string/private_string</item>
+    </string-array>
+
+    <string-array name="suspected_fingerprinters_entry_values">
+        <item>@string/all</item>
+        <item>@string/private_string</item>
+    </string-array>
+
+    <array name="collection_icon_colors">
+        <item>@color/fx_mobile_icon_color_accent_violet</item>
+        <item>@color/fx_mobile_icon_color_accent_blue</item>
+        <item>@color/fx_mobile_icon_color_accent_pink</item>
+        <item>@color/fx_mobile_icon_color_accent_green</item>
+        <item>@color/fx_mobile_icon_color_accent_yellow</item>
+    </array>
+
+    <string-array name="accent_color_names">
+        <item>@string/accent_color_orange</item>
+        <item>@string/accent_color_violet</item>
+        <item>@string/accent_color_blue</item>
+        <item>@string/accent_color_green</item>
+        <item>@string/accent_color_cyan</item>
+        <item>@string/accent_color_pink</item>
+        <item>@string/accent_color_red</item>
+        <item>@string/accent_color_velvet</item>
+        <item>@string/accent_color_yellow</item>
+    </string-array>
+
+    <string-array name="accent_color_values">
+        <item>orange</item>
+        <item>violet</item>
+        <item>blue</item>
+        <item>green</item>
+        <item>cyan</item>
+        <item>pink</item>
+        <item>red</item>
+        <item>velvet</item>
+        <item>yellow</item>
+    </string-array>
+
+    <string-array name="app_lock_timeout_names">
+        <item>@string/app_lock_timeout_1_minute</item>
+        <item>@string/app_lock_timeout_2_minutes</item>
+        <item>@string/app_lock_timeout_5_minutes</item>
+        <item>@string/app_lock_timeout_10_minutes</item>
+    </string-array>
+
+    <string-array name="app_lock_timeout_values">
+        <item>1</item>
+        <item>2</item>
+        <item>5</item>
+        <item>10</item>
+    </string-array>
+
+    <string-array name="history_retention_names">
+        <item>@string/history_retention_7_days</item>
+        <item>@string/history_retention_30_days</item>
+        <item>@string/history_retention_90_days</item>
+        <item>@string/history_retention_forever</item>
+    </string-array>
+
+    <string-array name="history_retention_values">
+        <item>7</item>
+        <item>30</item>
+        <item>90</item>
+        <item>0</item>
+    </string-array>
+</resources>

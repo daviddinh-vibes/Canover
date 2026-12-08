@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/pin_setup_instructions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="20dp"
+        android:gravity="center"
+        android:text="@string/app_lock_setup_enter"
+        android:textSize="17sp" />
+
+    <!-- match_parent so the pad grows to the largest size that fits; it keeps its aspect ratio
+         and shrinks itself when the height is constrained (landscape). -->
+    <org.mozilla.fenix.settings.biometric.PinKeypadView
+        android:id="@+id/pin_setup_keypad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</LinearLayout>

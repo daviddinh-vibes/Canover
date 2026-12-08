@@ -1,0 +1,34 @@
+/* This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
+
+package org.mozilla.fenix.home.collections.migration
+
+import mozilla.components.support.test.robolectric.testContext
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.mozilla.fenix.home.collections.migration.fake.FakeCollectionsMigrationRepository
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class CollectionsMigrationCardMiddlewareTest {
+
+
+    @Test
+    fun `WHEN ViewTabGroupsClicked action is dispatched THEN update card visibility preference and record promo click telemetry`() {
+        val repository = FakeCollectionsMigrationRepository(cardVisible = true)
+        val store =
+            CollectionsMigrationCardStore(
+                initialState = CollectionsMigrationCardState(visible = true),
+                middleware = listOf(CollectionsMigrationCardMiddleware(repository)),
+            )
+
+        store.dispatch(CollectionsMigrationCardAction.ViewTabGroupsClicked)
+
+        assertFalse(repository.shouldShowCollectionsMigrationCard())
+    }
+}

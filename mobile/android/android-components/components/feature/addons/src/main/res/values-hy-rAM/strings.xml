@@ -1,0 +1,417 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources xmlns:tools="http://schemas.android.com/tools">
+  
+  <string name="mozac_feature_addons_permissions_one_site_description">Մատչել Ձեր տվյալներին՝ %1$s-ի համար</string>
+  
+  <string name="mozac_feature_addons_permissions_sites_in_domain_description">Մատչել Ձեր տվյալներին՝ %1$s տիրույթում կայքերի համար</string>
+  
+  <string name="mozac_feature_addons_permissions_one_extra_site_description_2">Մատչել ձեր տվյալներին այլ կայքում</string>
+  
+  <string name="mozac_feature_addons_permissions_extra_sites_description_2">Մատչել ձեր տվյալներին այլ կայքերում</string>
+  
+  <string name="mozac_feature_addons_permissions_one_extra_domain_description_2">Մատչել ձեր տվյալներին այլ տիրույթում</string>
+  
+  <string name="mozac_feature_addons_permissions_extra_domains_description_plural_2">Մատչել ձեր տվյալներին այլ տիրույթներում</string>
+  <plurals name="mozac_feature_addons_permissions_all_domain_count_description_2">
+    
+    <item quantity="one">Մատչեք ձեր տվյալներին %1$d տիրույթի կայքերի համար</item>
+    <item quantity="other">Մատչեք ձեր տվյալներին %1$d տիրույթի կայքերի համար</item>
+  </plurals>
+  
+  <string name="mozac_feature_addons_permissions_content_description_item">%1$s, %2$d՝ %3$d-ից</string>
+  
+  <string name="mozac_feature_addons_permissions_privacy_description">Կարդալ և փոփոխել գաղտնիության կարգավորումները</string>
+  
+  <string name="mozac_feature_addons_permissions_all_urls_description">Մատչել Ձեր տվյալներին՝ բոլոր կայքերի համար</string>
+  
+  <string name="mozac_feature_addons_permissions_tabs_description">Մատչել դիտարկիչի ներդիրներին</string>
+  
+  <string name="mozac_feature_addons_permissions_web_navigation_description">Մատչել դիտարկիչի գործունեությունը՝ նավարկման ընթացքում</string>
+  
+  <string name="mozac_feature_addons_permissions_bookmarks_description">Կարդացեք և փոփոխեք էջանիշերը</string>
+  
+  <string name="mozac_feature_addons_permissions_browser_setting_description">Կարդացեք և փոփոխեք դիտարկիչի կարգավորումները</string>
+  
+  <string name="mozac_feature_addons_permissions_browser_data_description">Մաքրել վերջին դիտարկումները, թխուկները և նման տվյալներ</string>
+  
+  <string name="mozac_feature_addons_permissions_clipboard_read_description">Ստանալ տվյալը սեղմատախտակից</string>
+  
+  <string name="mozac_feature_addons_permissions_clipboard_write_description">Ներածել տվյալը սեղմատախտակ</string>
+  
+  <string name="mozac_feature_addons_permissions_declarative_net_request_description">Արգելափակել բովանդակությունը ցանկացած էջում</string>
+  
+  <string name="mozac_feature_addons_permissions_declarative_net_request_feedback_description">Կարդալ դիտարկումների պատմությունը</string>
+  
+  <string name="mozac_feature_addons_permissions_downloads_description">Ներբեռնեք ֆայլեր և կարդացեք ու փոփոխեք դիտարկիչի ներբեռնումների պատմությունը</string>
+  
+  <string name="mozac_feature_addons_permissions_downloads_open_description">Բացեք ձեր սարքում ներբեռնված ֆայլերը</string>
+  
+  <string name="mozac_feature_addons_permissions_find_description">Կարդալ բոլոր բաց ներդիրների գրվածքը</string>
+  
+  <string name="mozac_feature_addons_permissions_geolocation_description">Տեղադրության մատչում</string>
+  
+  <string name="mozac_feature_addons_permissions_history_description">Դիտարկումների պատմության մատչում</string>
+  
+  <string name="mozac_feature_addons_permissions_management_description">Հետևել ընդլայնման օգտագործմանը և կառավարել ոճերը</string>
+  
+  <string name="mozac_feature_addons_permissions_native_messaging_description">Հաղորդագրությունների փոխանակում այլ հավելվածների հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_notifications_description">Ցուցադրել ծանուցումները</string>
+  
+  <string name="mozac_feature_addons_permissions_pkcs11_description">Տրամադրել գաղտնագրման իսկորոշման ծառայություններ</string>
+  
+  <string name="mozac_feature_addons_permissions_proxy_description">Կառավարել դիտարկիչի պրոքսի կարգավորումները</string>
+  
+  <string name="mozac_feature_addons_permissions_sessions_description">Մատչել վերջերս փակված ներդիրներին</string>
+  
+  <string name="mozac_feature_addons_permissions_tab_hide_description">Թաքցնել և ցուցադրել դիտարկիչի ներդիրները</string>
+  
+  <string name="mozac_feature_addons_permissions_top_sites_description">Մատչել դիտարկիչի պատմությունը</string>
+  
+  <string name="mozac_feature_addons_permissions_trial_ml_description">Ներբեռնեք և գործարկեք AI մոդելները ձեր սարքում</string>
+  
+  <string name="mozac_feature_addons_permissions_user_scripts_description">Թույլ տվեք չստուգված երրորդ կողմի սկրիպտներին մատչել ձեր տվյալները</string>
+  
+  <string name="mozac_feature_addons_permissions_devtools_description">Երկարաձգել մշակողի գործիքները՝ մատչելու համար ձեր տվյալները բաց ներդիրներում</string>
+  
+  <string name="mozac_feature_addons_permissions_privacy_description_for_update">Կարդալ և փոփոխել գաղտնիության կարգավորումները:</string>
+  
+  <string name="mozac_feature_addons_permissions_all_urls_description_for_update">Մատչել ձեր տվյալներին բոլոր կայքերի համար:</string>
+  
+  <string name="mozac_feature_addons_permissions_tabs_description_for_update">Մատչել դիտարկիչի ներդիրները:</string>
+  
+  <string name="mozac_feature_addons_permissions_web_navigation_description_for_update">Մատչել դիտարկիչի ակտիվությանը նավիգացիայի ժամանակ:</string>
+  
+  <string name="mozac_feature_addons_permissions_bookmarks_description_for_update">Կարդալ և փոփոխել էջանիշերը:</string>
+  
+  <string name="mozac_feature_addons_permissions_browser_settings_description_for_update">Կարդալ և փոփոխել կարգավորումները:</string>
+  
+  <string name="mozac_feature_addons_permissions_browsing_data_description_for_update">Մաքրել դիտարկման վերջին պատմությունը և հարակից տվյալները:</string>
+  
+  <string name="mozac_feature_addons_permissions_clipboard_read_description_for_update">Ստանալ տվյալները սեղմնատախտակ:</string>
+  
+  <string name="mozac_feature_addons_permissions_clipboard_write_description_for_update">Ներածել տվյալները սեղմնատախտակ:</string>
+  
+  <string name="mozac_feature_addons_permissions_declarative_net_request_description_for_update">Արգելափակել բովանդակությունը ցանկացած էջում:</string>
+  
+  <string name="mozac_feature_addons_permissions_declarative_net_request_feedback_description_for_update">Կարդալ դիտարկումների պատմությունը:</string>
+  
+  <string name="mozac_feature_addons_permissions_downloads_description_for_update">Ներբեռնել ֆայլերը և կարդալ ու փոփոխել դիտարկիչի ներբեռնումների պատմությունը:</string>
+  
+  <string name="mozac_feature_addons_permissions_downloads_open_description_for_update">Բացել ձեր սարքում ներբեռնված ֆայլերը:</string>
+  
+  <string name="mozac_feature_addons_permissions_find_description_for_update">Կարդալ բոլոր բաց ներդիրների գրվածքները:</string>
+  
+  <string name="mozac_feature_addons_permissions_geolocation_description_for_update">Մատչել ձեր տեղադրությունը:</string>
+  
+  <string name="mozac_feature_addons_permissions_history_description_for_update">Մատչել դիտարկումների պատմությանը:</string>
+  
+  <string name="mozac_feature_addons_permissions_management_description_for_update">Հետևել ընդլայնման օգտագործմանը և կառավարել ոճերը:</string>
+  
+  <string name="mozac_feature_addons_permissions_native_messaging_description_for_update">Հաղորդագրությունների փոխանակում հավելվածների միջև այս հավելվածից դուրս:</string>
+  
+  <string name="mozac_feature_addons_permissions_notifications_description_for_update">Ցուցադրել ծանուցումները:</string>
+  
+  <string name="mozac_feature_addons_permissions_pkcs11_description_for_update">Տրամադրել գաղտնագրման իսկորոշման ծառայություններ:</string>
+  
+  <string name="mozac_feature_addons_permissions_proxy_description_for_update">Կառավարել դիտարկիչի պրոքսի կարգավորումները:</string>
+  
+  <string name="mozac_feature_addons_permissions_sessions_description_for_update">Վերջերս փակված ներդիրների մատչում:</string>
+  
+  <string name="mozac_feature_addons_permissions_tab_hide_description_for_update">Թաքցնել և ցուցադրել դիտարկիչի ներդիրները:</string>
+  
+  <string name="mozac_feature_addons_permissions_top_sites_description_for_update">Մատչել դիտարկումների պատմությանը:</string>
+  
+  <string name="mozac_feature_addons_permissions_trial_ml_description_for_update">Ներբեռնել և գործարկել ԱԲ մոդելները ձեր սարքում:</string>
+  
+  <string name="mozac_feature_addons_permissions_user_scripts_description_for_update">Թույլատրել չստուգված երրորդ կողմի սկրիպտներին մատչել ձեր տվյալները։</string>
+  
+  <string name="mozac_feature_addons_permissions_devtools_description_for_update">Երկարաձգեք մշակողի գործիքները՝ մատչելու ձեր տվյալները բաց ներդիրներում:</string>
+  
+  <string name="mozac_feature_addons_permissions_one_site_description_for_update">Մատչել ձեր տվյալներին %1$s-ում:</string>
+  
+  <string name="mozac_feature_addons_permissions_sites_in_domain_description_for_update">Մատչել ձեր տվյալներին %1$s տիրույթի կայքերի համար:</string>
+  
+  <string name="mozac_feature_addons_permissions_one_extra_domain_description_for_update">Մատչել ձեր տվյալներին այլ տիրույթում:</string>
+  
+  <string name="mozac_feature_addons_permissions_extra_domains_description_plural_for_update">Մատչել ձեր տվյալներին այլ տիրույթներում:</string>
+  
+  <string name="mozac_feature_addons_permissions_one_extra_site_description_for_update">Մատչել ձեր տվյալներին այլ կայքում:</string>
+  
+  <string name="mozac_feature_addons_permissions_extra_sites_description_for_update">Մատչել ձեր տվյալներին այլ կայքերում:</string>
+  
+  <string name="mozac_feature_addons_permissions_user_scripts_extra_warning">Չստուգված սկրիպտները կարող են անվտանգության և գաղտնիության վտանգներ առաջացնել: Աշխատեցրեք սկրիպտներ միայն ընդլայնումներից կամ աղբյուրներից, որոնց վստահում եք:</string>
+  
+  <string name="mozac_feature_addons_permissions_required_data_collection_description_2">Մշակողը նշում է, որ այս ընդլայնումը հավաքում է՝ %1$s:</string>
+  
+  <string name="mozac_feature_addons_permissions_none_required_data_collection_description">Մշակողը նշում է, որ այս ընդլայնումը տվյալների հավաքագրում չի պահանջում։</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_optional_description">Մշակողը նշում է, որ այս ընդլայնումը հավաքում է՝ %1$s:</string>
+  
+  <string name="mozac_feature_addons_permissions_show_all_sites">Ցուցադրել բոլոր կայքերը</string>
+  
+  <string name="mozac_feature_addons_permissions_show_fewer_sites">Ցուցադրել ավելի քիչ կայքեր</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_authenticationInfo_short_description">Իսկորոշման տեղեկություններ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_bookmarksInfo_short_description">Էջանիշեր</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_browsingActivity_short_description">դիտարկման ակտիվություն</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_financialAndPaymentInfo_short_description">ֆինանսական և վճարային տեղեկություններ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_healthInfo_short_description">առողջական տեղեկություններ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_locationInfo_short_description">տեղադրություն</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_personalCommunications_short_description">անձնական հաղորդակցություններ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_personallyIdentifyingInfo_short_description">անձնապես նույնականացված տեղեկություններ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_searchTerms_short_description">որոնման պայմաններ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_technicalAndInteraction_short_description">տեխնիկական և փոխազդեցության տվյալներ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_websiteActivity_short_description">կայքի գործունեություն</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_websiteContent_short_description">կայքի բովանդակություն</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_authenticationInfo_long_description">Համօգտագործել իսկորոշման տեղեկություններն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_bookmarksInfo_long_description">Համօգտագործել էջանիշերի տեղեկություներն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_browsingActivity_long_description">Համօգատգործել դիտարկիչի ակտիվությունն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_financialAndPaymentInfo_long_description">Համօգատգործել ֆինանսկական և վճարման տեղեկություններն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_healthInfo_long_description">Համօգատգործել առողջության տեղեկություններն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_locationInfo_long_description">Համօգատգործել տեղադրության տեղեկություններն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_personalCommunications_long_description">Համօգատգործել անձնական հաղորդակցումներն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_personallyIdentifyingInfo_long_description">Համօգատգործել անձնական նույնականացման տեղեկություններն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_searchTerms_long_description">Համօգատգործել որոնման տերմիններն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_technicalAndInteraction_long_description">Համօգտագործել տեխնիկական և փոխազդման տվյալներն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_websiteActivity_long_description">Համօգտագործել կայքի ակտիվությունն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_data_collection_websiteContent_long_description">Համօգտագործել կայքի բովանդակությունն ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_version">Տարբերակ</string>
+  
+  <string name="mozac_feature_addons_author">Հեղինակ</string>
+  
+  <string name="mozac_feature_addons_last_updated">Վերջին թարմացումը</string>
+  
+  <string name="mozac_feature_addons_home_page">Տնէջ</string>
+  
+  <string name="mozac_feature_addons_learn_more">Իմանալ ավելին թույլտվությունների մասին</string>
+  
+  <string name="mozac_feature_addons_rating">Վարկանիշ</string>
+  
+  <string name="mozac_feature_addons_more_info_link_2">Ավելին այս ընդլայնման մասին</string>
+  
+  <string name="mozac_feature_addons_settings">Կարգավորումներ</string>
+  
+  <string name="mozac_feature_addons_settings_on">Միաց.</string>
+  
+  <string name="mozac_feature_addons_settings_allow_in_private_browsing_2">Թույլատրել ընդլայնման աշխատանքը գաղտնի դիտարկմամբ</string>
+  
+  <string name="mozac_feature_addons_settings_run_in_private_browsing">Աշխատեցնել գաղտնի դիտարկմամբ</string>
+  
+  <string name="mozac_feature_addons_not_allowed_in_private_browsing">Թույլատրված չէ գաղտնի պատուհաններում</string>
+  
+  <string name="mozac_feature_addons_enabled">Միացված</string>
+  
+  <string name="mozac_feature_addons_installed_section">Տեղադրված</string>
+  
+  <string name="mozac_feature_addons_recommended_section">Խորհուրդ տրված</string>
+  
+  <string name="mozac_feature_addons_unsupported_section">Դեռ չի աջակցվում</string>
+  
+  <string name="mozac_feature_addons_unavailable_section">Դեռ մատչելի չէ</string>
+  
+  <string name="mozac_feature_addons_disabled_section">Անջատված է</string>
+  
+  <string name="mozac_feature_addons_details">Մանրամասներ</string>
+  
+  <string name="mozac_feature_addons_permissions">Թույլտվություններ</string>
+  
+  <string name="mozac_feature_addons_remove">Հեռացնել</string>
+  
+  <string name="mozac_feature_addons_report">Հաղորդել</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_title_2">Հավելել %1$s-ը</string>
+  
+  <string name="mozac_feature_addons_optional_permissions_with_data_collection_dialog_title">%1$s-ը պահանջում է լրացուցիչ կարգավորումներ</string>
+  
+  <string name="mozac_feature_addons_optional_permissions_with_data_collection_only_dialog_title">%1$s-ը պահանջում է լրացուցիչ տվյալների հավաքագրում</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_heading_required_permissions">Պահանջվող թույլտվություններ՝</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_heading_required_data_collection">Պահանջվող տվյալների հավաքում՝</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_heading_optional_settings">Լրացուցիչ կարգավորումներ՝</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_heading_optional_permissions">Նոր թույլտվություններ՝</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_heading_optional_data_collection">Նոր տվյալների հավաքագրում`</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_add">Ավելացնել</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_allow">Թույլատրել</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_deny">Արգելել</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_learn_more">Իմանալ ավելին</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_technical_and_interaction_data">Կիսվեք տեխնիկական և փոխազդեցության տվյալներով ընդլայնման մշակողի հետ</string>
+  
+  <string name="mozac_feature_addons_permissions_dialog_cancel">Չեղարկել</string>
+  
+  <string name="mozac_feature_addons_install_addon_content_description_2">Տեղադրել %1$s-ը</string>
+  
+  <string name="mozac_feature_addons_install_addon_dialog_cancel">Չեղարկել</string>
+  
+  <string name="mozac_feature_addons_update_requires_new_settings">%1$s-ը թարմացնելու համար անհրաժեշտ են նոր կարգավորումներ։</string>
+  
+  <string name="mozac_feature_addons_update_requires_new_settings_this_extension">Այս ընդլայնումը թարմացնելու համար անհրաժեշտ են նոր կարգավորումներ։</string>
+  
+  <string name="mozac_feature_addons_update_review_changes_button">Վերանայել փոփոխությունները</string>
+  
+  <string name="mozac_feature_addons_updater_permissions_dialog_title">%1$s-ը թարմացնելու համար անհրաժեշտ են նոր կարգավորումներ</string>
+  
+  <string name="mozac_feature_addons_updater_permissions_dialog_description">Չեղարկեք՝ ձեր ընթացիկ տարբերակը և կարգավորումները պահպանելու համար, կամ թարմացրեք՝ նոր տարբերակը ստանալու և փոփոխությունները հաստատելու համար։</string>
+  
+  <string name="mozac_feature_addons_updater_permissions_dialog_update_button">Թարմացնել</string>
+  
+  <string name="mozac_feature_addons_updater_permissions_dialog_cancel_button">Չեղարկել</string>
+  
+  <string name="mozac_feature_addons_user_rating_count_2">Կարծիքներ. %1$s</string>
+  
+  <string name="mozac_feature_addons_rating_content_description_2">Վարկանիշ՝ %1$.02f-ը 5-ից</string>
+  
+  <string name="mozac_feature_addons_addons">Հավելումներ</string>
+  
+  <string name="mozac_feature_addons_addons_manager">Հավելումների կառավարիչ</string>
+  
+  <string name="mozac_feature_extensions_manager_notification_title_text">Ընդլայնումները ժամանակավորապես անջատված են</string>
+  
+  <string name="mozac_feature_extensions_manager_notification_content_text">Մեկ կամ ավելի ընդլայնումներ դադարեցին աշխատել՝ դարձնելով Ձեր համակարգն անկայուն:</string>
+  
+  <string name="mozac_feature_extensions_manager_notification_restart_button">Վերամեկնարկել ընդլայնումները</string>
+  
+  <string name="mozac_feature_addons_find_more_extensions_button_text">Գտնել ավելի շատ ընդլայնումներ</string>
+  
+  <string name="mozac_feature_addons_updater_notification_update_button">Թարմացում</string>
+  
+  <string name="mozac_feature_addons_updater_notification_cancel_button">Չեղարկել</string>
+  
+  <string name="mozac_feature_addons_updater_notification_title_2">%1$s-ը թարմացում ունի</string>
+  
+  <string name="mozac_feature_addons_updater_notification_short_intro">Չեղարկել՝ ձեր ընթացիկ տարբերակը և կարգավորումները պահելու համար։</string>
+  
+  <string name="mozac_feature_addons_updater_notification_heading_permissions">Նոր պահանջվող թույլտվություններ՝ %1$s</string>
+  
+  <string name="mozac_feature_addons_updater_notification_heading_data_collection_permissions">Նոր պարտադիր տվյալների հավաքագրում. Մշակողը նշում է, որ ընդլայնումը կհավաքի՝ %1$s:</string>
+  
+  <string name="mozac_feature_addons_updater_notification_channel_2">Ընդլայնման թարմացումներ</string>
+  
+  <string name="mozac_feature_addons_supported_checker_notification_channel" tools:ignore="UnusedResources">Աջակցվող հավելումների ստուգում</string>
+  
+  <string name="mozac_feature_addons_supported_checker_notification_title" tools:ignore="UnusedResources">Նոր հավելում է մատչելի</string>
+  
+  <string name="mozac_feature_addons_supported_checker_notification_title_plural" tools:ignore="UnusedResources">Նոր հավելում է մատչելի</string>
+  
+  <string name="mozac_feature_addons_supported_checker_notification_content_one">Ավելացնել %1$s-ը %2$s-ում</string>
+  
+  <string name="mozac_feature_addons_supported_checker_notification_content_two">Ավելացնել %1$s-ը և %2$s-ը %3$s-ում</string>
+  
+  <string name="mozac_feature_addons_supported_checker_notification_content_more_than_two">Ավելացնել ոճը %1$s-ում</string>
+  
+  <string name="mozac_feature_addons_not_yet_supported_caption2">Ներկայումս մենք կառուցում ենք աջակցություն՝ առաջարկվող ընդլայնումների նախնական ընտրության համար:</string>
+  
+  <string name="mozac_extension_install_progress_caption">Ընդլայնման ներբեռնում և ստուգում…</string>
+  
+  <string name="mozac_feature_addons_failed_to_load_extensions">Չհաջողվեց բեռնել ընդլայնումները։ Փորձեք ավելի ուշ։</string>
+  
+  <string name="mozac_feature_addons_failed_to_translate">Թարգմանությունը չի գտնվել ոչ %1$s լեզվի համար, ոչ էլ սկզբնադիր %2$s լեզվի համար</string>
+  
+  <string name="mozac_feature_addons_successfully_installed">%1$s-ը հաջողությամբ տեղադրվեց</string>
+  
+  <string name="mozac_feature_addons_failed_to_install">Չհաջողվեց տեղադրել %1$s-ը</string>
+  
+  <string name="mozac_feature_addons_extension_failed_to_install">Չհաջողվեց տեղադրել այս ընդլայնումը:</string>
+  
+  <string name="mozac_feature_addons_cant_install_extension">Հնարավոր չէ տեղադրել ընդլայնում</string>
+  
+  <string name="mozac_feature_addons_extension_failed_to_install_network_error">Ընդլայնումը հնարավոր չէ ներբեռնել կապի խափանման պատճառով:</string>
+  
+  <string name="mozac_feature_addons_extension_failed_to_install_corrupt_error">Այս ընդլայնումը չի կարող տեղադրվել, քանի որ այն վնասված է:</string>
+  
+  <string name="mozac_feature_addons_extension_failed_to_install_not_signed_error">Այս ընդլայնումը չի կարող տեղադրվել, քանի որ այն ստուգված չէ:</string>
+  
+  <string name="mozac_feature_addons_failed_to_install_incompatible_error">%1$s-ը չի կարող տեղադրվել, քանի որ համատեղելի չէ %2$s %3$s-ի հետ:</string>
+  
+  
+  
+  <string name="mozac_feature_addons_admin_install_only">%1$s-ը չի կարող տեղադրվել, քանի որ այն հնարավոր է տեղադրել, քանի որ այն կարող է տեղադրվել միայն ձեռնարկության քաղաքականություններ օգտագործող կազմակերպության կողմից, որը չի աջակցվում այս հարթակում:</string>
+  
+  <string name="mozac_feature_addons_soft_blocked_2">%1$s-ը սահմանափակված է և չի կարող տեղադրվել %2$s-ի վրա։</string>
+  
+  <string name="mozac_feature_addons_failed_to_enable">Չհաջողվեց միացնել %1$s-ը</string>
+  
+  <string name="mozac_feature_addons_failed_to_disable">Չհաջողվեց անջատել %1$s-ը</string>
+  
+  <string name="mozac_feature_addons_failed_to_uninstall">Չհաջողվեց ապատեղադրել %1$s-ը</string>
+  
+  <string name="mozac_feature_addons_successfully_removed" tools:ignore="UnusedResources">%1$s-ը հաջողությամբ հեռացվեց</string>
+  
+  <string name="mozac_feature_addons_failed_to_remove" tools:ignore="UnusedResources">Չհաջողվեց հեռացնել %1$s-ը</string>
+  
+  <string name="mozac_feature_addons_migrated_from_a_previous_version_label" tools:ignore="UnusedResources">Այս հավելումը տեղափոխվել է %1$s-ի նախորդ տարբերակից</string>
+  
+  <string name="mozac_feature_addons_unsupported_caption_2">1 ընդլայնում</string>
+  
+  <string name="mozac_feature_addons_unsupported_caption_plural_2">%1$s ընդլայնումներ</string>
+  
+  <string name="mozac_feature_addons_unsupported_learn_more">Իմանալ ավելին</string>
+  
+  <string name="mozac_feature_addons_updater_status_successfully_updated">Հաջողությամբ թարմացվեց</string>
+  
+  <string name="mozac_feature_addons_updater_status_no_update_available">Թարմացումներ չկան</string>
+  
+  <string name="mozac_feature_addons_updater_status_error">Սխալ</string>
+  
+  <string name="mozac_feature_addons_updater_dialog_title">Թարմացիչի տեղեկություն</string>
+  
+  <string name="mozac_feature_addons_updater_dialog_last_attempt">Վերջին փորձը.</string>
+  
+  <string name="mozac_feature_addons_updater_dialog_status">Վիճակ.</string>
+  
+  <string name="mozac_feature_addons_installed_dialog_title_2">%1$s-ը հավելվել է</string>
+  
+  <string name="mozac_feature_addons_installed_dialog_description_link_text">ընդլայնման կարգավորումներ</string>
+  
+  <string name="mozac_feature_addons_installed_dialog_description_3">Թարմացրեք թույլտվությունները և տվյալների նախընտրությունները %1$s-ում ցանկացած պահի։</string>
+  
+  <string name="mozac_feature_addons_installed_dialog_okay_button_2">Լավ</string>
+  
+  <string name="mozac_feature_addons_status_learn_more">Իմանալ ավելին</string>
+  
+  <string name="mozac_feature_addons_status_see_details">Տե՛ս մանրամասները</string>
+  
+  
+  
+  
+  
+  <string name="mozac_feature_addons_status_softblocked_re_enabled_2">Այս ընդլայնումը սահմանափակված է։ Դրա օգտագործումը կարող է վտանգավոր լինել։</string>
+  
+  <string name="mozac_feature_addons_status_unsigned">%1$s-ը չէր կարող հաստատվել որպես անվտանգ և անջատվել է:</string>
+  
+  <string name="mozac_feature_addons_status_incompatible">%1$s-ը անհամատեղելի է %2$s-ի ձեր տարբերակի հետ (տարբերակ՝ %3$s) :</string>
+</resources>

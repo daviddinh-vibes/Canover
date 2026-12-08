@@ -1,0 +1,1120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="SplashScreenThemeBase" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="windowSplashScreenBackground">@color/fx_mobile_splashscreen_background</item>
+        <item name="postSplashScreenTheme">@style/NormalTheme</item>
+        <item name="windowSplashScreenAnimationDuration">12000</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="27">default</item>
+    </style>
+
+    <style name="NormalThemeBase" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="preferenceTheme">@style/PreferenceTheme</item>
+        <item name="materialTimePickerTheme">@style/Normal.MaterialTimePicker</item>
+        <item name="materialCalendarTheme">@style/MaterialCalendar</item>
+        <item name="materialSwitchStyle">@style/MaterialSwitchStyle</item>
+        <item name="checkboxStyle">@style/CheckBoxStyle</item>
+        <item name="radioButtonStyle">@style/RadioButtonStyle</item>
+        <!-- Android system styling -->
+        <item name="searchViewStyle">@style/SearchViewStyle</item>
+        <item name="autoCompleteTextViewStyle">@style/AutoCompleteTextViewStyle</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnimationTransition</item>
+        <item name="android:progressBarStyleHorizontal">@style/progressBarStyleHorizontal</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        <item name="android:windowBackground">@color/fx_mobile_surface</item>
+        <item name="android:colorEdgeEffect">@color/accent_normal_theme</item>
+        <item name="android:colorAccent">@color/fx_mobile_on_surface</item>
+        <item name="android:textColorPrimary">@color/state_list_text_color</item>
+        <item name="android:textColorSecondary">@color/secondary_state_list_text_color</item>
+        <item name="materialAlertDialogTheme">@style/BaseDialogStyle</item>
+        <item name="android:windowEnableSplitTouch">false</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="bottomSheetDialogTheme">@style/BottomSheet</item>
+        <item name="android:textColorLink">@color/fx_mobile_tertiary</item>
+
+        <item name="mozacInputLayoutErrorTextColor"
+            tools:ignore="UnusedResources">@color/fx_mobile_error</item>
+        <item name="mozacInputLayoutErrorIconColor"
+            tools:ignore="UnusedResources">@color/fx_mobile_error</item>
+        <item name="mozacLoginSelectHeaderTextStyle" tools:ignore="UnusedResources">@style/SelectPromptHeaderTextStyle</item>
+        <item name="mozacSelectCreditCardHeaderTextStyle" tools:ignore="UnusedResources">@style/SelectPromptHeaderTextStyle</item>
+        <item name="mozacSelectAddressHeaderTextStyle" tools:ignore="UnusedResources">@style/SelectPromptHeaderTextStyle</item>
+
+        <item name="mozacProtectionsDashboardChipBackground" tools:ignore="UnusedResources">@color/protections_dashboard_chip_background</item>
+        <item name="mozacProtectionsDashboardChipText" tools:ignore="UnusedResources">@color/protections_dashboard_chip_text</item>
+        <item name="mozacProtectionsDashboardProgressBar" tools:ignore="UnusedResources">@color/protections_dashboard_progress_bar</item>
+        <item name="mozacProtectionsDashboardGradientStart" tools:ignore="UnusedResources">@color/protections_dashboard_gradient_start</item>
+        <item name="mozacProtectionsDashboardGradientEnd" tools:ignore="UnusedResources">@color/protections_dashboard_gradient_end</item>
+
+        <!-- Material3 -->
+        <item name="colorPrimary">@color/fx_mobile_primary</item>
+        <item name="colorOnPrimary">@color/fx_mobile_on_primary</item>
+        <item name="colorPrimaryContainer">@color/fx_mobile_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/fx_mobile_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/fx_mobile_primary_inverse</item>
+        <item name="colorSecondary">@color/fx_mobile_secondary</item>
+        <item name="colorOnSecondary">@color/fx_mobile_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/fx_mobile_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/fx_mobile_on_secondary_container</item>
+        <item name="colorTertiary">@color/fx_mobile_tertiary</item>
+        <item name="colorOnTertiary">@color/fx_mobile_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/fx_mobile_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/fx_mobile_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/fx_mobile_background</item>
+        <item name="colorOnBackground">@color/fx_mobile_on_background</item>
+        <item name="colorSurface">@color/fx_mobile_surface</item>
+        <item name="colorOnSurface">@color/fx_mobile_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fx_mobile_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fx_mobile_on_surface_variant</item>
+        <item name="colorSurfaceInverse">@color/fx_mobile_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/fx_mobile_on_surface_inverse</item>
+        <item name="colorError">@color/fx_mobile_error</item>
+        <item name="colorOnError">@color/fx_mobile_on_error</item>
+        <item name="colorErrorContainer">@color/fx_mobile_error_container</item>
+        <item name="colorOnErrorContainer">@color/fx_mobile_on_error_container</item>
+        <item name="colorInformation">@color/fx_mobile_information</item>
+        <item name="colorOnInformation">@color/fx_mobile_on_information</item>
+        <item name="colorInformationContainer">@color/fx_mobile_information_container</item>
+        <item name="colorOnInformationContainer">@color/fx_mobile_on_information_container</item>
+        <item name="colorSuccess">@color/fx_mobile_success</item>
+        <item name="colorOnSuccess">@color/fx_mobile_on_success</item>
+        <item name="colorSuccessContainer">@color/fx_mobile_success_container</item>
+        <item name="colorOnSuccessContainer">@color/fx_mobile_on_success_container</item>
+        <item name="colorWarning">@color/fx_mobile_warning</item>
+        <item name="colorOnWarning">@color/fx_mobile_on_warning</item>
+        <item name="colorWarningContainer">@color/fx_mobile_warning_container</item>
+        <item name="colorOnWarningContainer">@color/fx_mobile_on_warning_container</item>
+        <item name="colorOutline">@color/fx_mobile_outline</item>
+        <item name="colorOutlineVariant">@color/fx_mobile_outline_variant</item>
+        <item name="colorSurfaceBright">@color/fx_mobile_surface_bright</item>
+        <item name="colorSurfaceDim">@color/fx_mobile_surface_dim</item>
+        <item name="colorSurfaceContainer">@color/fx_mobile_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fx_mobile_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fx_mobile_surface_container_highest</item>
+        <item name="colorSurfaceContainerLow">@color/fx_mobile_surface_container_low</item>
+        <item name="colorSurfaceContainerLowest">@color/fx_mobile_surface_container_lowest</item>
+        <item name="colorSurfaceContainerSelected">@color/fx_mobile_surface_container_selected</item>
+        <item name="colorAutofillText">@color/fx_mobile_autofill_text</item>
+        <item name="colorSelectedText">@color/fx_mobile_selected_text</item>
+        <item name="colorIconPrivate">@color/fx_mobile_icon_private</item>
+        <item name="colorSheetOutline">@color/fx_mobile_sheet_outline</item>
+        <item name="scrim">@color/fx_mobile_scrim</item>
+
+        <!-- Design system color attributes -->
+
+        <!-- Layers -->
+        <!-- Card background, Menu background, Dialog, Banner -->
+        <item name="layer2">@color/fx_mobile_layer_color_2</item>
+
+        <!-- Action -->
+        <!-- Primary button in a disabled state -->
+        <item name="actionPrimaryDisabled">@color/fx_mobile_action_color_primary_disabled</item>
+
+        <!-- Text -->
+        <!-- Action Primary disabled text -->
+        <item name="textActionPrimaryDisabled">@color/fx_mobile_text_color_action_primary_disabled</item>
+
+        <!-- Tint for activated controls (selected radio button, checked checkbox, switch thumb, seek bar, progress bar) -->
+        <item name="colorControlActivated">@color/fx_mobile_primary</item>
+        <item name="android:colorControlActivated">@color/fx_mobile_primary</item>
+        <!-- Inactive thumb color -->
+        <item name="colorSwitchThumbNormal">@color/toggle_off_knob_normal_theme</item>
+        <!-- Inactive track color(30% transparency) -->
+        <item name="android:colorForeground">@color/toggle_off_track_normal_theme</item>
+        <!-- sets the toolbar back button color, radio buttons / unselected checkboxes -->
+        <item name="colorControlNormal">@color/fx_mobile_on_surface</item>
+        <item name="android:colorControlNormal">@color/fx_mobile_on_surface</item>
+
+        <!-- Updated color attributes -->
+        <item name="mozacPromptLoginEditTextCursorColor">@color/prompt_login_edit_text_cursor_color_normal_theme</item>
+        <item name="awesomeBarIndicatorColor">@color/search_suggestion_indicator_icon_color_normal_theme</item>
+        <item name="awesomeBarIndicatorBookmarkColor">@color/search_suggestion_indicator_icon_bookmark_color_normal_theme</item>
+
+        <!-- Shared widget colors -->
+        <item name="mozac_primary_text_color">@color/fx_mobile_on_surface</item>
+        <item name="mozac_caption_text_color">@color/fx_mobile_on_surface_variant</item>
+        <item name="mozac_widget_favicon_background_color">@color/fx_mobile_layer_color_2</item>
+        <item name="mozac_widget_favicon_border_color">@color/fx_mobile_outline_variant</item>
+
+        <!-- Drawables -->
+        <item name="mozac_ic_private_mode_circle_fill_background_color">@android:color/transparent</item>
+        <item name="mozac_ic_private_mode_circle_fill_icon_color">@color/fx_mobile_on_surface</item>
+        <item name="mozac_ic_shield_slash_bg_fill_critical">?attr/colorOnSurface</item>
+        <item name="mozac_ic_shield_slash_fill_critical">?attr/colorError</item>
+        <item name="mozac_ic_extensions_warning_bg_fill_critical">?attr/colorOnSurfaceVariant</item>
+        <item name="mozac_ic_extensions_warning_fill_critical">?attr/colorError</item>
+        <item name="mozac_ic_avatar_warning_bg_fill_critical">?attr/colorOnSurfaceVariant</item>
+        <item name="mozac_ic_avatar_warning_fill_critical">?attr/colorError</item>
+        <item name="mozac_ic_lock_slash_bg_fill_critical">?attr/colorOnSurfaceVariant</item>
+        <item name="mozac_ic_lock_slash_fill_critical">?attr/colorError</item>
+
+        <item name="tabCounterTintColor">?attr/colorOnSurface</item>
+    </style>
+
+    <!-- A theme derived from the normal activity theme, but to look and behave like a dialog -->
+    <style name="DialogActivityTheme" parent="NormalTheme">
+        <item name="android:windowElevation">16dp</item>
+        <item name="android:colorBackground">?attr/colorBackgroundFloating</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowTitleStyle">@style/RtlOverlay.DialogWindowTitle.AppCompat</item>
+        <item name="android:windowTitleBackgroundStyle">@style/Base.DialogWindowTitleBackground.AppCompat</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowAnimationStyle">@style/Animation.AppCompat.Dialog</item>
+        <item name="android:windowSoftInputMode">stateUnspecified|adjustPan</item>
+
+        <item name="windowActionBar">false</item>
+        <item name="windowActionModeOverlay">true</item>
+
+        <item name="listPreferredItemPaddingLeft">24dip</item>
+        <item name="listPreferredItemPaddingRight">24dip</item>
+
+        <item name="android:listDivider">@null</item>
+
+        <item name="android:buttonBarStyle">@style/Widget.AppCompat.ButtonBar.AlertDialog</item>
+        <item name="android:borderlessButtonStyle">@style/Widget.AppCompat.Button.Borderless</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+    </style>
+
+    <style name="NormalTheme" parent="NormalThemeBase" />
+
+    <style name="BaseDialogStyle.Private" parent="BaseDialogStyle">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.App.Private</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.App.Title.Text.Private</item>
+        <item name="buttonBarPositiveButtonStyle">@style/PrivateDialogButtonStyle</item>
+        <item name="buttonBarNegativeButtonStyle">@style/PrivateDialogButtonStyle</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.App.Body.Text.Private</item>
+    </style>
+
+    <style name="MaterialAlertDialog.App.Private" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundTint">?attr/layer2</item>
+    </style>
+
+    <style name="PrivateDialogButtonStyle" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/colorTertiary</item>
+        <item name="android:titleTextStyle">@style/Button14TextStyle</item>
+    </style>
+
+    <style name="Normal.MaterialTimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
+        <item name="materialButtonOutlinedStyle">@style/My.Widget.MaterialComponents.TimePicker.Button</item>
+    </style>
+
+    <style name="Private.MaterialTimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
+        <item name="materialClockStyle">@style/Private.MaterialTimePickerClock</item>
+        <item name="materialButtonOutlinedStyle">@style/My.Widget.MaterialComponents.TimePicker.Button</item>
+    </style>
+
+    <style name="My.Widget.MaterialComponents.TimePicker.Button" parent="Widget.Material3.MaterialTimePicker.Button">
+        <item name="backgroundTint">@color/time_picker_button_background_tint</item>
+    </style>
+
+    <style name="Private.MaterialTimePickerClock" parent="Widget.MaterialComponents.TimePicker.Clock">
+        <item name="clockFaceBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="clockHandColor">?attr/colorPrimary</item>
+        <item name="clockNumberTextColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="MaterialAlertDialog.App.Body.Text.Private" parent="MaterialAlertDialog.App.Body.Text">
+        <item name="android:textColor">@color/fx_mobile_private_on_surface</item>
+    </style>
+
+    <style name="MaterialAlertDialog.App.Title.Text.Private" parent="MaterialAlertDialog.App.Title.Text">
+        <item name="android:textColor">@color/fx_mobile_private_on_surface</item>
+    </style>
+
+    <style name="BaseDialogStyle" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="materialAlertDialogTitleTextStyle">@style/MaterialAlertDialog.App.Title.Text</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.App.Body.Text</item>
+        <item name="buttonBarPositiveButtonStyle">@style/DialogButtonStyle</item>
+        <item name="buttonBarNegativeButtonStyle">@style/DialogButtonStyle</item>
+        <item name="shapeAppearance">@style/MaterialAlertDialogShapeAppearance</item>
+    </style>
+
+    <style name="DialogButtonStyle" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:titleTextStyle">@style/Button14TextStyle</item>
+    </style>
+
+    <style name="MaterialAlertDialog.App.Body.Text" parent="MaterialAlertDialog.Material3.Body.Text">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:titleTextStyle">@style/Body12TextStyle</item>
+    </style>
+
+    <style name="MaterialAlertDialog.App.Title.Text" parent="MaterialAlertDialog.Material3.Title.Text">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:titleTextStyle">@style/Header14TextStyle</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <style name="MaterialCalendar" parent="ThemeOverlay.Material3.MaterialCalendar">
+        <item name="materialCalendarHeaderDivider">@style/MaterialCalendar.HeaderDivider</item>
+        <item name="materialCalendarHeaderTitle">@style/MaterialCalendar.Title.Text</item>
+        <item name="buttonBarPositiveButtonStyle">@style/DialogButtonStyle</item>
+        <item name="buttonBarNegativeButtonStyle">@style/DialogButtonStyle</item>
+    </style>
+
+    <style name="MaterialCalendar.Title.Text" parent="@style/Widget.Material3.MaterialCalendar.HeaderTitle">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:titleTextStyle">?attr/textAppearanceHeadlineLarge</item>
+    </style>
+
+    <style name="MaterialCalendar.HeaderDivider" parent="Widget.Material3.MaterialCalendar.HeaderDivider">
+        <item name="android:visibility">visible</item>
+        <item name="android:background">?attr/colorOutlineVariant</item>
+    </style>
+
+    <style name="MaterialAlertDialogShapeAppearance" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/material_dialog_corner_radius</item>
+    </style>
+
+    <style name="CanoverCircleShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="SelectPromptHeaderTextStyle" parent="Header16TextStyle">
+        <item name="android:textColor">?attr/colorTertiary</item>
+    </style>
+
+
+    <style name="PrivateThemeBase" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Android system styling -->
+        <item name="materialTimePickerTheme">@style/Private.MaterialTimePicker</item>
+        <item name="materialCalendarTheme">@style/MaterialCalendar</item>
+        <item name="materialSwitchStyle">@style/MaterialSwitchStyle</item>
+        <item name="checkboxStyle">@style/CheckBoxStyle</item>
+        <item name="radioButtonStyle">@style/RadioButtonStyle</item>
+        <item name="searchViewStyle">@style/SearchViewStyle</item>
+        <item name="android:textColorLink">@color/fx_mobile_private_tertiary</item>
+        <item name="preferenceTheme">@style/PreferenceTheme</item>
+        <item name="autoCompleteTextViewStyle">@style/AutoCompleteTextViewStyle</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:windowAnimationStyle">@style/WindowAnimationTransition</item>
+        <item name="android:progressBarStyleHorizontal">@style/progressBarStyleHorizontal</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/fx_mobile_private_surface</item>
+        <item name="android:colorEdgeEffect">@color/accent_private_theme</item>
+        <item name="android:colorAccent">@color/fx_mobile_private_on_surface</item>
+        <item name="colorControlActivated">@color/fx_mobile_private_primary</item>
+        <item name="android:colorControlActivated">@color/fx_mobile_private_primary</item>
+        <item name="android:textColorPrimary">@color/state_list_text_color</item>
+        <item name="android:textColorSecondary">@color/secondary_state_list_text_color</item>
+        <item name="materialAlertDialogTheme">@style/BaseDialogStyle.Private</item>
+        <item name="android:windowEnableSplitTouch">false</item>
+        <item name="android:splitMotionEvents">false</item>
+        <item name="bottomSheetDialogTheme">@style/BottomSheetPrivate</item>
+
+        <item name="mozacInputLayoutErrorTextColor"
+            tools:ignore="UnusedResources">@color/fx_mobile_private_error</item>
+        <item name="mozacInputLayoutErrorIconColor"
+            tools:ignore="UnusedResources">@color/fx_mobile_private_error</item>
+        <item name="mozacLoginSelectHeaderTextStyle" tools:ignore="UnusedResources">@style/SelectPromptHeaderTextStyle</item>
+        <item name="mozacSelectCreditCardHeaderTextStyle" tools:ignore="UnusedResources">@style/SelectPromptHeaderTextStyle</item>
+        <item name="mozacSelectAddressHeaderTextStyle" tools:ignore="UnusedResources">@style/SelectPromptHeaderTextStyle</item>
+
+        <item name="mozacProtectionsDashboardChipBackground" tools:ignore="UnusedResources">@color/protections_dashboard_chip_background_private</item>
+        <item name="mozacProtectionsDashboardChipText" tools:ignore="UnusedResources">@color/protections_dashboard_chip_text_private</item>
+        <item name="mozacProtectionsDashboardProgressBar" tools:ignore="UnusedResources">@color/protections_dashboard_progress_bar_private</item>
+        <item name="mozacProtectionsDashboardGradientStart" tools:ignore="UnusedResources">@color/protections_dashboard_gradient_start_private</item>
+        <item name="mozacProtectionsDashboardGradientEnd" tools:ignore="UnusedResources">@color/protections_dashboard_gradient_end_private</item>
+
+        <!-- Material3 -->
+        <item name="colorPrimary">@color/fx_mobile_private_primary</item>
+        <item name="colorOnPrimary">@color/fx_mobile_private_on_primary</item>
+        <item name="colorPrimaryContainer">@color/fx_mobile_private_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/fx_mobile_private_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/fx_mobile_private_primary_inverse</item>
+        <item name="colorSecondary">@color/fx_mobile_private_secondary</item>
+        <item name="colorOnSecondary">@color/fx_mobile_private_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/fx_mobile_private_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/fx_mobile_private_on_secondary_container</item>
+        <item name="colorTertiary">@color/fx_mobile_private_tertiary</item>
+        <item name="colorOnTertiary">@color/fx_mobile_private_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/fx_mobile_private_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/fx_mobile_private_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/fx_mobile_private_background</item>
+        <item name="colorOnBackground">@color/fx_mobile_private_on_background</item>
+        <item name="colorSurface">@color/fx_mobile_private_surface</item>
+        <item name="colorOnSurface">@color/fx_mobile_private_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fx_mobile_private_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fx_mobile_private_on_surface_variant</item>
+        <item name="colorSurfaceInverse">@color/fx_mobile_private_surface_inverse</item>
+        <item name="colorOnSurfaceInverse">@color/fx_mobile_private_on_surface_inverse</item>
+        <item name="colorError">@color/fx_mobile_private_error</item>
+        <item name="colorOnError">@color/fx_mobile_private_on_error</item>
+        <item name="colorErrorContainer">@color/fx_mobile_private_error_container</item>
+        <item name="colorOnErrorContainer">@color/fx_mobile_private_on_error_container</item>
+        <item name="colorInformation">@color/fx_mobile_private_information</item>
+        <item name="colorOnInformation">@color/fx_mobile_private_on_information</item>
+        <item name="colorInformationContainer">@color/fx_mobile_private_information_container</item>
+        <item name="colorOnInformationContainer">@color/fx_mobile_private_on_information_container</item>
+        <item name="colorSuccess">@color/fx_mobile_private_success</item>
+        <item name="colorOnSuccess">@color/fx_mobile_private_on_success</item>
+        <item name="colorSuccessContainer">@color/fx_mobile_private_success_container</item>
+        <item name="colorOnSuccessContainer">@color/fx_mobile_private_on_success_container</item>
+        <item name="colorWarning">@color/fx_mobile_private_warning</item>
+        <item name="colorOnWarning">@color/fx_mobile_private_on_warning</item>
+        <item name="colorWarningContainer">@color/fx_mobile_private_warning_container</item>
+        <item name="colorOnWarningContainer">@color/fx_mobile_private_on_warning_container</item>
+        <item name="colorOutline">@color/fx_mobile_private_outline</item>
+        <item name="colorOutlineVariant">@color/fx_mobile_private_outline_variant</item>
+        <item name="colorSurfaceBright">@color/fx_mobile_private_surface_bright</item>
+        <item name="colorSurfaceDim">@color/fx_mobile_private_surface_dim</item>
+        <item name="colorSurfaceContainer">@color/fx_mobile_private_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fx_mobile_private_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fx_mobile_private_surface_container_highest</item>
+        <item name="colorSurfaceContainerLow">@color/fx_mobile_private_surface_container_low</item>
+        <item name="colorSurfaceContainerLowest">@color/fx_mobile_private_surface_container_lowest</item>
+        <item name="colorSurfaceContainerSelected">@color/fx_mobile_private_surface_container_selected</item>
+        <item name="colorAutofillText">@color/fx_mobile_private_autofill_text</item>
+        <item name="colorSelectedText">@color/fx_mobile_private_selected_text</item>
+        <item name="colorIconPrivate">@color/fx_mobile_private_icon_private</item>
+        <item name="colorSheetOutline">@color/fx_mobile_private_sheet_outline</item>
+        <item name="scrim">@color/fx_mobile_private_scrim</item>
+
+        <!-- Design system color attributes -->
+
+        <!-- Layers -->
+        <!-- Card background, Menu background, Dialog, Banner -->
+        <item name="layer2">@color/fx_mobile_private_layer_color_2</item>
+
+        <!-- Action -->
+        <!-- Primary button in a disabled state -->
+        <item name="actionPrimaryDisabled">@color/fx_mobile_private_action_color_primary_disabled</item>
+
+        <!-- Text -->
+        <!-- Action Primary disabled text -->
+        <item name="textActionPrimaryDisabled">@color/fx_mobile_private_text_color_action_primary_disabled</item>
+
+        <!-- Inactive thumb color -->
+        <item name="colorSwitchThumbNormal">@color/toggle_off_knob_dark_theme</item>
+        <!-- Inactive track color(30% transparency) -->
+        <item name="android:colorForeground">@color/toggle_off_track_dark_theme</item>
+        <!-- sets the toolbar back button color, radio buttons/ unselected checkboxes -->
+        <item name="colorControlNormal">@color/fx_mobile_private_on_surface</item>
+        <item name="android:colorControlNormal">@color/fx_mobile_private_on_surface</item>
+
+        <!-- Updated color attributes -->
+        <item name="mozacPromptLoginEditTextCursorColor">@color/prompt_login_edit_text_cursor_color_private_theme</item>
+        <item name="awesomeBarIndicatorColor">@color/photonGreen60</item>
+        <item name="awesomeBarIndicatorBookmarkColor">@color/photonBlue40</item>
+
+        <!-- Shared widget colors -->
+        <item name="mozac_primary_text_color">@color/fx_mobile_private_on_surface</item>
+        <item name="mozac_caption_text_color">@color/fx_mobile_private_on_surface_variant</item>
+        <item name="mozac_widget_favicon_background_color">@color/photonInk50</item>
+        <item name="mozac_widget_favicon_border_color">@color/photonInk50</item>
+
+        <!-- Drawables -->
+        <item name="mozac_ic_private_mode_circle_fill_background_color">@color/novaWhite</item>
+        <item name="mozac_ic_private_mode_circle_fill_icon_color">@color/fx_mobile_private_layer_color_2</item>
+        <item name="mozac_ic_shield_slash_bg_fill_critical">?attr/colorOnSurface</item>
+        <item name="mozac_ic_shield_slash_fill_critical">?attr/colorError</item>
+        <item name="mozac_ic_extensions_warning_bg_fill_critical">?attr/colorOnSurfaceVariant</item>
+        <item name="mozac_ic_extensions_warning_fill_critical">?attr/colorError</item>
+        <item name="mozac_ic_avatar_warning_bg_fill_critical">?attr/colorOnSurfaceVariant</item>
+        <item name="mozac_ic_avatar_warning_fill_critical">?attr/colorError</item>
+        <item name="mozac_ic_lock_slash_bg_fill_critical">?attr/colorOnSurfaceVariant</item>
+        <item name="mozac_ic_lock_slash_fill_critical">?attr/colorError</item>
+
+        <item name="tabCounterTintColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Mozac.Browser.Menu" parent="" tools:ignore="UnusedResources">
+        <item name="cardBackgroundColor">?attr/layer2</item>
+    </style>
+    <style name="Mozac.Browser.Menu2" parent="" tools:ignore="UnusedResources">
+        <item name="cardBackgroundColor">?attr/layer2</item>
+    </style>
+
+    <style name="PrivateTheme" parent="PrivateThemeBase">
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Style the navigation bar -->
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+    </style>
+
+    <!-- Fade animation for theme switching -->
+    <style name="WindowAnimationTransition" parent="android:Animation.Activity">
+        <item name="android:windowEnterAnimation">@anim/fade_in</item>
+        <item name="android:windowExitAnimation">@anim/fade_out</item>
+    </style>
+
+    <!-- UI button styling -->
+    <style name="NeutralButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="iconPadding">8dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+    </style>
+
+    <style name="DestructiveButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="iconTint">?attr/colorError</item>
+        <item name="strokeColor">?attr/colorError</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+    </style>
+
+    <style name="PositiveButton" parent="Widget.Material3.Button">
+        <item name="iconPadding">8dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+        <item name="backgroundTint">?attr/colorTertiary</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+    </style>
+
+    <style name="DialogStyleBase" parent="NormalTheme">
+        <item name="android:textAppearance">@style/TextAppearance.AppCompat</item>
+
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Design.BottomSheetDialog</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowSoftInputMode">adjustResize</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+    </style>
+
+    <style name="PreferenceTheme" parent="PreferenceThemeOverlay.v14.Material">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:divider">@null</item>
+        <item name="android:dividerHeight">0dp</item>
+        <item name="preferenceStyle">@style/CanoverPreferenceMaterialStyle</item>
+        <item name="dropdownPreferenceStyle">@style/CanoverDropdownPreferenceMaterialStyle</item>
+        <item name="dialogPreferenceStyle">@style/CanoverDialogPreferenceMaterialStyle</item>
+        <item name="editTextPreferenceStyle">@style/CanoverEditTextPreferenceMaterialStyle</item>
+        <item name="preferenceScreenStyle">@style/CanoverPreferenceScreenMaterialStyle</item>
+        <item name="checkBoxPreferenceStyle">@style/CanoverCheckBoxPreferenceMaterialStyle</item>
+        <item name="switchPreferenceCompatStyle">@style/SwitchCompatPreferenceMaterialStyle</item>
+    </style>
+
+    <style name="HeaderTextStyle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+    </style>
+
+    <style name="Header20TextStyle" parent="TextAppearance.MaterialComponents.Body1" tools:ignore="UnusedResources">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+    </style>
+
+    <style name="Header16TextStyle" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+    </style>
+
+    <style name="Header14TextStyle" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+    </style>
+
+    <style name="Body14TextStyle" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="Body16TextStyle" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="Body12TextStyle" parent="TextAppearance.MaterialComponents.Body1" tools:ignore="UnusedResources">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="Button14TextStyle" parent="TextAppearance.MaterialComponents.Button" tools:ignore="UnusedResources">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="AppBarTitleTextStyle" parent="AcornHeadline5">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="ListItemTextStyle" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="progressBarStyleHorizontal" parent="@style/Widget.AppCompat.ProgressBar.Horizontal">
+        <item name="android:progressDrawable">@drawable/progress_gradient</item>
+    </style>
+
+    <style name="AcornHeadline5">
+        <item name="android:textSize">24sp</item>
+        <item name="android:letterSpacing">0.0075</item> <!-- 0.18sp / 24sp -->
+        <item name="android:lineHeight" tools:targetApi="28">32sp</item>
+    </style>
+
+    <style name="AcornHeadline8">
+        <item name="android:textSize">14sp</item>
+        <item name="fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.02857</item> <!-- 0.4sp / 14sp -->
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+        <item name="android:lineHeight" tools:targetApi="28">20sp</item>
+    </style>
+
+    <style name="QuickSettingsText">
+        <item name="android:textColor">@color/state_list_text_color</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_alignParentStart">true</item>
+    </style>
+
+    <style name="QuickSettingsText.Icon">
+        <item name="android:drawablePadding">8dp</item>
+    </style>
+
+    <style name="CreateCollectionDialogStyle" parent="DialogStyleBase"/>
+    <style name="CreateShortcutDialogStyle" parent="DialogStyleBase"/>
+    <style name="ResearchSurfaceDialogStyle" parent="NormalThemeBase">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+    </style>
+    <style name="QRCodeDialogStyle" parent="NormalThemeBase">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+    </style>
+    <style name="WallpaperOnboardingDialogStyle" parent="DialogStyleBase">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimAmount">0.06</item>
+    </style>
+    <style name="CreateShortcutDialogButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">40dp</item>
+        <item name="android:layout_marginTop">32dp</item>
+        <item name="android:textAlignment">center</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+    </style>
+
+    <style name="ShareHeaderTextStyle">
+        <item name="android:singleLine">true</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textSize">@dimen/share_header_text_size</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_medium</item>
+        <item name="android:fontWeight">@integer/font_weight_medium</item>
+    </style>
+
+    <style name="StudiesItemTitleTextStyle">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textFontWeight" tools:ignore="NewApi">@integer/font_weight_semi_bold</item>
+        <item name="android:fontWeight">@integer/font_weight_semi_bold</item>
+        <item name="fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="ShareDialogStyle" parent="DialogStyleBase"/>
+
+    <style name="AboutItemText" parent="TextAppearance.MaterialComponents.Body2">
+        <item name="android:textColor">?attr/colorTertiary</item>
+        <item name="android:textSize">@dimen/about_items_text_size</item>
+        <item name="android:paddingStart">@dimen/about_list_item_text_padding</item>
+        <item name="android:paddingEnd">@dimen/about_list_item_text_padding</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minLines">1</item>
+        <item name="fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="AboutHeaderContentText" parent="TextAppearance.MaterialComponents.Subtitle1">
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:lineSpacingExtra">@dimen/about_header_text_line_spacing_extra</item>
+    </style>
+
+    <style name="PreferenceSectionHeader" parent="AcornHeadline8">
+        <item name="android:textColor">?colorOnSurface</item>
+    </style>
+
+    <style name="EngineTextField" parent="TextAppearance.AppCompat">
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <!-- Material DayNight parent so bottom sheets hosted here resolve the same day/night dialog
+       - theme as the rest of the app; the camera surface itself stays black via the items below. -->
+    <style name="Theme.LensCamera" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:navigationBarColor">@android:color/black</item>
+        <item name="android:statusBarColor">@android:color/black</item>
+        <item name="bottomSheetDialogTheme">@style/BottomSheet</item>
+    </style>
+
+    <style name="Theme.Transparent" parent="android:Theme">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <style name="SearchViewStyle" parent="Widget.AppCompat.SearchView">
+        <item name="searchHintIcon">@null</item>
+    </style>
+
+    <style name="AutoCompleteTextViewStyle" parent="Widget.AppCompat.AutoCompleteTextView">
+        <item name="android:textColorHint">@color/search_view_hint_color</item>
+    </style>
+
+    <style name="BottomSheetPrivate" parent="BottomSheetBasePrivate">
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Style the navigation bar -->
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+    </style>
+
+    <style name="BottomSheet" parent="@style/BottomSheetBase" />
+
+    <style name="BottomSheetBasePrivate" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+    </style>
+
+    <style name="BottomSheetBase" parent="ThemeOverlay.MaterialComponents.DayNight.BottomSheetDialog">
+        <item name="android:windowIsFloating">false</item>
+    </style>
+
+    <style name="StopProfilerTransparentTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="windowActionBar">false</item> <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+    </style>
+
+    <style name="CanoverPreferenceMaterialStyle" parent="@style/Preference.Material">
+        <item name="android:layout">@layout/canover_preference_pill</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="CanoverDropdownPreferenceMaterialStyle" parent="@style/Preference.DropDown.Material">
+        <item name="android:layout">@layout/canover_preference_pill</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="CanoverDialogPreferenceMaterialStyle" parent="@style/Preference.DialogPreference.Material">
+        <item name="android:layout">@layout/canover_preference_pill</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="CanoverEditTextPreferenceMaterialStyle" parent="@style/Preference.DialogPreference.EditTextPreference.Material">
+        <item name="android:layout">@layout/canover_preference_pill</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="CanoverPreferenceScreenMaterialStyle" parent="@style/Preference.PreferenceScreen.Material">
+        <item name="android:layout">@layout/canover_preference_pill</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="CanoverCheckBoxPreferenceMaterialStyle" parent="@style/Preference.CheckBoxPreference.Material">
+        <item name="android:layout">@layout/canover_preference_pill</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="SwitchCompatPreferenceMaterialStyle" parent="@style/Preference.SwitchPreferenceCompat.Material">
+        <item name="android:layout">@layout/canover_preference_pill</item>
+        <item name="widgetLayout">@layout/preference_material_switch</item>
+        <item name="singleLineTitle">false</item>
+    </style>
+
+    <style name="MaterialSwitchStyle" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/material_switch_track_tint</item>
+    </style>
+
+    <style name="CheckBoxStyle" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="buttonTint">@color/compound_button_tint</item>
+    </style>
+
+    <style name="RadioButtonStyle" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="buttonTint">@color/compound_button_tint</item>
+    </style>
+
+   <!-- Style for the Tab Group flow that hides the dialog window in favor of a bottom sheet. -->
+    <style name="TabGroupFlowDialogStyle" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="NormalTheme.Sepia" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_sepia_surface</item>
+        <item name="android:colorBackground">@color/fork_sepia_background</item>
+        <item name="colorOnBackground">@color/fork_sepia_on_background</item>
+        <item name="colorSurface">@color/fork_sepia_surface</item>
+        <item name="colorOnSurface">@color/fork_sepia_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fork_sepia_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_sepia_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/fork_sepia_surface_dim</item>
+        <item name="colorSurfaceBright">@color/fork_sepia_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_sepia_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_sepia_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/fork_sepia_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_sepia_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_sepia_surface_container_highest</item>
+        <item name="colorOutline">@color/fork_sepia_outline</item>
+        <item name="colorOutlineVariant">@color/fork_sepia_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/fork_sepia_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_sepia_inverse_on_surface</item>
+    </style>
+
+    <style name="NormalTheme.SepiaDarker" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_sepia_darker_surface</item>
+        <item name="android:colorBackground">@color/fork_sepia_darker_background</item>
+        <item name="colorOnBackground">@color/fork_sepia_darker_on_background</item>
+        <item name="colorSurface">@color/fork_sepia_darker_surface</item>
+        <item name="colorOnSurface">@color/fork_sepia_darker_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fork_sepia_darker_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_sepia_darker_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/fork_sepia_darker_surface_dim</item>
+        <item name="colorSurfaceBright">@color/fork_sepia_darker_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_sepia_darker_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_sepia_darker_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/fork_sepia_darker_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_sepia_darker_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_sepia_darker_surface_container_highest</item>
+        <item name="colorOutline">@color/fork_sepia_darker_outline</item>
+        <item name="colorOutlineVariant">@color/fork_sepia_darker_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/fork_sepia_darker_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_sepia_darker_inverse_on_surface</item>
+    </style>
+
+    <style name="NormalTheme.Dark" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_dark_background</item>
+        <item name="android:colorBackground">@color/fork_dark_background</item>
+        <item name="colorOnBackground">@color/fork_dark_onbackground</item>
+        <item name="colorSurface">@color/fork_dark_surface</item>
+        <item name="colorOnSurface">@color/fork_dark_onsurface</item>
+        <item name="colorSurfaceVariant">@color/fork_dark_surfacevariant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_dark_onsurfacevariant</item>
+        <item name="colorSurfaceDim">@color/fork_dark_surfacedim</item>
+        <item name="colorSurfaceBright">@color/fork_dark_surfacebright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_dark_surfacecontainerlowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_dark_surfacecontainerlow</item>
+        <item name="colorSurfaceContainer">@color/fork_dark_surfacecontainer</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_dark_surfacecontainerhigh</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_dark_surfacecontainerhighest</item>
+        <item name="colorOutline">@color/fork_dark_outline</item>
+        <item name="colorOutlineVariant">@color/fork_dark_outlinevariant</item>
+        <item name="colorSurfaceInverse">@color/fork_dark_inversesurface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_dark_inverseonsurface</item>
+    </style>
+
+    <style name="NormalTheme.Aqua" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_aqua_surface</item>
+        <item name="android:colorBackground">@color/fork_aqua_background</item>
+        <item name="colorOnBackground">@color/fork_aqua_on_background</item>
+        <item name="colorSurface">@color/fork_aqua_surface</item>
+        <item name="colorOnSurface">@color/fork_aqua_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fork_aqua_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_aqua_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/fork_aqua_surface_dim</item>
+        <item name="colorSurfaceBright">@color/fork_aqua_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_aqua_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_aqua_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/fork_aqua_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_aqua_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_aqua_surface_container_highest</item>
+        <item name="colorOutline">@color/fork_aqua_outline</item>
+        <item name="colorOutlineVariant">@color/fork_aqua_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/fork_aqua_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_aqua_inverse_on_surface</item>
+    </style>
+
+    <style name="NormalTheme.AquaDark" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_aqua_dark_surface</item>
+        <item name="android:colorBackground">@color/fork_aqua_dark_background</item>
+        <item name="colorOnBackground">@color/fork_aqua_dark_on_background</item>
+        <item name="colorSurface">@color/fork_aqua_dark_surface</item>
+        <item name="colorOnSurface">@color/fork_aqua_dark_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fork_aqua_dark_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_aqua_dark_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/fork_aqua_dark_surface_dim</item>
+        <item name="colorSurfaceBright">@color/fork_aqua_dark_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_aqua_dark_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_aqua_dark_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/fork_aqua_dark_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_aqua_dark_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_aqua_dark_surface_container_highest</item>
+        <item name="colorOutline">@color/fork_aqua_dark_outline</item>
+        <item name="colorOutlineVariant">@color/fork_aqua_dark_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/fork_aqua_dark_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_aqua_dark_inverse_on_surface</item>
+    </style>
+
+    <style name="NormalTheme.Midnight" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_midnight_surface</item>
+        <item name="android:colorBackground">@color/fork_midnight_background</item>
+        <item name="colorOnBackground">@color/fork_midnight_on_background</item>
+        <item name="colorSurface">@color/fork_midnight_surface</item>
+        <item name="colorOnSurface">@color/fork_midnight_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fork_midnight_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_midnight_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/fork_midnight_surface_dim</item>
+        <item name="colorSurfaceBright">@color/fork_midnight_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_midnight_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_midnight_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/fork_midnight_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_midnight_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_midnight_surface_container_highest</item>
+        <item name="colorOutline">@color/fork_midnight_outline</item>
+        <item name="colorOutlineVariant">@color/fork_midnight_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/fork_midnight_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_midnight_inverse_on_surface</item>
+    </style>
+
+    <style name="NormalTheme.Velvet" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_velvet_background</item>
+        <item name="android:colorBackground">@color/fork_velvet_background</item>
+        <item name="colorOnBackground">@color/fork_velvet_on_background</item>
+        <item name="colorSurface">@color/fork_velvet_surface</item>
+        <item name="colorOnSurface">@color/fork_velvet_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fork_velvet_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_velvet_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/fork_velvet_surface_dim</item>
+        <item name="colorSurfaceBright">@color/fork_velvet_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_velvet_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_velvet_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/fork_velvet_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_velvet_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_velvet_surface_container_highest</item>
+        <item name="colorOutline">@color/fork_velvet_outline</item>
+        <item name="colorOutlineVariant">@color/fork_velvet_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/fork_velvet_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_velvet_inverse_on_surface</item>
+    </style>
+
+    <style name="NormalTheme.AstroStardust" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_astro_stardust_surface</item>
+        <item name="android:colorBackground">@color/fork_astro_stardust_background</item>
+        <item name="colorOnBackground">@color/fork_astro_stardust_on_background</item>
+        <item name="colorSurface">@color/fork_astro_stardust_surface</item>
+        <item name="colorOnSurface">@color/fork_astro_stardust_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fork_astro_stardust_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_astro_stardust_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/fork_astro_stardust_surface_dim</item>
+        <item name="colorSurfaceBright">@color/fork_astro_stardust_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_astro_stardust_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_astro_stardust_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/fork_astro_stardust_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_astro_stardust_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_astro_stardust_surface_container_highest</item>
+        <item name="colorOutline">@color/fork_astro_stardust_outline</item>
+        <item name="colorOutlineVariant">@color/fork_astro_stardust_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/fork_astro_stardust_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_astro_stardust_inverse_on_surface</item>
+    </style>
+
+    <style name="NormalTheme.Moss" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_moss_surface</item>
+        <item name="android:colorBackground">@color/fork_moss_background</item>
+        <item name="colorOnBackground">@color/fork_moss_on_background</item>
+        <item name="colorSurface">@color/fork_moss_surface</item>
+        <item name="colorOnSurface">@color/fork_moss_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fork_moss_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_moss_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/fork_moss_surface_dim</item>
+        <item name="colorSurfaceBright">@color/fork_moss_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_moss_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_moss_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/fork_moss_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_moss_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_moss_surface_container_highest</item>
+        <item name="colorOutline">@color/fork_moss_outline</item>
+        <item name="colorOutlineVariant">@color/fork_moss_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/fork_moss_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_moss_inverse_on_surface</item>
+    </style>
+
+    <style name="NormalTheme.SilverPurple" parent="NormalTheme">
+        <item name="android:windowBackground">@color/fork_silver_purple_surface</item>
+        <item name="android:colorBackground">@color/fork_silver_purple_background</item>
+        <item name="colorOnBackground">@color/fork_silver_purple_on_background</item>
+        <item name="colorSurface">@color/fork_silver_purple_surface</item>
+        <item name="colorOnSurface">@color/fork_silver_purple_on_surface</item>
+        <item name="colorSurfaceVariant">@color/fork_silver_purple_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/fork_silver_purple_on_surface_variant</item>
+        <item name="colorSurfaceDim">@color/fork_silver_purple_surface_dim</item>
+        <item name="colorSurfaceBright">@color/fork_silver_purple_surface_bright</item>
+        <item name="colorSurfaceContainerLowest">@color/fork_silver_purple_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/fork_silver_purple_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/fork_silver_purple_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/fork_silver_purple_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/fork_silver_purple_surface_container_highest</item>
+        <item name="colorOutline">@color/fork_silver_purple_outline</item>
+        <item name="colorOutlineVariant">@color/fork_silver_purple_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/fork_silver_purple_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/fork_silver_purple_inverse_on_surface</item>
+    </style>
+
+    <style name="AccentTheme.Orange" parent="">
+        <item name="colorPrimary">@color/fork_accent_orange</item>
+        <item name="colorOnPrimary">@color/fork_accent_orange_on</item>
+        <item name="colorSecondary">@color/fork_accent_orange</item>
+        <item name="colorOnSecondary">@color/fork_accent_orange_on</item>
+        <item name="colorAccent">@color/fork_accent_orange</item>
+        <item name="colorControlActivated">@color/fork_accent_orange</item>
+        <item name="android:colorControlActivated">@color/fork_accent_orange</item>
+        <item name="android:colorAccent">@color/fork_accent_orange</item>
+        <item name="colorTertiary">@color/fork_accent_orange</item>
+        <item name="colorOnTertiary">@color/fork_accent_orange_on</item>
+    </style>
+
+    <style name="AccentTheme.Violet" parent="">
+        <item name="colorPrimary">@color/fork_accent_violet</item>
+        <item name="colorOnPrimary">@color/fork_accent_violet_on</item>
+        <item name="colorSecondary">@color/fork_accent_violet</item>
+        <item name="colorOnSecondary">@color/fork_accent_violet_on</item>
+        <item name="colorAccent">@color/fork_accent_violet</item>
+        <item name="colorControlActivated">@color/fork_accent_violet</item>
+        <item name="android:colorControlActivated">@color/fork_accent_violet</item>
+        <item name="android:colorAccent">@color/fork_accent_violet</item>
+        <item name="colorTertiary">@color/fork_accent_violet</item>
+        <item name="colorOnTertiary">@color/fork_accent_violet_on</item>
+    </style>
+
+    <style name="AccentTheme.Blue" parent="">
+        <item name="colorPrimary">@color/fork_accent_blue</item>
+        <item name="colorOnPrimary">@color/fork_accent_blue_on</item>
+        <item name="colorSecondary">@color/fork_accent_blue</item>
+        <item name="colorOnSecondary">@color/fork_accent_blue_on</item>
+        <item name="colorAccent">@color/fork_accent_blue</item>
+        <item name="colorControlActivated">@color/fork_accent_blue</item>
+        <item name="android:colorControlActivated">@color/fork_accent_blue</item>
+        <item name="android:colorAccent">@color/fork_accent_blue</item>
+        <item name="colorTertiary">@color/fork_accent_blue</item>
+        <item name="colorOnTertiary">@color/fork_accent_blue_on</item>
+    </style>
+
+    <style name="AccentTheme.Green" parent="">
+        <item name="colorPrimary">@color/fork_accent_green</item>
+        <item name="colorOnPrimary">@color/fork_accent_green_on</item>
+        <item name="colorSecondary">@color/fork_accent_green</item>
+        <item name="colorOnSecondary">@color/fork_accent_green_on</item>
+        <item name="colorAccent">@color/fork_accent_green</item>
+        <item name="colorControlActivated">@color/fork_accent_green</item>
+        <item name="android:colorControlActivated">@color/fork_accent_green</item>
+        <item name="android:colorAccent">@color/fork_accent_green</item>
+        <item name="colorTertiary">@color/fork_accent_green</item>
+        <item name="colorOnTertiary">@color/fork_accent_green_on</item>
+    </style>
+
+    <style name="AccentTheme.Cyan" parent="">
+        <item name="colorPrimary">@color/fork_accent_cyan</item>
+        <item name="colorOnPrimary">@color/fork_accent_cyan_on</item>
+        <item name="colorSecondary">@color/fork_accent_cyan</item>
+        <item name="colorOnSecondary">@color/fork_accent_cyan_on</item>
+        <item name="colorAccent">@color/fork_accent_cyan</item>
+        <item name="colorControlActivated">@color/fork_accent_cyan</item>
+        <item name="android:colorControlActivated">@color/fork_accent_cyan</item>
+        <item name="android:colorAccent">@color/fork_accent_cyan</item>
+        <item name="colorTertiary">@color/fork_accent_cyan</item>
+        <item name="colorOnTertiary">@color/fork_accent_cyan_on</item>
+    </style>
+
+    <style name="AccentTheme.Pink" parent="">
+        <item name="colorPrimary">@color/fork_accent_pink</item>
+        <item name="colorOnPrimary">@color/fork_accent_pink_on</item>
+        <item name="colorSecondary">@color/fork_accent_pink</item>
+        <item name="colorOnSecondary">@color/fork_accent_pink_on</item>
+        <item name="colorAccent">@color/fork_accent_pink</item>
+        <item name="colorControlActivated">@color/fork_accent_pink</item>
+        <item name="android:colorControlActivated">@color/fork_accent_pink</item>
+        <item name="android:colorAccent">@color/fork_accent_pink</item>
+        <item name="colorTertiary">@color/fork_accent_pink</item>
+        <item name="colorOnTertiary">@color/fork_accent_pink_on</item>
+    </style>
+
+    <style name="AccentTheme.Red" parent="">
+        <item name="colorPrimary">@color/fork_accent_red</item>
+        <item name="colorOnPrimary">@color/fork_accent_red_on</item>
+        <item name="colorSecondary">@color/fork_accent_red</item>
+        <item name="colorOnSecondary">@color/fork_accent_red_on</item>
+        <item name="colorAccent">@color/fork_accent_red</item>
+        <item name="colorControlActivated">@color/fork_accent_red</item>
+        <item name="android:colorControlActivated">@color/fork_accent_red</item>
+        <item name="android:colorAccent">@color/fork_accent_red</item>
+        <item name="colorTertiary">@color/fork_accent_red</item>
+        <item name="colorOnTertiary">@color/fork_accent_red_on</item>
+    </style>
+
+    <style name="AccentTheme.Velvet" parent="">
+        <item name="colorPrimary">@color/fork_accent_velvet</item>
+        <item name="colorOnPrimary">@color/fork_accent_velvet_on</item>
+        <item name="colorSecondary">@color/fork_accent_velvet</item>
+        <item name="colorOnSecondary">@color/fork_accent_velvet_on</item>
+        <item name="colorAccent">@color/fork_accent_velvet</item>
+        <item name="colorControlActivated">@color/fork_accent_velvet</item>
+        <item name="android:colorControlActivated">@color/fork_accent_velvet</item>
+        <item name="android:colorAccent">@color/fork_accent_velvet</item>
+        <item name="colorTertiary">@color/fork_accent_velvet</item>
+        <item name="colorOnTertiary">@color/fork_accent_velvet_on</item>
+    </style>
+
+    <style name="AccentTheme.Yellow" parent="">
+        <item name="colorPrimary">@color/fork_accent_yellow</item>
+        <item name="colorOnPrimary">@color/fork_accent_yellow_on</item>
+        <item name="colorSecondary">@color/fork_accent_yellow</item>
+        <item name="colorOnSecondary">@color/fork_accent_yellow_on</item>
+        <item name="colorAccent">@color/fork_accent_yellow</item>
+        <item name="colorControlActivated">@color/fork_accent_yellow</item>
+        <item name="android:colorControlActivated">@color/fork_accent_yellow</item>
+        <item name="android:colorAccent">@color/fork_accent_yellow</item>
+        <item name="colorTertiary">@color/fork_accent_yellow</item>
+        <item name="colorOnTertiary">@color/fork_accent_yellow_on</item>
+    </style>
+</resources>

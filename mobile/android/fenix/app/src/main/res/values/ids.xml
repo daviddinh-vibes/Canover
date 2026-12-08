@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<resources>
+  <item name="navigation_bar" type="id" />
+  <item name="composable_toolbar" type="id" />
+  <item name="toolbar" type="id" />
+  <item name="tabstrip" type="id"/>
+  <item name="homepageView" type="id" />
+  <item name="listenSheet" type="id" />
+  <item name="pin_key_action_digit_0" type="id" />
+  <item name="pin_key_action_digit_1" type="id" />
+  <item name="pin_key_action_digit_2" type="id" />
+  <item name="pin_key_action_digit_3" type="id" />
+  <item name="pin_key_action_digit_4" type="id" />
+  <item name="pin_key_action_digit_5" type="id" />
+  <item name="pin_key_action_digit_6" type="id" />
+  <item name="pin_key_action_digit_7" type="id" />
+  <item name="pin_key_action_digit_8" type="id" />
+  <item name="pin_key_action_digit_9" type="id" />
+  <item name="pin_key_action_delete" type="id" />
+  <item name="pin_key_action_submit" type="id" />
+  <item name="pin_key_action_clear" type="id" />
+  <item name="app_lock_forgot_pin_button" type="id" />
+  <item name="app_lock_recovery_panel" type="id" />
+  <item name="app_lock_recovery_back_button" type="id" />
+  <item name="app_lock_recovery_questions_section" type="id" />
+  <item name="app_lock_recovery_q1_label" type="id" />
+  <item name="app_lock_recovery_q1_input" type="id" />
+  <item name="app_lock_recovery_q2_label" type="id" />
+  <item name="app_lock_recovery_q2_input" type="id" />
+  <item name="security_question_one_input" type="id" />
+  <item name="security_answer_one_input" type="id" />
+  <item name="security_question_two_input" type="id" />
+  <item name="security_answer_two_input" type="id" />
+  <item name="app_lock_recovery_verify_button" type="id" />
+  <item name="app_lock_recovery_questions_status" type="id" />
+  <item name="app_lock_recovery_wipe_section" type="id" />
+  <item name="app_lock_recovery_wipe_disclaimer" type="id" />
+  <item name="app_lock_recovery_wipe_checkbox" type="id" />
+  <item name="app_lock_recovery_wipe_button" type="id" />
+  <item name="app_lock_recovery_new_pin_container" type="id" />
+  <item name="app_lock_recovery_new_pin_title" type="id" />
+  <item name="app_lock_recovery_new_pin_keypad" type="id" />
+  <item name="canover_tablet_base_padding" type="id" />
+  <item name="canover_tablet_applied_width" type="id" />
+  <item name="open_links_exceptions_section" type="id" />
+  <item name="open_links_exception_domain_input" type="id" />
+  <item name="open_links_exception_mode_always" type="id" />
+  <item name="open_links_exception_mode_ask" type="id" />
+  <item name="open_links_exception_mode_never" type="id" />
+  <item name="open_links_exception_add_button" type="id" />
+  <item name="open_links_exception_error" type="id" />
+  <item name="open_links_exceptions_empty_view" type="id" />
+  <item name="open_links_exceptions_list_container" type="id" />
+  <item name="open_links_exception_row_domain" type="id" />
+  <item name="open_links_exception_row_summary" type="id" />
+  <item name="open_links_exception_row_mode_always" type="id" />
+  <item name="open_links_exception_row_mode_ask" type="id" />
+  <item name="open_links_exception_row_mode_never" type="id" />
+  <item name="open_links_exception_row_remove_button" type="id" />
+</resources>

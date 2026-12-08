@@ -1,0 +1,18 @@
+Canover Browser
+
+Canover is an independent Android browser fork derived from Mozilla Firefox for Android,
+Mozilla Android Components, and GeckoView.
+
+License & Attribution:
+- Upstream Mozilla Firefox, Android Components, and GeckoView Covered Software
+  is licensed under the Mozilla Public License, Version 2.0 (MPL-2.0).
+  The full text of the MPL-2.0 license is provided in mobile/android/LICENSE.
+- Modifications to Covered Software distributed with Canover remain subject to MPL-2.0
+  in accordance with Sections 1.10 and 3.1 of that license.
+- Please see mobile/android/LICENSE and in-app open-source notices for third-party
+  copyright and licensing terms.
+
+Trademarks:
+You are not granted rights or licenses to the trademarks of the Mozilla Foundation
+or any party, including without limitation the Firefox name or logo.
+Canover and the Canover name and branding are distinct from Mozilla and Firefox.

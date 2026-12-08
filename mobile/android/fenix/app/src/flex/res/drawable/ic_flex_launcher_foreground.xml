@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Left Flex sidebar rail -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M24,28 C24,25.8 25.8,24 28,24 L36,24 C38.2,24 40,25.8 40,28 L40,80 C40,82.2 38.2,84 36,84 L28,84 C25.8,84 24,82.2 24,80 Z" />
+    <!-- Primary split pane -->
+    <path
+        android:fillColor="#E6FFFFFF"
+        android:pathData="M45,28 C45,25.8 46.8,24 49,24 L62,24 C64.2,24 66,25.8 66,28 L66,80 C66,82.2 64.2,84 62,84 L49,84 C46.8,84 45,82.2 45,80 Z" />
+    <!-- Secondary split pane -->
+    <path
+        android:fillColor="#B3FFFFFF"
+        android:pathData="M71,28 C71,25.8 72.8,24 75,24 L80,24 C82.2,24 84,25.8 84,28 L84,80 C84,82.2 82.2,84 80,84 L75,84 C72.8,84 71,82.2 71,80 Z" />
+</vector>

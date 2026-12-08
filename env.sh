@@ -1,0 +1,7 @@
+export JAVA_HOME="$HOME/.mozbuild/jdk/jdk-25.0.5+8/Contents/Home"
+export ANDROID_HOME="$HOME/.mozbuild/android-sdk-macosx"
+export ANDROID_SDK_ROOT="$ANDROID_HOME"
+export ANDROID_BUNDLETOOL_PATH="$HOME/.mozbuild/bundletool.jar"
+export ANDROID_AVD_PATH="$HOME/.mozbuild/android-device/avd"
+mkdir -p "$ANDROID_AVD_PATH"
+export PATH="$ANDROID_HOME/platform-tools:$PATH"

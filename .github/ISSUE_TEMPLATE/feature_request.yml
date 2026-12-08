@@ -1,0 +1,30 @@
+name: Feature Request
+description: Suggest an improvement or new capability for Canover Browser
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What workflow or customization is missing or awkward today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you would like it to work while keeping Canover distraction-free and telemetry-free.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Themes & Visuals
+        - Privacy & App Lock
+        - Tabs & Navigation
+        - Settings & Backup
+        - Tablet / Foldables
+        - Other

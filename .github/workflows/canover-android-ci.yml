@@ -1,0 +1,167 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Note: `.github/workflows/README` reflects upstream Mozilla GitHub policy.
+# This workflow defines local/GitHub CI verification for the independent Canover fork.
+name: Canover Android CI
+
+on:
+  pull_request:
+    branches: ["fork/first", "main"]
+    paths:
+      - "mobile/android/**"
+      - ".github/workflows/canover-android-ci.yml"
+  push:
+    branches: ["fork/first", "main"]
+    paths:
+      - "mobile/android/**"
+      - ".github/workflows/canover-android-ci.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: canover-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build, Unit Tests & Zero-Telemetry Guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Static Zero-Telemetry & Trademark Guard
+        run: |
+          set -euo pipefail
+          # 1. Search telemetry JS extensions must remain removed
+          test ! -d mobile/android/android-components/components/feature/search/src/main/assets/extensions/ads
+          test ! -d mobile/android/android-components/components/feature/search/src/main/assets/extensions/search
+          # 2. Firefox legacy launcher icons must not return in variant res trees
+          ! find mobile/android/fenix/app/src -path '*/mipmap-*/ic_launcher*.webp' -o -path '*/mipmap-*/ic_launcher*.png' | grep -q .
+
+      - name: Compile Fenix Flagship & Flex Debug Unit Test Sources
+        working-directory: mobile/android/fenix
+        run: ./gradlew :app:compileFlagshipDebugUnitTestKotlin :app:compileFlexDebugUnitTestKotlin --console=plain
+
+      - name: Run Fenix Flagship Core & Canover Unit Tests
+        working-directory: mobile/android/fenix
+        run: |
+          ./gradlew :app:testFlagshipDebugUnitTest \
+            --tests "org.mozilla.fenix.utils.CanoverUiVariantTest" \
+            --tests "org.mozilla.fenix.settings.backup.*" \
+            --tests "org.mozilla.fenix.settings.biometric.*" \
+            --tests "org.mozilla.fenix.theme.*" \
+            --tests "org.mozilla.fenix.designsystem.*" \
+            --tests "org.mozilla.fenix.components.menu.compose.MainMenuTest" \
+            --tests "org.mozilla.fenix.components.menu.MenuFragmentTest" \
+            --tests "org.mozilla.fenix.components.menu.MenuDialogFragmentTest" \
+            --tests "org.mozilla.fenix.tabstray.ui.tabpage.TabLayoutTest" \
+            --tests "org.mozilla.fenix.home.StardustParallaxTest" \
+            --tests "org.mozilla.fenix.extension.WebExtensionPromptFeatureTest" \
+            --tests "org.mozilla.fenix.flex.FlexEditionIdentityTest" \
+            --console=plain
+
+      - name: Run Canover Flex Edition Unit & Compose Tests
+        working-directory: mobile/android/fenix
+        run: ./gradlew :app:testFlexDebugUnitTest --tests "org.mozilla.fenix.flex.*" --console=plain
+
+      - name: Run Add-on Permission Prompt Unit Tests
+        working-directory: mobile/android/android-components
+        run: |
+          ./gradlew :components:feature-addons:testDebugUnitTest \
+            --tests "mozilla.components.feature.addons.ui.PermissionsDialogFragmentTest" \
+            --console=plain
+
+      - name: Run Search Component Unit Tests
+        working-directory: mobile/android/android-components
+        run: ./gradlew :components:feature-search:testDebugUnitTest --console=plain
+
+      - name: Run Flagship & Flex Release Variant Lint
+        working-directory: mobile/android/fenix
+        run: ./gradlew :app:lintVitalReportFlagshipRelease :app:lintVitalReportFlexRelease --console=plain
+
+      - name: Verify Zero Glean in Flagship & Flex Release Runtime Classpaths
+        working-directory: mobile/android/fenix
+        run: |
+          ./gradlew :app:writeRuntimeDependenciesFlagshipRelease :app:writeRuntimeDependenciesFlexRelease --console=plain
+          for VARIANT in flagshipRelease flexRelease; do
+            SBOM=$(find "$GITHUB_WORKSPACE" -type f -path "*/app/sbom/${VARIANT}-runtime-dependencies.json" -print -quit)
+            test -n "$SBOM"
+            python3 - "$SBOM" "$VARIANT" <<'PY'
+            import json
+            import sys
+            from pathlib import Path
+
+            sbom = Path(sys.argv[1])
+            variant = sys.argv[2]
+            if not sbom.is_file() or sbom.stat().st_size == 0:
+                raise SystemExit(f"Missing {variant} runtime dependency report: {sbom}")
+
+            components = json.loads(sbom.read_text()).get("components")
+            if not isinstance(components, list):
+                raise SystemExit(f"{variant} runtime dependency report has no components list")
+
+            telemetry = [item for item in components if item.get("group") == "org.mozilla.telemetry"]
+            if telemetry:
+                names = ", ".join(f"{item.get('group')}:{item.get('name')}:{item.get('version')}" for item in telemetry)
+                raise SystemExit(f"Telemetry dependencies found in {variant} runtime classpath: {names}")
+
+            print(f"Verified zero telemetry artifacts among {len(components)} {variant} runtime dependencies")
+            PY
+          done
+
+  emulator-smoke:
+    name: Android Emulator UI Smoke Test (${{ matrix.device.form_factor }})
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        device:
+          - profile: pixel_2
+            form_factor: phone
+          - profile: pixel_tablet
+            form_factor: tablet
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install the app compile SDK
+        run: sdkmanager "platforms;android-37"
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run tab-grid Compose UI tests on Android Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: ${{ matrix.device.profile }}
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: cd mobile/android/fenix && ./gradlew :app:connectedFlagshipDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=org.mozilla.fenix.tabstray.ui.tabitems.TabGridTabItemTest --console=plain

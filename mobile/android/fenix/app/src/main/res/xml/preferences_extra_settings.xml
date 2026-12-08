@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This Source Code Form is subject to the terms of the Mozilla Public
+   - License, v. 2.0. If a copy of the MPL was not distributed with this
+   - file, You can obtain one at http://mozilla.org/MPL/2.0/. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        android:title="@string/preferences_extra_category_security"
+        app:iconSpaceReserved="false"
+        android:layout="@layout/preference_category_no_icon_style">
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/pref_key_app_lock"
+            app:iconSpaceReserved="false"
+            android:summary="@string/preferences_app_lock_summary"
+            android:title="@string/preferences_app_lock" />
+
+        <androidx.preference.ListPreference
+            android:defaultValue="2"
+            android:entries="@array/app_lock_timeout_names"
+            android:entryValues="@array/app_lock_timeout_values"
+            android:key="@string/pref_key_app_lock_timeout"
+            app:iconSpaceReserved="false"
+            android:title="@string/preferences_app_lock_timeout" />
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/pref_key_app_lock_security_questions"
+            app:iconSpaceReserved="false"
+            android:summary="@string/preferences_app_lock_security_questions_summary"
+            android:title="@string/preferences_app_lock_security_questions" />
+
+        <androidx.preference.Preference
+            android:key="@string/pref_key_app_lock_edit_security_questions"
+            app:iconSpaceReserved="false"
+            app:isPreferenceVisible="false"
+            android:title="@string/preferences_app_lock_edit_security_questions" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/preferences_extra_category_sound"
+        app:iconSpaceReserved="false"
+        android:layout="@layout/preference_category_no_icon_style">
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="@string/pref_key_pin_key_sounds"
+            app:iconSpaceReserved="false"
+            android:summary="@string/preferences_pin_key_sounds_summary"
+            android:title="@string/preferences_pin_key_sounds" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/preferences_extra_category_motion"
+        app:iconSpaceReserved="false"
+        android:layout="@layout/preference_category_no_icon_style">
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/pref_key_canover_reduce_motion"
+            app:iconSpaceReserved="false"
+            android:summary="@string/preferences_canover_reduce_motion_summary"
+            android:title="@string/preferences_canover_reduce_motion" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/preferences_extra_category_backup"
+        app:iconSpaceReserved="false"
+        android:layout="@layout/preference_category_no_icon_style">
+
+        <androidx.preference.Preference
+            android:key="@string/pref_key_backup_export"
+            app:iconSpaceReserved="false"
+            android:summary="@string/preferences_backup_export_summary"
+            android:title="@string/preferences_backup_export" />
+
+        <androidx.preference.Preference
+            android:key="@string/pref_key_backup_restore"
+            app:iconSpaceReserved="false"
+            android:summary="@string/preferences_backup_restore_summary"
+            android:title="@string/preferences_backup_restore" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:title="@string/preferences_extra_category_userscripts"
+        app:iconSpaceReserved="false"
+        android:layout="@layout/preference_category_no_icon_style">
+
+        <androidx.preference.Preference
+            android:key="@string/pref_key_extra_userscripts"
+            app:iconSpaceReserved="false"
+            android:summary="@string/preferences_extra_userscripts_summary"
+            android:title="@string/preferences_extra_userscripts" />
+    </PreferenceCategory>
+
+    <!-- Former Debug category: the Debug mode toggle and the sensitive-areas capture switch moved
+         into Hidden settings (About > tap the wordmark three times; UPDATE-317/318). -->
+    <PreferenceCategory
+        android:title="@string/preferences_extra_category_diagnostics"
+        app:iconSpaceReserved="false"
+        android:layout="@layout/preference_category_no_icon_style">
+
+        <androidx.preference.Preference
+            android:key="@string/pref_key_crash_logs"
+            app:iconSpaceReserved="false"
+            android:summary="@string/preferences_crash_logs_summary_none"
+            android:title="@string/preferences_crash_logs" />
+    </PreferenceCategory>
+</PreferenceScreen>
