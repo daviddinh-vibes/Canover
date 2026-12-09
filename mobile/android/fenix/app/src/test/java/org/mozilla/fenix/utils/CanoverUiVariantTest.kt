@@ -17,8 +17,8 @@ import org.mozilla.fenix.components.toolbar.ToolbarPosition
 @RunWith(AndroidJUnit4::class)
 class CanoverUiVariantTest {
     @Test
-    fun `debug variant keeps the current UI, version name, and privacy settings`() {
-        assertFalse(BuildConfig.CANOVER_FINAL_UI)
+    fun `debug variant renders the final Canover UI and keeps privacy settings`() {
+        assertTrue(BuildConfig.CANOVER_FINAL_UI)
         assertFalse(BuildConfig.TELEMETRY)
         assertTrue(BuildConfig.CRASH_REPORTING)
         assertEquals("1.0.0-beta.1-debug", BuildConfig.VERSION_NAME)

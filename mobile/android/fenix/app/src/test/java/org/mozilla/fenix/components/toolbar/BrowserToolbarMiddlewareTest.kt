@@ -255,7 +255,8 @@ class BrowserToolbarMiddlewareTest {
             val toolbarStore = buildStore()
 
             val toolbarBrowserActions = toolbarStore.state.displayState.browserActionsStart
-            assertEquals(emptyList<Action>(), toolbarBrowserActions)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEqualsTabCounterButton(expectedTabCounterButton(shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), toolbarBrowserActions[0] as TabCounterAction)
         }
 
     @Test
@@ -263,13 +264,8 @@ class BrowserToolbarMiddlewareTest {
         runTest(testDispatcher) {
             val toolbarStore = buildStore()
             val toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
-            val newTabButton = toolbarBrowserActions[0]
-            val tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            val menuButton = toolbarBrowserActions[2]
-            assertEqualsShortcutButton(expectedNewTabButton(), newTabButton as ActionButtonRes)
-            assertEqualsTabCounterButton(expectedTabCounterButton(), tabCounterButton)
-            assertEquals(expectedMenuButton(), menuButton)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEquals(expectedMenuButton(), toolbarBrowserActions[0])
         }
 
     @Test
@@ -278,13 +274,8 @@ class BrowserToolbarMiddlewareTest {
             settings.shouldUseBottomToolbar = true
             val toolbarStore = buildStore()
             val toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
-            val newTabButton = toolbarBrowserActions[0]
-            val tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            val menuButton = toolbarBrowserActions[2]
-            assertEqualsShortcutButton(expectedNewTabButton(), newTabButton as ActionButtonRes)
-            assertEqualsTabCounterButton(expectedBottomTabCounterButton(), tabCounterButton)
-            assertEquals(expectedMenuButton(), menuButton)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEquals(expectedMenuButton(), toolbarBrowserActions[0])
         }
 
     @Test
@@ -297,9 +288,9 @@ class BrowserToolbarMiddlewareTest {
 
             val toolbarStore = buildStore(middleware)
 
-            val toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            val tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            assertEqualsTabCounterButton(expectedTabCounterButton(1), tabCounterButton)
+            val toolbarBrowserActions = toolbarStore.state.displayState.browserActionsStart
+            val tabCounterButton = toolbarBrowserActions[0] as TabCounterAction
+            assertEqualsTabCounterButton(expectedTabCounterButton(1, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         }
 
     @Test
@@ -321,9 +312,9 @@ class BrowserToolbarMiddlewareTest {
 
             val toolbarStore = buildStore(middleware)
 
-            val toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            val tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            assertEqualsTabCounterButton(expectedTabCounterButton(2, true), tabCounterButton)
+            val toolbarBrowserActions = toolbarStore.state.displayState.browserActionsStart
+            val tabCounterButton = toolbarBrowserActions[0] as TabCounterAction
+            assertEqualsTabCounterButton(expectedTabCounterButton(2, true, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         }
 
     @Test
@@ -418,7 +409,7 @@ class BrowserToolbarMiddlewareTest {
             val toolbarStore = buildStore(middleware)
 
             var toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
+            assertEquals(1, toolbarBrowserActions.size)
 
             isWideScreen = true
 
@@ -426,13 +417,12 @@ class BrowserToolbarMiddlewareTest {
             testDispatcher.scheduler.advanceUntilIdle()
 
             toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
-            val newTabButton = toolbarBrowserActions[0]
-            val tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            val menuButton = toolbarBrowserActions[2]
-            assertEqualsShortcutButton(expectedNewTabButton(), newTabButton as ActionButtonRes)
-            assertEqualsTabCounterButton(expectedTabCounterButton(), tabCounterButton)
-            assertEquals(expectedMenuButton(), menuButton)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEquals(expectedMenuButton(), toolbarBrowserActions[0])
+            assertEqualsTabCounterButton(
+                expectedTabCounterButton(shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart),
+                toolbarStore.state.displayState.browserActionsStart[2] as TabCounterAction,
+            )
         }
 
     @Test
@@ -451,13 +441,8 @@ class BrowserToolbarMiddlewareTest {
             val toolbarStore = buildStore(middleware)
 
             var toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
-            val newTabButton = toolbarBrowserActions[0] as ActionButtonRes
-            val tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            val menuButton = toolbarBrowserActions[2] as ActionButtonRes
-            assertEqualsShortcutButton(expectedNewTabButton(), newTabButton)
-            assertEqualsTabCounterButton(expectedTabCounterButton(), tabCounterButton)
-            assertEquals(expectedMenuButton(), menuButton)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEquals(expectedMenuButton(), toolbarBrowserActions[0])
 
             isWideScreen = true
 
@@ -465,7 +450,8 @@ class BrowserToolbarMiddlewareTest {
             testDispatcher.scheduler.advanceUntilIdle()
 
             toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEquals(expectedMenuButton(), toolbarBrowserActions[0])
         }
 
     @Test
@@ -477,10 +463,10 @@ class BrowserToolbarMiddlewareTest {
 
             val toolbarStore = buildStore(middleware)
 
-            var toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
-            var tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            assertEqualsTabCounterButton(expectedTabCounterButton(0), tabCounterButton)
+            var toolbarStartActions = toolbarStore.state.displayState.browserActionsStart
+            assertEquals(1, toolbarStartActions.size)
+            var tabCounterButton = toolbarStartActions[0] as TabCounterAction
+            assertEqualsTabCounterButton(expectedTabCounterButton(0, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
 
             val newNormalTab = createTab("test.com", private = false)
             val newPrivateTab = createTab("test.com", private = true)
@@ -488,10 +474,10 @@ class BrowserToolbarMiddlewareTest {
             browserStore.dispatch(AddTabAction(newPrivateTab))
             testDispatcher.scheduler.advanceUntilIdle()
 
-            toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
-            tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            assertEqualsTabCounterButton(expectedTabCounterButton(1), tabCounterButton)
+            toolbarStartActions = toolbarStore.state.displayState.browserActionsStart
+            assertEquals(1, toolbarStartActions.size)
+            tabCounterButton = toolbarStartActions[0] as TabCounterAction
+            assertEqualsTabCounterButton(expectedTabCounterButton(1, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         }
 
     @Test
@@ -505,23 +491,24 @@ class BrowserToolbarMiddlewareTest {
 
             val toolbarStore = buildStore(middleware)
 
-            var toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
-            var tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            assertEqualsTabCounterButton(expectedTabCounterButton(1, true), tabCounterButton)
+            var toolbarStartActions = toolbarStore.state.displayState.browserActionsStart
+            assertEquals(1, toolbarStartActions.size)
+            var tabCounterButton = toolbarStartActions[0] as TabCounterAction
+            assertEqualsTabCounterButton(expectedTabCounterButton(1, true, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
 
             browserStore.dispatch(RemoveTabAction(initialPrivateTab.id))
             testDispatcher.scheduler.advanceUntilIdle()
 
-            toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
-            tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            assertEqualsTabCounterButton(expectedTabCounterButton(0, true), tabCounterButton)
+            toolbarStartActions = toolbarStore.state.displayState.browserActionsStart
+            assertEquals(1, toolbarStartActions.size)
+            tabCounterButton = toolbarStartActions[0] as TabCounterAction
+            assertEqualsTabCounterButton(expectedTabCounterButton(0, true, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         }
 
     @Test
     fun `WHEN clicking the new tab button THEN navigate to application's home screen`() {
-        val middleware = buildMiddleware()
+        val middleware = buildMiddleware(
+            isCanoverFinalUi = false,)
         val toolbarStore = buildStore(middleware)
         val newTabButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
         toolbarStore.dispatch(newTabButton.onClick as BrowserToolbarEvent)
@@ -532,7 +519,8 @@ class BrowserToolbarMiddlewareTest {
     @Test
     fun `GIVEN homepage as new tab is enabled WHEN clicking the new tab button THEN navigate to home screen without focus`() {
         settings.enableHomepageAsNewTab = true
-        val middleware = buildMiddleware()
+        val middleware = buildMiddleware(
+            isCanoverFinalUi = false,)
         val toolbarStore = buildStore(middleware)
         val newTabButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
         toolbarStore.dispatch(newTabButton.onClick as BrowserToolbarEvent)
@@ -543,7 +531,8 @@ class BrowserToolbarMiddlewareTest {
     @Test
     fun `WHEN clicking the new tab button with homepage search bar enabled THEN navigate to home screen without focus`() {
         settings.enableHomepageSearchBar = true
-        val middleware = buildMiddleware()
+        val middleware = buildMiddleware(
+            isCanoverFinalUi = false,)
         val toolbarStore = buildStore(middleware)
         val newTabButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
         toolbarStore.dispatch(newTabButton.onClick as BrowserToolbarEvent)
@@ -554,7 +543,8 @@ class BrowserToolbarMiddlewareTest {
     @Test
     fun `GIVEN homepage trending and recent searches is enabled WHEN clicking the new tab button THEN navigate to home screen without focus`() {
         settings.enableHomepageTrendingRecentSearch = true
-        val middleware = buildMiddleware()
+        val middleware = buildMiddleware(
+            isCanoverFinalUi = false,)
         val toolbarStore = buildStore(middleware)
         val newTabButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
         toolbarStore.dispatch(newTabButton.onClick as BrowserToolbarEvent)
@@ -568,7 +558,7 @@ class BrowserToolbarMiddlewareTest {
 
         val middleware = buildMiddleware()
         val toolbarStore = buildStore(middleware)
-        val menuButton = toolbarStore.state.displayState.browserActionsEnd[2] as ActionButtonRes
+        val menuButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
 
         toolbarStore.dispatch(menuButton.onClick as BrowserToolbarEvent)
 
@@ -586,7 +576,7 @@ class BrowserToolbarMiddlewareTest {
         val browsingModeManager = SimpleBrowsingModeManager(Normal)
         val middleware = buildMiddleware(browserStore = browserStore, browsingModeManager = browsingModeManager)
         val toolbarStore = buildStore(middleware)
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
 
         toolbarStore.dispatch(tabCounterButton.onClick)
 
@@ -618,7 +608,7 @@ class BrowserToolbarMiddlewareTest {
                 thumbnailsFeature = { thumbnailsFeature },
             )
         val toolbarStore = buildStore(middleware)
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
 
         toolbarStore.dispatch(tabCounterButton.onClick)
 
@@ -645,11 +635,11 @@ class BrowserToolbarMiddlewareTest {
         val browsingModeManager = SimpleBrowsingModeManager(Normal)
         val middleware = buildMiddleware(navController = navController, browsingModeManager = browsingModeManager)
         val toolbarStore = buildStore(middleware)
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
-        assertEqualsTabCounterButton(expectedTabCounterButton(0, false), tabCounterButton)
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
+        assertEqualsTabCounterButton(expectedTabCounterButton(0, false, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         val tabCounterMenuItems = (tabCounterButton.onLongClick as CombinedEventAndMenu).menu.items()
 
-        toolbarStore.dispatch((tabCounterMenuItems[0] as BrowserToolbarMenuButton).onClick!!)
+        toolbarStore.dispatch((tabCounterMenuItems[3] as BrowserToolbarMenuButton).onClick!!)
 
         assertEquals(Normal, browsingModeManager.mode)
         verify {
@@ -887,11 +877,11 @@ class BrowserToolbarMiddlewareTest {
         val browsingModeManager = SimpleBrowsingModeManager(Normal)
         val middleware = buildMiddleware(browsingModeManager = browsingModeManager)
         val toolbarStore = buildStore(middleware)
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
-        assertEqualsTabCounterButton(expectedTabCounterButton(0, false), tabCounterButton)
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
+        assertEqualsTabCounterButton(expectedTabCounterButton(0, false, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         val tabCounterMenuItems = (tabCounterButton.onLongClick as CombinedEventAndMenu).menu.items()
 
-        toolbarStore.dispatch((tabCounterMenuItems[1] as BrowserToolbarMenuButton).onClick!!)
+        toolbarStore.dispatch((tabCounterMenuItems[2] as BrowserToolbarMenuButton).onClick!!)
 
         assertEquals(Private, browsingModeManager.mode)
         verify {
@@ -920,11 +910,11 @@ class BrowserToolbarMiddlewareTest {
         val toolbarStore = buildStore(middleware)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
-        assertEqualsTabCounterButton(expectedTabCounterButton(2, true), tabCounterButton)
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
+        assertEqualsTabCounterButton(expectedTabCounterButton(2, true, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         val tabCounterMenuItems = (tabCounterButton.onLongClick as CombinedEventAndMenu).menu.items()
 
-        toolbarStore.dispatch((tabCounterMenuItems[3] as BrowserToolbarMenuButton).onClick!!)
+        toolbarStore.dispatch((tabCounterMenuItems[0] as BrowserToolbarMenuButton).onClick!!)
 
         assertEquals(Private, browsingModeManager.mode)
         verify {
@@ -952,11 +942,11 @@ class BrowserToolbarMiddlewareTest {
         val toolbarStore = buildStore(middleware)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
-        assertEqualsTabCounterButton(expectedTabCounterButton(1, false), tabCounterButton)
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
+        assertEqualsTabCounterButton(expectedTabCounterButton(1, false, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         val tabCounterMenuItems = (tabCounterButton.onLongClick as CombinedEventAndMenu).menu.items()
 
-        toolbarStore.dispatch((tabCounterMenuItems[3] as BrowserToolbarMenuButton).onClick!!)
+        toolbarStore.dispatch((tabCounterMenuItems[0] as BrowserToolbarMenuButton).onClick!!)
 
         assertEquals(Normal, browsingModeManager.mode)
         verify(exactly = 0) {
@@ -990,11 +980,11 @@ class BrowserToolbarMiddlewareTest {
         val toolbarStore = buildStore(middleware)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
-        assertEqualsTabCounterButton(expectedTabCounterButton(1, true), tabCounterButton)
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
+        assertEqualsTabCounterButton(expectedTabCounterButton(1, true, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         val tabCounterMenuItems = (tabCounterButton.onLongClick as CombinedEventAndMenu).menu.items()
 
-        toolbarStore.dispatch((tabCounterMenuItems[3] as BrowserToolbarMenuButton).onClick!!)
+        toolbarStore.dispatch((tabCounterMenuItems[0] as BrowserToolbarMenuButton).onClick!!)
 
         assertEquals(Private, browsingModeManager.mode)
         verify(exactly = 0) {
@@ -1032,11 +1022,11 @@ class BrowserToolbarMiddlewareTest {
         val toolbarStore = buildStore(middleware)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
-        assertEqualsTabCounterButton(expectedTabCounterButton(1, true), tabCounterButton)
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
+        assertEqualsTabCounterButton(expectedTabCounterButton(1, true, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         val tabCounterMenuItems = (tabCounterButton.onLongClick as CombinedEventAndMenu).menu.items()
 
-        toolbarStore.dispatch((tabCounterMenuItems[3] as BrowserToolbarMenuButton).onClick!!)
+        toolbarStore.dispatch((tabCounterMenuItems[0] as BrowserToolbarMenuButton).onClick!!)
 
         assertEquals(Private, browsingModeManager.mode)
         verify(exactly = 0) {
@@ -1080,11 +1070,11 @@ class BrowserToolbarMiddlewareTest {
         val toolbarStore = buildStore(middleware)
         testDispatcher.scheduler.advanceUntilIdle()
 
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
-        assertEqualsTabCounterButton(expectedTabCounterButton(1, true), tabCounterButton)
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
+        assertEqualsTabCounterButton(expectedTabCounterButton(1, true, shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
         val tabCounterMenuItems = (tabCounterButton.onLongClick as CombinedEventAndMenu).menu.items()
 
-        toolbarStore.dispatch((tabCounterMenuItems[3] as BrowserToolbarMenuButton).onClick!!)
+        toolbarStore.dispatch((tabCounterMenuItems[0] as BrowserToolbarMenuButton).onClick!!)
 
         assertEquals(Private, browsingModeManager.mode)
         verify(exactly = 0) {
@@ -1171,6 +1161,7 @@ class BrowserToolbarMiddlewareTest {
         val browserScreenStore = buildBrowserScreenStore()
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserScreenStore = browserScreenStore,
                 browserStore = browserStore,
             )
@@ -1206,6 +1197,7 @@ class BrowserToolbarMiddlewareTest {
         val browserScreenStore = buildBrowserScreenStore()
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserScreenStore = browserScreenStore,
                 browserStore = browserStore,
             )
@@ -1234,6 +1226,7 @@ class BrowserToolbarMiddlewareTest {
         val browserScreenStore = buildBrowserScreenStore()
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserScreenStore = browserScreenStore,
                 isWideScreen = { true },
                 isTallScreen = { false },
@@ -1261,6 +1254,7 @@ class BrowserToolbarMiddlewareTest {
         val browserScreenStore = buildBrowserScreenStore()
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserScreenStore = browserScreenStore,
                 isWideScreen = { true },
                 isTallScreen = { false },
@@ -1311,6 +1305,7 @@ class BrowserToolbarMiddlewareTest {
         val browserScreenStore = buildBrowserScreenStore()
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserScreenStore = browserScreenStore,
                 navController = navController,
                 isWideScreen = { true },
@@ -1353,6 +1348,7 @@ class BrowserToolbarMiddlewareTest {
         val browserScreenStore = buildBrowserScreenStore()
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserScreenStore = browserScreenStore,
                 isWideScreen = { true },
             )
@@ -1394,6 +1390,7 @@ class BrowserToolbarMiddlewareTest {
             val shareSheetLauncher = mockk<ShareSheetLauncher>(relaxed = true)
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserScreenStore = browserScreenStore,
                     browserStore = browserStore,
                     shareUseCases = ShareUseCases(browserStore, shareSheetLauncher, settings),
@@ -1441,6 +1438,7 @@ class BrowserToolbarMiddlewareTest {
             )
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserScreenStore = browserScreenStore,
                 browserStore = browserStore,
                 shareUseCases = ShareUseCases(browserStore, mockk<ShareSheetLauncher>(relaxed = true), settings),
@@ -1488,6 +1486,7 @@ class BrowserToolbarMiddlewareTest {
             )
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserScreenStore = browserScreenStore,
                 browserStore = browserStore,
                 shareUseCases = ShareUseCases(browserStore, mockk<ShareSheetLauncher>(relaxed = true), settings),
@@ -1542,6 +1541,7 @@ class BrowserToolbarMiddlewareTest {
             )
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserScreenStore = browserScreenStore,
                 browserStore = browserStore,
                 isWideScreen = { true },
@@ -1566,7 +1566,7 @@ class BrowserToolbarMiddlewareTest {
     }
 
     @Test
-    fun `GIVEN on a small width with tabstrip is enabled and not using the extended layout THEN show the tab strip shortcut, tab counter and menu as browser end actions`() {
+    fun `GIVEN on a small width with tabstrip is enabled and not using the extended layout THEN show the tab counter on start and the menu on end`() {
         settings.shouldUseExpandedToolbar = false
         settings.isTabStripEnabled = true
         settings.toolbarTabStripShortcutKey = ShortcutType.SHARE.value
@@ -1579,18 +1579,14 @@ class BrowserToolbarMiddlewareTest {
             )
         val toolbarStore = buildStore(middleware)
 
-        assertEquals(3, toolbarStore.state.displayState.browserActionsEnd.size)
-        val shortcutButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
-        val menuButton = toolbarStore.state.displayState.browserActionsEnd[2] as ActionButtonRes
-        assertEqualsShortcutButton(expectedShareButton(), shortcutButton)
-        assertNotEquals(expectedNewTabButton(), shortcutButton)
-        assertEqualsTabCounterButton(expectedTabCounterButton(), tabCounterButton)
-        assertEquals(expectedMenuButton(), menuButton)
+        assertEquals(1, toolbarStore.state.displayState.browserActionsEnd.size)
+        assertEquals(expectedMenuButton(), toolbarStore.state.displayState.browserActionsEnd[0])
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[0] as TabCounterAction
+        assertEqualsTabCounterButton(expectedTabCounterButton(shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
     }
 
     @Test
-    fun `GIVEN expanded toolbar with tabstrip and tall window WHEN changing to short window THEN show the tab strip shortcut, tab counter and menu`() =
+    fun `GIVEN expanded toolbar with tabstrip and tall window WHEN changing to short window THEN keep the release end actions`() =
         runTest(testDispatcher) {
             settings.isTabStripEnabled = true
             settings.shouldUseExpandedToolbar = true
@@ -1607,9 +1603,10 @@ class BrowserToolbarMiddlewareTest {
             val toolbarStore = buildStore(middleware)
 
             var navigationActions = toolbarStore.state.displayState.navigationActions
-            assertEquals(5, navigationActions.size)
+            assertEquals(0, navigationActions.size)
             var toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(0, toolbarBrowserActions.size)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEquals(expectedMenuButton(), toolbarBrowserActions[0])
 
             isTallScreen = false
             appStore.dispatch(AppAction.OrientationChange(Portrait))
@@ -1618,14 +1615,8 @@ class BrowserToolbarMiddlewareTest {
             navigationActions = toolbarStore.state.displayState.navigationActions
             assertEquals(0, navigationActions.size)
             toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
-            val shortcutButton = toolbarBrowserActions[0] as ActionButtonRes
-            val tabCounterButton = toolbarBrowserActions[1] as TabCounterAction
-            val menuButton = toolbarBrowserActions[2] as ActionButtonRes
-            assertEqualsShortcutButton(expectedShareButton(), shortcutButton)
-            assertNotEquals(expectedNewTabButton(), shortcutButton)
-            assertEqualsTabCounterButton(expectedTabCounterButton(), tabCounterButton)
-            assertEquals(expectedMenuButton(), menuButton)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEquals(expectedMenuButton(), toolbarBrowserActions[0])
         }
 
     @Test
@@ -1656,7 +1647,9 @@ class BrowserToolbarMiddlewareTest {
             }
         every { browserScreenState.pageTranslationStatus } returns pageTranslationStatus
 
-        var middleware = buildMiddleware(appStore)
+        var middleware = buildMiddleware(
+            appStore,
+            isCanoverFinalUi = false)
         var toolbarStore = buildStore(middleware)
 
         assertEquals(
@@ -1666,6 +1659,7 @@ class BrowserToolbarMiddlewareTest {
 
         middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 appStore = appStore,
                 isWideScreen = { true },
                 isTallScreen = { false },
@@ -1683,6 +1677,7 @@ class BrowserToolbarMiddlewareTest {
 
         middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 appStore = appStore,
                 isWideScreen = { false },
                 isTallScreen = { true },
@@ -1893,6 +1888,7 @@ class BrowserToolbarMiddlewareTest {
 
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserScreenStore = browserScreenStore,
                     browserStore = browserStore,
                     useCases = useCases,
@@ -1950,6 +1946,7 @@ class BrowserToolbarMiddlewareTest {
             }
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserScreenStore = browserScreenStore,
                     browserStore = browserStore,
                     useCases = useCases,
@@ -2007,6 +2004,7 @@ class BrowserToolbarMiddlewareTest {
             }
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserScreenStore = browserScreenStore,
                     browserStore = browserStore,
                     useCases = useCases,
@@ -2056,6 +2054,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     useCases = useCases,
                 )
@@ -2088,6 +2087,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     useCases = useCases,
                 )
@@ -2115,6 +2115,7 @@ class BrowserToolbarMiddlewareTest {
         runTest(testDispatcher) {
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     useCases = useCases,
                 )
@@ -2165,6 +2166,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     useCases = useCases,
                 )
@@ -2223,6 +2225,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     useCases = useCases,
                 )
@@ -2266,6 +2269,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     useCases = useCases,
                 )
@@ -2323,6 +2327,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     useCases = useCases,
                 )
@@ -2376,6 +2381,7 @@ class BrowserToolbarMiddlewareTest {
             every { tab.trackingProtection.ignoredOnTrackingProtection } returns false
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     ipProtectionStore = ipProtectionStore,
                     useCases = useCases,
@@ -2406,6 +2412,7 @@ class BrowserToolbarMiddlewareTest {
             every { tab.content.securityInfo } returns SecurityInfo.Unknown
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     ipProtectionStore = ipProtectionStore,
                     useCases = useCases,
@@ -2434,6 +2441,7 @@ class BrowserToolbarMiddlewareTest {
             every { tab.content.securityInfo } returns SecurityInfo.Insecure()
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     ipProtectionStore = ipProtectionStore,
                     useCases = useCases,
@@ -2462,6 +2470,7 @@ class BrowserToolbarMiddlewareTest {
             every { tab.content.url } returns "content://test"
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     ipProtectionStore = ipProtectionStore,
                     useCases = useCases,
@@ -2499,6 +2508,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     ipProtectionStore = ipProtectionStore,
                     useCases = useCases,
@@ -2543,6 +2553,7 @@ class BrowserToolbarMiddlewareTest {
             )
         val middleware =
             buildMiddleware(
+                isCanoverFinalUi = false,
                 browserStore = browserStore,
                 ipProtectionStore = ipProtectionStore,
                 useCases = useCases,
@@ -2591,6 +2602,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     ipProtectionStore = ipProtectionStore,
                     useCases = useCases,
@@ -2633,6 +2645,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     ipProtectionStore = ipProtectionStore,
                     useCases = useCases,
@@ -2681,6 +2694,7 @@ class BrowserToolbarMiddlewareTest {
                 )
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     ipProtectionStore = ipProtectionStore,
                     useCases = useCases,
@@ -2733,6 +2747,7 @@ class BrowserToolbarMiddlewareTest {
 
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserScreenStore = browserScreenStore,
                     browserStore = browserStore,
                 )
@@ -3229,7 +3244,7 @@ class BrowserToolbarMiddlewareTest {
     }
 
     @Test
-    fun `WHEN initializing the navigation bar AND should not use simple toolbar THEN add navigation bar actions`() =
+    fun `WHEN initializing the navigation bar AND should not use simple toolbar THEN add no navigation bar actions`() =
         runTest(testDispatcher) {
             settings.shouldUseExpandedToolbar = true
 
@@ -3237,20 +3252,7 @@ class BrowserToolbarMiddlewareTest {
             val toolbarStore = buildStore(middleware)
 
             val navigationActions = toolbarStore.state.displayState.navigationActions
-            assertEquals(5, navigationActions.size)
-            val bookmarkButton = navigationActions[0] as ActionButtonRes
-            val shareButton = navigationActions[1] as ActionButtonRes
-            val newTabButton = navigationActions[2] as ActionButtonRes
-            val tabCounterButton = navigationActions[3] as TabCounterAction
-            val menuButton = navigationActions[4] as ActionButtonRes
-            assertEquals(expectedBookmarkButton(Source.NavigationBar), bookmarkButton)
-            assertEquals(expectedShareButton(Source.NavigationBar), shareButton)
-            assertEquals(expectedNewTabButton(Source.NavigationBar), newTabButton)
-            assertEqualsTabCounterButton(
-                expectedTabCounterButton(source = Source.NavigationBar),
-                tabCounterButton,
-            )
-            assertEquals(expectedMenuButton(source = Source.NavigationBar), menuButton)
+            assertEquals(0, navigationActions.size)
         }
 
     @Test
@@ -3281,10 +3283,11 @@ class BrowserToolbarMiddlewareTest {
             val toolbarStore = buildStore(middleware)
 
             var navigationActions = toolbarStore.state.displayState.navigationActions
-            assertEquals(5, navigationActions.size)
+            assertEquals(0, navigationActions.size)
 
             var toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(0, toolbarBrowserActions.size)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEquals(expectedMenuButton(), toolbarBrowserActions[0])
 
             isWideScreen = true
             isTallScreen = false
@@ -3296,11 +3299,12 @@ class BrowserToolbarMiddlewareTest {
             assertEquals(0, navigationActions.size)
 
             toolbarBrowserActions = toolbarStore.state.displayState.browserActionsEnd
-            assertEquals(3, toolbarBrowserActions.size)
+            assertEquals(1, toolbarBrowserActions.size)
+            assertEquals(expectedMenuButton(), toolbarBrowserActions[0])
         }
 
     @Test
-    fun `GIVEN current page is bookmarked WHEN initializing navigation bar THEN show ACTIVE EditBookmark button`() =
+    fun `GIVEN current page is bookmarked WHEN initializing navigation bar THEN navigation actions stay empty`() =
         runTest(testDispatcher) {
             settings.shouldUseExpandedToolbar = true
 
@@ -3327,9 +3331,7 @@ class BrowserToolbarMiddlewareTest {
             testDispatcher.scheduler.advanceUntilIdle()
 
             val navigationActions = toolbarStore.state.displayState.navigationActions
-            val editButton = navigationActions.first() as ActionButtonRes
-
-            assertEquals(expectedEditBookmarkButton(Source.NavigationBar), editButton)
+            assertTrue(navigationActions.isEmpty())
         }
 
     @Test
@@ -3339,12 +3341,12 @@ class BrowserToolbarMiddlewareTest {
             val middleware = buildMiddleware(appStore = appStore)
             val toolbarStore = buildStore(middleware)
 
-            val initialMenuButton = toolbarStore.state.displayState.browserActionsEnd[2] as ActionButtonRes
+            val initialMenuButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEquals(expectedMenuButton(), initialMenuButton)
 
             appStore.dispatch(AppAction.MenuNotification.AddMenuNotification(SupportedMenuNotifications.Downloads))
             testDispatcher.scheduler.advanceUntilIdle()
-            val updatedMenuButton = toolbarStore.state.displayState.browserActionsEnd[2] as ActionButtonRes
+            val updatedMenuButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEquals(expectedMenuButton(true), updatedMenuButton)
         }
 
@@ -3358,12 +3360,12 @@ class BrowserToolbarMiddlewareTest {
             val middleware = buildMiddleware(appStore = appStore)
             val toolbarStore = buildStore(middleware)
 
-            val initialMenuButton = toolbarStore.state.displayState.browserActionsEnd[2] as ActionButtonRes
+            val initialMenuButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEquals(expectedMenuButton(true), initialMenuButton)
 
             appStore.dispatch(AppAction.MenuNotification.RemoveMenuNotification(SupportedMenuNotifications.Downloads))
             testDispatcher.scheduler.advanceUntilIdle()
-            val updatedMenuButton = toolbarStore.state.displayState.browserActionsEnd[2] as ActionButtonRes
+            val updatedMenuButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEquals(expectedMenuButton(), updatedMenuButton)
         }
 
@@ -3392,14 +3394,14 @@ class BrowserToolbarMiddlewareTest {
             val middleware = buildMiddleware(appStore = appStore)
             val toolbarStore = buildStore(middleware)
 
-            val initialMenuButton = toolbarStore.state.displayState.browserActionsEnd[2] as ActionButtonRes
+            val initialMenuButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEquals(expectedMenuButton(true), initialMenuButton)
 
             appStore.dispatch(
                 AppAction.MenuNotification.AddMenuNotification(SupportedMenuNotifications.NotDefaultBrowser)
             )
             testDispatcher.scheduler.advanceUntilIdle()
-            val updatedMenuButton = toolbarStore.state.displayState.browserActionsEnd[2] as ActionButtonRes
+            val updatedMenuButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEquals(expectedMenuButton(true), updatedMenuButton)
         }
 
@@ -3413,7 +3415,8 @@ class BrowserToolbarMiddlewareTest {
                     securityInfo = SecurityInfo.Secure(),
                 )
             val browserStore = BrowserStore(BrowserState(tabs = listOf(currentTab), selectedTabId = currentTab.id))
-            val middleware = buildMiddleware(browserStore = browserStore)
+            val middleware = buildMiddleware(
+                isCanoverFinalUi = false,browserStore = browserStore)
             val toolbarStore =
                 buildStore(middleware).also {
                     it.dispatch(BrowserToolbarAction.Init())
@@ -3440,7 +3443,8 @@ class BrowserToolbarMiddlewareTest {
         runTest(testDispatcher) {
             val currentTab = createTab("example.com", private = false)
             val browserStore = BrowserStore(BrowserState(tabs = listOf(currentTab), selectedTabId = currentTab.id))
-            val middleware = buildMiddleware(browserStore = browserStore)
+            val middleware = buildMiddleware(
+                isCanoverFinalUi = false,browserStore = browserStore)
             val toolbarStore =
                 buildStore(middleware).also {
                     it.dispatch(BrowserToolbarAction.Init())
@@ -3466,7 +3470,8 @@ class BrowserToolbarMiddlewareTest {
                     securityInfo = SecurityInfo.Secure(),
                 )
             val browserStore = BrowserStore(BrowserState(tabs = listOf(currentTab), selectedTabId = currentTab.id))
-            val middleware = buildMiddleware(browserStore = browserStore)
+            val middleware = buildMiddleware(
+                isCanoverFinalUi = false,browserStore = browserStore)
             val toolbarStore =
                 buildStore(middleware).also {
                     it.dispatch(BrowserToolbarAction.Init())
@@ -3492,7 +3497,8 @@ class BrowserToolbarMiddlewareTest {
                     securityInfo = SecurityInfo.Secure(),
                 )
             val browserStore = BrowserStore(BrowserState(tabs = listOf(currentTab), selectedTabId = currentTab.id))
-            val middleware = buildMiddleware(browserStore = browserStore)
+            val middleware = buildMiddleware(
+                isCanoverFinalUi = false,browserStore = browserStore)
             val toolbarStore =
                 buildStore(middleware).also {
                     it.dispatch(BrowserToolbarAction.Init())
@@ -3529,7 +3535,8 @@ class BrowserToolbarMiddlewareTest {
                     securityInfo = SecurityInfo.Secure(),
                 )
             val browserStore = BrowserStore(BrowserState(tabs = listOf(currentTab), selectedTabId = currentTab.id))
-            val middleware = buildMiddleware(browserStore = browserStore)
+            val middleware = buildMiddleware(
+                isCanoverFinalUi = false,browserStore = browserStore)
             val toolbarStore =
                 buildStore(middleware).also {
                     it.dispatch(BrowserToolbarAction.Init())
@@ -3575,6 +3582,7 @@ class BrowserToolbarMiddlewareTest {
             val browserScreenStore = buildBrowserScreenStore()
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserScreenStore = browserScreenStore,
                     isWideScreen = { true },
                 )
@@ -3600,7 +3608,8 @@ class BrowserToolbarMiddlewareTest {
         runTest(testDispatcher) {
             settings.toolbarSimpleShortcutKey = ShortcutType.HOMEPAGE.value
 
-            val middleware = buildMiddleware()
+            val middleware = buildMiddleware(
+                isCanoverFinalUi = false,)
             val toolbarStore = buildStore(middleware)
             val homepageButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             toolbarStore.dispatch(homepageButton.onClick as BrowserToolbarEvent)
@@ -3614,7 +3623,8 @@ class BrowserToolbarMiddlewareTest {
             settings.enableHomepageAsNewTab = true
             settings.toolbarSimpleShortcutKey = ShortcutType.HOMEPAGE.value
 
-            val middleware = buildMiddleware()
+            val middleware = buildMiddleware(
+                isCanoverFinalUi = false,)
             val toolbarStore = buildStore(middleware)
             val newTabButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             toolbarStore.dispatch(newTabButton.onClick as BrowserToolbarEvent)
@@ -3630,6 +3640,7 @@ class BrowserToolbarMiddlewareTest {
 
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserScreenStore = browserScreenStore,
                     isTallScreen = { false },
                     isWideScreen = { true },
@@ -3644,7 +3655,7 @@ class BrowserToolbarMiddlewareTest {
     fun `GIVEN simple toolbar uses the add bookmark shortcut AND the current page is not bookmarked WHEN initializing toolbar THEN show Bookmark in end browser actions`() =
         runTest(testDispatcher) {
             settings.toolbarSimpleShortcutKey = ShortcutType.BOOKMARK.value
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val bookmarkButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedBookmarkButton(), bookmarkButton)
@@ -3669,6 +3680,7 @@ class BrowserToolbarMiddlewareTest {
 
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore = browserStore,
                     bookmarksStorage = bookmarksStorage,
                 )
@@ -3694,7 +3706,7 @@ class BrowserToolbarMiddlewareTest {
 
             every { browserScreenState.pageTranslationStatus } returns pageTranslationStatus
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val translateButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedTranslateButton(), translateButton)
@@ -3714,7 +3726,7 @@ class BrowserToolbarMiddlewareTest {
 
             every { browserScreenState.pageTranslationStatus } returns pageTranslationStatus
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val translateButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedTranslateButton(isActive = true), translateButton)
@@ -3726,6 +3738,7 @@ class BrowserToolbarMiddlewareTest {
             settings.toolbarSimpleShortcutKey = ShortcutType.TRANSLATE.value
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     translationsFeatureSettings = TranslationsEnabledSettings.inMemory(isEnabledInitial = false)
                 )
 
@@ -3741,6 +3754,7 @@ class BrowserToolbarMiddlewareTest {
             settings.toolbarSimpleShortcutKey = ShortcutType.TRANSLATE.value
             val middleware =
                 buildMiddleware(
+                    isCanoverFinalUi = false,
                     browserStore =
                         BrowserStore(
                             BrowserState(translationEngine = TranslationsBrowserState(isEngineSupported = false))
@@ -3758,7 +3772,8 @@ class BrowserToolbarMiddlewareTest {
         runTest(testDispatcher) {
             settings.toolbarSimpleShortcutKey = ShortcutType.TRANSLATE.value
             val translationsFeatureSettings = TranslationsEnabledSettings.inMemory(isEnabledInitial = false)
-            val toolbarStore = buildStore(buildMiddleware(translationsFeatureSettings = translationsFeatureSettings))
+            val toolbarStore = buildStore(buildMiddleware(
+                isCanoverFinalUi = false,translationsFeatureSettings = translationsFeatureSettings))
             assertEqualsShortcutButton(
                 expectedNewTabButton(),
                 toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes,
@@ -3783,6 +3798,7 @@ class BrowserToolbarMiddlewareTest {
             val toolbarStore =
                 buildStore(
                     buildMiddleware(
+                        isCanoverFinalUi = false,
                         translationsFeatureSettings = translationsFeatureSettings,
                         browserStore = browserStore,
                     )
@@ -3806,7 +3822,7 @@ class BrowserToolbarMiddlewareTest {
         runTest(testDispatcher) {
             settings.toolbarSimpleShortcutKey = ShortcutType.HOMEPAGE.value
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val homepageButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedHomepageButton(), homepageButton)
@@ -3818,7 +3834,7 @@ class BrowserToolbarMiddlewareTest {
             settings.toolbarSimpleShortcutKey = ShortcutType.SUMMARIZE.value
             every { summarizationFeatureSettings.canShowFeature } returns true
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val shortcutButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedSummarizeButton(), shortcutButton)
@@ -3830,7 +3846,7 @@ class BrowserToolbarMiddlewareTest {
             settings.toolbarSimpleShortcutKey = ShortcutType.SUMMARIZE.value
             every { summarizationFeatureSettings.canShowFeature } returns false
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val shortcutButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedNewTabButton(), shortcutButton)
@@ -3843,7 +3859,8 @@ class BrowserToolbarMiddlewareTest {
             every { summarizationFeatureSettings.canShowFeature } returns true
             val browsingModeManager = SimpleBrowsingModeManager(Private)
 
-            val toolbarStore = buildStore(buildMiddleware(browsingModeManager = browsingModeManager))
+            val toolbarStore = buildStore(buildMiddleware(
+                isCanoverFinalUi = false,browsingModeManager = browsingModeManager))
 
             val shortcutButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedSummarizeButton(state = ActionButton.State.DISABLED), shortcutButton)
@@ -3872,7 +3889,7 @@ class BrowserToolbarMiddlewareTest {
         runTest(testDispatcher) {
             settings.toolbarSimpleShortcutKey = ShortcutType.BACK.value
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val backButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedGoBackButton(isActive = false), backButton)
@@ -3894,7 +3911,8 @@ class BrowserToolbarMiddlewareTest {
                         selectedTabId = tab.id,
                     )
                 )
-            val middleware = buildMiddleware(browserStore = browserStore)
+            val middleware = buildMiddleware(
+                isCanoverFinalUi = false,browserStore = browserStore)
             val toolbarStore = buildStore(middleware)
             testDispatcher.scheduler.advanceUntilIdle()
 
@@ -3903,7 +3921,7 @@ class BrowserToolbarMiddlewareTest {
         }
 
     @Test
-    fun `GIVEN simple toolbar use share shortcut AND wide window with tabstrip enabled WHEN initializing toolbar THEN only show one Share in end browser actions`() {
+    fun `GIVEN wide window with tabstrip enabled WHEN initializing toolbar THEN end browser actions only contain the menu`() {
         settings.isTabStripEnabled = true
         settings.toolbarTabStripShortcutKey = ShortcutType.SHARE.value
 
@@ -3915,13 +3933,10 @@ class BrowserToolbarMiddlewareTest {
             )
         val toolbarStore = buildStore(middleware)
 
-        assertEquals(3, toolbarStore.state.displayState.browserActionsEnd.size)
-        val shareButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
-        val tabCounterButton = toolbarStore.state.displayState.browserActionsEnd[1] as TabCounterAction
-        val menuButton = toolbarStore.state.displayState.browserActionsEnd[2] as ActionButtonRes
-        assertEqualsShortcutButton(expectedShareButton(), shareButton)
-        assertEqualsTabCounterButton(expectedTabCounterButton(), tabCounterButton)
-        assertNotEquals(expectedShareButton(), menuButton)
+        assertEquals(1, toolbarStore.state.displayState.browserActionsEnd.size)
+        assertEquals(expectedMenuButton(), toolbarStore.state.displayState.browserActionsEnd[0])
+        val tabCounterButton = toolbarStore.state.displayState.browserActionsStart[2] as TabCounterAction
+        assertEqualsTabCounterButton(expectedTabCounterButton(shouldUseBottomToolbar = true, source = Source.AddressBar.BrowserStart), tabCounterButton)
     }
 
     @Test
@@ -3931,7 +3946,7 @@ class BrowserToolbarMiddlewareTest {
             settings.toolbarSimpleShortcutKey = ShortcutType.NEW_TAB.value
             settings.toolbarTabStripShortcutKey = ShortcutType.BOOKMARK.value
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val primaryButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedBookmarkButton(), primaryButton)
@@ -3944,7 +3959,7 @@ class BrowserToolbarMiddlewareTest {
             settings.isTabStripEnabled = false
             settings.toolbarSimpleShortcutKey = ShortcutType.NEW_TAB.value
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val primaryButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutButton(expectedNewTabButton(), primaryButton)
@@ -3956,7 +3971,7 @@ class BrowserToolbarMiddlewareTest {
             settings.shouldUseBottomToolbar = true
             settings.toolbarSimpleShortcutKey = ShortcutType.NONE.value
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val browserEndActions = toolbarStore.state.displayState.browserActionsEnd
             assertEquals(2, browserEndActions.size)
@@ -3972,7 +3987,7 @@ class BrowserToolbarMiddlewareTest {
         runTest(testDispatcher) {
             settings.toolbarSimpleShortcutKey = ShortcutType.HOMEPAGE.value
 
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
 
             val shortcutButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             assertEqualsShortcutLongClick(shortcutButton.onLongClick)
@@ -3982,7 +3997,7 @@ class BrowserToolbarMiddlewareTest {
     fun `WHEN choosing to edit the shortcut THEN navigate to the toolbar shortcut setting`() =
         runTest(testDispatcher) {
             every { navController.currentDestination?.id } returns R.id.browserFragment
-            val toolbarStore = buildStore()
+            val toolbarStore = buildStore(buildMiddleware(isCanoverFinalUi = false))
             val shortcutButton = toolbarStore.state.displayState.browserActionsEnd[0] as ActionButtonRes
             val editShortcutOption =
                 assertIs<CombinedEventAndMenu>(shortcutButton.onLongClick).menu.items().first()
@@ -4002,7 +4017,7 @@ class BrowserToolbarMiddlewareTest {
         }
 
     @Test
-    fun `GIVEN expanded toolbar use translate shortcut AND current page is not translated WHEN initializing toolbar THEN show Translate in navigation actions`() =
+    fun `GIVEN expanded toolbar use translate shortcut AND current page is not translated WHEN initializing toolbar THEN navigation actions stay empty`() =
         runTest(testDispatcher) {
             settings.shouldUseExpandedToolbar = true
             settings.toolbarExpandedShortcutKey = ShortcutType.TRANSLATE.value
@@ -4018,12 +4033,11 @@ class BrowserToolbarMiddlewareTest {
 
             val toolbarStore = buildStore()
 
-            val translateButton = toolbarStore.state.displayState.navigationActions.first() as ActionButtonRes
-            assertEquals(expectedTranslateButton(source = Source.NavigationBar), translateButton)
+            assertTrue(toolbarStore.state.displayState.navigationActions.isEmpty())
         }
 
     @Test
-    fun `GIVEN expanded toolbar use translate shortcut AND current page is translated WHEN initializing toolbar THEN show ACTIVE Translate in navigation actions`() =
+    fun `GIVEN expanded toolbar use translate shortcut AND current page is translated WHEN initializing toolbar THEN navigation actions stay empty`() =
         runTest(testDispatcher) {
             settings.shouldUseExpandedToolbar = true
             settings.toolbarExpandedShortcutKey = ShortcutType.TRANSLATE.value
@@ -4039,12 +4053,11 @@ class BrowserToolbarMiddlewareTest {
 
             val toolbarStore = buildStore()
 
-            val translateButton = toolbarStore.state.displayState.navigationActions.first() as ActionButtonRes
-            assertEquals(expectedTranslateButton(isActive = true, source = Source.NavigationBar), translateButton)
+            assertTrue(toolbarStore.state.displayState.navigationActions.isEmpty())
         }
 
     @Test
-    fun `GIVEN expanded toolbar uses the translate shortcut but translations is disabled WHEN initializing toolbar THEN show the bookmark button in navigation actions`() =
+    fun `GIVEN expanded toolbar uses the translate shortcut but translations is disabled WHEN initializing toolbar THEN navigation actions stay empty`() =
         runTest(testDispatcher) {
             settings.shouldUseExpandedToolbar = true
             settings.toolbarExpandedShortcutKey = ShortcutType.TRANSLATE.value
@@ -4055,8 +4068,7 @@ class BrowserToolbarMiddlewareTest {
 
             val toolbarStore = buildStore(middleware)
 
-            val primaryButton = toolbarStore.state.displayState.navigationActions.first() as ActionButtonRes
-            assertEquals(expectedBookmarkButton(source = Source.NavigationBar), primaryButton)
+            assertTrue(toolbarStore.state.displayState.navigationActions.isEmpty())
         }
 
     @Test
@@ -4073,31 +4085,29 @@ class BrowserToolbarMiddlewareTest {
         }
 
     @Test
-    fun `GIVEN expanded toolbar use homepage shortcut WHEN initializing toolbar THEN show Homepage in navigation actions`() =
+    fun `GIVEN expanded toolbar use homepage shortcut WHEN initializing toolbar THEN navigation actions stay empty`() =
         runTest(testDispatcher) {
             settings.shouldUseExpandedToolbar = true
             settings.toolbarExpandedShortcutKey = ShortcutType.HOMEPAGE.value
 
             val toolbarStore = buildStore()
 
-            val homepageButton = toolbarStore.state.displayState.navigationActions.first() as ActionButtonRes
-            assertEquals(expectedHomepageButton(source = Source.NavigationBar), homepageButton)
+            assertTrue(toolbarStore.state.displayState.navigationActions.isEmpty())
         }
 
     @Test
-    fun `GIVEN expanded toolbar use back shortcut AND current page has no history WHEN initializing toolbar THEN show DISABLED Back in navigation actions`() =
+    fun `GIVEN expanded toolbar use back shortcut AND current page has no history WHEN initializing toolbar THEN navigation actions stay empty`() =
         runTest(testDispatcher) {
             settings.shouldUseExpandedToolbar = true
             settings.toolbarExpandedShortcutKey = ShortcutType.BACK.value
 
             val toolbarStore = buildStore()
 
-            val backButton = toolbarStore.state.displayState.navigationActions.first() as ActionButtonRes
-            assertEquals(expectedGoBackButton(isActive = false, source = Source.NavigationBar), backButton)
+            assertTrue(toolbarStore.state.displayState.navigationActions.isEmpty())
         }
 
     @Test
-    fun `GIVEN expanded toolbar use back shortcut AND current page has history WHEN initializing toolbar THEN show ACTIVE Back in navigation actions`() =
+    fun `GIVEN expanded toolbar use back shortcut AND current page has history WHEN initializing toolbar THEN navigation actions stay empty`() =
         runTest(testDispatcher) {
             settings.shouldUseExpandedToolbar = true
             settings.toolbarExpandedShortcutKey = ShortcutType.BACK.value
@@ -4117,8 +4127,7 @@ class BrowserToolbarMiddlewareTest {
             val toolbarStore = buildStore(middleware)
             testDispatcher.scheduler.advanceUntilIdle()
 
-            val backButton = toolbarStore.state.displayState.navigationActions.first() as ActionButtonRes
-            assertEquals(expectedGoBackButton(source = Source.NavigationBar), backButton)
+            assertTrue(toolbarStore.state.displayState.navigationActions.isEmpty())
         }
 
     @Test
@@ -4348,11 +4357,7 @@ class BrowserToolbarMiddlewareTest {
                                 onClick = CloseCurrentTab,
                             ),
                         )
-                        .apply {
-                            if (shouldUseBottomToolbar) {
-                                asReversed()
-                            }
-                        }
+                        .let { if (shouldUseBottomToolbar) it.asReversed() else it }
                 },
         )
 
@@ -4484,7 +4489,7 @@ class BrowserToolbarMiddlewareTest {
         isWideScreen: () -> Boolean = { false },
         isTallScreen: () -> Boolean = { true },
         scope: CoroutineScope = testScope,
-        isCanoverFinalUi: Boolean = false,
+        isCanoverFinalUi: Boolean = true,
     ) =
         BrowserToolbarMiddleware(
             uiContext = testContext,

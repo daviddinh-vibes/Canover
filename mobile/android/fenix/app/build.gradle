@@ -58,8 +58,9 @@ android {
         testInstrumentationRunnerArguments "detect-leaks": 'true'
         resValue "bool", "IS_DEBUG", "false"
         buildConfigField "boolean", "USE_RELEASE_VERSIONING", "false"
-        // Major Canover UI redesigns belong to the final/release variant. Keep the existing debug UI intact.
-        buildConfigField "boolean", "CANOVER_FINAL_UI", "false"
+        // Major Canover UI redesigns ship in every variant (owner decision 2026-12-09): debug and
+        // release render the same Canover toolbar and chrome, so debug builds are representative.
+        buildConfigField "boolean", "CANOVER_FINAL_UI", "true"
         // Edition identity and workspace feature gate. Flagship keeps workspaces disabled.
         buildConfigField "String", "CANOVER_EDITION", "\"flagship\""
         buildConfigField "boolean", "CANOVER_WORKSPACES", "false"
