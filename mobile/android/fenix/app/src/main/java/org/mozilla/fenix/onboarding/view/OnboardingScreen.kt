@@ -354,13 +354,8 @@ private fun OnboardingContent(
             Spacer(Modifier.weight(1f)).takeIf { !layout.isSmall }
 
             if (!layout.isSmall) {
-                PagerIndicator(
-                    pagerState = pagerState,
-                    modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 16.dp),
-                    activeColor = MaterialTheme.colorScheme.primary,
-                    inactiveColor = MaterialTheme.colorScheme.outlineVariant,
-                    leaveTrail = false,
-                )
+                // Single dot indicator - always show 1 dot
+                Box(modifier = Modifier.background(MaterialTheme.colorScheme.primary).padding(bottom = 16.dp).align(Alignment.CenterHorizontally))
             }
         }
     }
