@@ -34,11 +34,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
-import mozilla.components.compose.base.LinkText
-import mozilla.components.compose.base.LinkTextState
 import mozilla.components.compose.base.button.FilledButton
 import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.ScrollIndicator
@@ -233,26 +230,6 @@ private fun BodyText(
             }
         }
     }
-}
-
-@Composable
-private fun BodyLinkText(
-    text: String,
-    linkState: LinkTextState,
-) {
-    val style =
-        FirefoxTheme.typography.caption.copy(
-            textAlign = TextAlign.Start,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-
-    LinkText(
-        text = text,
-        linkTextStates = listOf(linkState),
-        style = style,
-        linkTextDecoration = TextDecoration.Underline,
-        shouldApplyAccessibleSize = true,
-    )
 }
 
 private fun String.updateFirstPlaceholder(text: String) = replace($$"%1$s", text)
