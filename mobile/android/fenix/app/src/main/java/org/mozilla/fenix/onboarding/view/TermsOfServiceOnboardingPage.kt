@@ -40,8 +40,6 @@ import androidx.compose.ui.unit.dp
 import mozilla.components.compose.base.LinkText
 import mozilla.components.compose.base.LinkTextState
 import mozilla.components.compose.base.button.FilledButton
-import mozilla.components.ui.animation.AnimatedIllustration
-import org.mozilla.fenix.FeatureFlags
 import org.mozilla.fenix.R
 import org.mozilla.fenix.compose.ScrollIndicator
 import org.mozilla.fenix.theme.FirefoxTheme
@@ -52,7 +50,6 @@ private val TOU_IMAGE_HEIGHT_SMALL_DEVICE = 130.dp
 private val kitImageResources =
     listOf(
         R.drawable.nova_onboarding_tou,
-        R.drawable.nova_onboarding_tou_2,
     )
 
 /**
@@ -132,18 +129,8 @@ fun TermsOfServiceOnboardingPage(
 
 @Composable
 private fun Header(pageState: OnboardingPageState) {
-    if (FeatureFlags.onboardingKitAnimationEnabled) {
-        AnimatedIllustration(
-            animationResource = R.raw.terms_of_use_hero_animation,
-            staticDrawableResource = R.drawable.terms_of_use_hero,
-            modifier = Modifier.height(pageState.imageHeight()),
-            contentDescription = null, // Decorative image only.
-            iterations = 1,
-            replayOnClick = true,
-        )
-    } else {
-        KitImage(pageState)
-    }
+    // Canover uses its own illustration. The Mozilla Firefox hero artwork is not used.
+    KitImage(pageState)
 
     Spacer(Modifier.height(20.dp))
 
@@ -211,39 +198,39 @@ private fun BodyText(
     eventHandler: OnboardingTermsOfServiceEventHandler,
 ) {
     with(termsOfService) {
-        Column(modifier = Modifier.padding(horizontal = FirefoxTheme.layout.space.static100)) {
-            val bodyOneLinkState =
-                LinkTextState(
-                    text = lineOneLinkText,
-                    url = lineOneLinkUrl,
-                    onClick = hapticOnLinkClick(eventHandler::onTermsOfServiceLinkClicked),
-                )
-            BodyLinkText(
-                lineOneText.updateFirstPlaceholder(lineOneLinkText),
-                bodyOneLinkState,
-            )
-
-            val bodyTwoLinkState =
-                LinkTextState(
-                    text = lineTwoLinkText,
-                    url = lineTwoLinkUrl,
-                    onClick = hapticOnLinkClick(eventHandler::onPrivacyNoticeLinkClicked),
-                )
-            BodyLinkText(
-                lineTwoText.updateFirstPlaceholder(lineTwoLinkText),
-                bodyTwoLinkState,
-            )
-
-            val bodyThreeLinkState =
-                LinkTextState(
-                    text = lineThreeLinkText,
-                    url = "", // No URL
-                    onClick = hapticOnLinkClick { eventHandler.onManagePrivacyPreferencesLinkClicked() },
-                )
-            BodyLinkText(
-                lineThreeText.updateFirstPlaceholder(lineThreeLinkText),
-                bodyThreeLinkState,
-            )
+        val line1 = lineOneText.updateFirstPlaceholder(lineOneLinkText).trim()
+        val line2 = lineTwoText.updateFirstPlaceholder(lineTwoLinkText).trim()
+        val line3 = lineThreeText.updateFirstPlaceholder(lineThreeLinkText).trim()
+        if (line1.isNotEmpty() || line2.isNotEmpty() || line3.isNotEmpty()) {
+            Column(modifier = Modifier.padding(horizontal = FirefoxTheme.layout.space.static100)) {
+                if (line1.isNotEmpty()) {
+                    Text(
+                        line1,
+                        style = FirefoxTheme.typography.caption.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Start,
+                        ),
+                    )
+                }
+                if (line2.isNotEmpty()) {
+                    Text(
+                        line2,
+                        style = FirefoxTheme.typography.caption.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Start,
+                        ),
+                    )
+                }
+                if (line3.isNotEmpty()) {
+                    Text(
+                        line3,
+                        style = FirefoxTheme.typography.caption.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Start,
+                        ),
+                    )
+                }
+            }
         }
     }
 }
