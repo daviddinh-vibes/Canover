@@ -2595,9 +2595,7 @@ class Settings(
             return false
         }
 
-        val shouldShowByDefaultConditions = featureEnabled && !hasUserBeenOnboarded
-
-        val shouldShow = shouldShowByDefaultConditions || enablePersistentOnboarding
+        val shouldShow = !hasUserBeenOnboarded
 
         if (shouldShow) {
             FxNimbus.features.junoOnboarding.recordExposure()
