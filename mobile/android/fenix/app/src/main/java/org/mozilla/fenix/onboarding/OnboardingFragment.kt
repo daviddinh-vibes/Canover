@@ -76,7 +76,7 @@ class OnboardingFragment : Fragment() {
     }
 
     private val allOnboardingPages by lazy {
-        pagesToDisplay(showDefaultBrowserPage = displayDefaultBrowserPage(requireContext()))
+        pagesToDisplay(showDefaultBrowserPage = displayDefaultBrowserPage(requireContext())).filter { it.type != OnboardingPageUiData.Type.MARKETING_DATA }
     }
 
     private val marketingPage by lazy {
@@ -88,7 +88,7 @@ class OnboardingFragment : Fragment() {
             .filter { page ->
                 when (page.type) {
                     OnboardingPageUiData.Type.MARKETING_DATA,
-                    OnboardingPageUiData.Type.DEFAULT_BROWSER -> false
+                    OnboardingPageUiData.Type.DEFAULT_BROWSER -> true
 
                     else -> true
                 }
@@ -283,7 +283,13 @@ class OnboardingFragment : Fragment() {
                 showDefaultBrowserPage,
                 jexlConditions,
             ) { condition ->
-                jexlHelper.evalJexlSafe(condition)
+                // Canover disables the Nimbus SDK, so the JEXL helper always returns false.
+                // Fall back to the literal condition values shipped with the app.
+                when (condition.trim()) {
+                    "true" -> true
+                    "false" -> false
+                    else -> jexlHelper.evalJexlSafe(condition)
+                }
             }
         }
     }
