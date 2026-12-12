@@ -394,7 +394,7 @@ features:
         description: >
           Whether to show the smaller height bottom addressbar with just the URL when entering text in a website.
         type: Boolean
-        default: false
+        default: true
 
   default-bottom-toolbar:
     description: Default toolbar position for new users.
@@ -403,7 +403,7 @@ features:
         description: >
           Whether to default the toolbar position to bottom.
         type: Boolean
-        default: false
+        default: true
 
   default-expanded-toolbar:
     description: Default expanded (bottom navigation) toolbar state for new users.
