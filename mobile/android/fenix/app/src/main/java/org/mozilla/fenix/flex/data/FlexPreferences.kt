@@ -12,14 +12,43 @@ import kotlinx.serialization.json.Json
 
 /** Docked panel tabs available in FlexPanelHost. */
 enum class FlexPanelType {
+    TABS,
     WORKSPACES,
     BOOKMARKS,
     HISTORY,
     ;
 
     companion object {
-        fun fromStorage(raw: String?): FlexPanelType =
-            entries.firstOrNull { it.name == raw } ?: WORKSPACES
+        fun fromStorage(raw: String?): FlexPanelType = when (raw) {
+            // Stored WORKSPACES used to hold both lists. Migrate it to the new TABS panel.
+            "WORKSPACES" -> TABS
+            else -> entries.firstOrNull { it.name == raw } ?: TABS
+        }
+    }
+}
+
+/** Where the Fast action button sits on screen. Middle is the demo default. */
+enum class FlexFastActionSide {
+    MIDDLE,
+    LEFT,
+    RIGHT,
+    ;
+
+    companion object {
+        fun fromStorage(raw: String?): FlexFastActionSide =
+            entries.firstOrNull { it.name == raw } ?: MIDDLE
+    }
+}
+
+/** What a quick tap on the Fast action button does. Recent is the demo default. */
+enum class FlexFastActionTap {
+    RECENT,
+    NEXT,
+    ;
+
+    companion object {
+        fun fromStorage(raw: String?): FlexFastActionTap =
+            entries.firstOrNull { it.name == raw } ?: RECENT
     }
 }
 
@@ -77,7 +106,7 @@ class FlexPreferences(
         set(value) = prefs.edit { putInt(KEY_PANEL_WIDTH_DP, value.coerceIn(MIN_PANEL_WIDTH_DP, MAX_PANEL_WIDTH_DP)) }
 
     var activePanel: FlexPanelType
-        get() = FlexPanelType.fromStorage(prefs.getString(KEY_ACTIVE_PANEL, FlexPanelType.WORKSPACES.name))
+        get() = FlexPanelType.fromStorage(prefs.getString(KEY_ACTIVE_PANEL, FlexPanelType.TABS.name))
         set(value) = prefs.edit { putString(KEY_ACTIVE_PANEL, value.name) }
 
     var sidebarItems: List<FlexSidebarItem>
@@ -111,6 +140,22 @@ class FlexPreferences(
             putString(KEY_SIDEBAR_ITEMS, FlexSidebarConfig.encode(value))
             putBoolean(KEY_MIGRATED_CTRL_WEBAPP, true)
         }
+
+    var fastActionEnabled: Boolean
+        get() = prefs.getBoolean(KEY_FAST_ACTION_ENABLED, true)
+        set(value) = prefs.edit { putBoolean(KEY_FAST_ACTION_ENABLED, value) }
+
+    var fastActionSide: FlexFastActionSide
+        get() = FlexFastActionSide.fromStorage(prefs.getString(KEY_FAST_ACTION_SIDE, FlexFastActionSide.MIDDLE.name))
+        set(value) = prefs.edit { putString(KEY_FAST_ACTION_SIDE, value.name) }
+
+    var fastActionBolt: Boolean
+        get() = prefs.getBoolean(KEY_FAST_ACTION_BOLT, false)
+        set(value) = prefs.edit { putBoolean(KEY_FAST_ACTION_BOLT, value) }
+
+    var fastActionTap: FlexFastActionTap
+        get() = FlexFastActionTap.fromStorage(prefs.getString(KEY_FAST_ACTION_TAP, FlexFastActionTap.RECENT.name))
+        set(value) = prefs.edit { putString(KEY_FAST_ACTION_TAP, value.name) }
 
     var menuItems: List<FlexMenuItem>
         get() = FlexMenuConfig.decode(prefs.getString(KEY_MENU_ITEMS, null))
@@ -157,5 +202,9 @@ class FlexPreferences(
         private const val KEY_MIGRATED_CTRL_WEBAPP = "flex_migrated_ctrl_webapp_v1"
         private const val KEY_MENU_ITEMS = "flex_menu_items"
         private const val KEY_WORKSPACE_ICONS = "flex_workspace_icons"
+        private const val KEY_FAST_ACTION_ENABLED = "flex_fast_action_enabled"
+        private const val KEY_FAST_ACTION_SIDE = "flex_fast_action_side"
+        private const val KEY_FAST_ACTION_BOLT = "flex_fast_action_bolt"
+        private const val KEY_FAST_ACTION_TAP = "flex_fast_action_tap"
     }
 }

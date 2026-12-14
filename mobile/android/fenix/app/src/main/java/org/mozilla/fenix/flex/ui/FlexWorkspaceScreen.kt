@@ -122,6 +122,7 @@ fun FlexWorkspaceScreen(
     onSelectPanel: (FlexPanelType) -> Unit,
     onClosePanel: () -> Unit,
     onSelectWorkspace: (String) -> Unit,
+    onPickWorkspaceIcon: (workspaceId: String, iconKey: String?) -> Unit = { _, _ -> },
     onCreateWorkspace: () -> Unit,
     onDeleteWorkspace: (String) -> Unit,
     sidebarCallbacks: FlexSidebarCallbacks,
@@ -145,6 +146,12 @@ fun FlexWorkspaceScreen(
     onOpenChangeWorkspaces: () -> Unit = {},
     visiblePaneCount: Int = 1,
     webAppModeActive: Boolean = false,
+    fastActionEnabled: Boolean = true,
+    fastActionSide: org.mozilla.fenix.flex.data.FlexFastActionSide = org.mozilla.fenix.flex.data.FlexFastActionSide.MIDDLE,
+    fastActionBolt: Boolean = false,
+    fastActionTap: org.mozilla.fenix.flex.data.FlexFastActionTap = org.mozilla.fenix.flex.data.FlexFastActionTap.RECENT,
+    onFastActionTabs: () -> Unit = {},
+    fastActionSelectedTabId: String? = null,
     webAppTitle: String = "",
     onWebAppHome: () -> Unit = {},
     onRenameWebApp: (() -> Unit)? = null,
@@ -214,12 +221,14 @@ fun FlexWorkspaceScreen(
                         workspaces = workspaces,
                         activeWorkspaceId = activeWorkspaceId,
                         activeWorkspaceTabs = tabs,
+                        workspaceIcons = workspaceIcons,
                         bookmarks = bookmarks,
                         history = history,
                         panelWidth = panelWidth,
                         onResizePanelWidth = onResizePanelWidth,
                         onSelectPanel = onSelectPanel,
                         onSelectWorkspace = onSelectWorkspace,
+                        onPickWorkspaceIcon = onPickWorkspaceIcon,
                         onCreateWorkspace = onCreateWorkspace,
                         onDeleteWorkspace = onDeleteWorkspace,
                         onReorderWorkspace = onReorderWorkspace,
@@ -301,6 +310,23 @@ fun FlexWorkspaceScreen(
                             modifier = Modifier.align(Alignment.TopStart),
                         )
                     }
+
+                    if (!webAppModeActive) {
+                        FlexFastActionButton(
+                            enabled = fastActionEnabled,
+                            side = fastActionSide,
+                            bolt = fastActionBolt,
+                            tapMode = fastActionTap,
+                            tabs = tabs,
+                            selectedTabId = fastActionSelectedTabId ?: tabs.firstOrNull { it.isSelected }?.id,
+                            onSwitchTab = onSelectTab,
+                            onNewTab = onNewTab,
+                            onOpenTabs = onFastActionTabs,
+                            onOpenSettings = sidebarCallbacks.onSettings,
+                            onReload = sidebarCallbacks.onReload,
+                            onOpenMore = sidebarCallbacks.onMainMenu,
+                        )
+                    }
                 }
             }
 
@@ -311,12 +337,14 @@ fun FlexWorkspaceScreen(
                         workspaces = workspaces,
                         activeWorkspaceId = activeWorkspaceId,
                         activeWorkspaceTabs = tabs,
+                        workspaceIcons = workspaceIcons,
                         bookmarks = bookmarks,
                         history = history,
                         panelWidth = panelWidth,
                         onResizePanelWidth = onResizePanelWidth,
                         onSelectPanel = onSelectPanel,
                         onSelectWorkspace = onSelectWorkspace,
+                        onPickWorkspaceIcon = onPickWorkspaceIcon,
                         onCreateWorkspace = onCreateWorkspace,
                         onDeleteWorkspace = onDeleteWorkspace,
                         onReorderWorkspace = onReorderWorkspace,

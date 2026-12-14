@@ -268,6 +268,10 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                         var activePanel by remember { mutableStateOf(flexPrefs.activePanel) }
                         var addressBarExpanded by remember { mutableStateOf(false) }
                         var showMainMenu by remember { mutableStateOf(false) }
+                        var fastActionEnabled by remember { mutableStateOf(flexPrefs.fastActionEnabled) }
+                        var fastActionSide by remember { mutableStateOf(flexPrefs.fastActionSide) }
+                        var fastActionBolt by remember { mutableStateOf(flexPrefs.fastActionBolt) }
+                        var fastActionTap by remember { mutableStateOf(flexPrefs.fastActionTap) }
                         var showCustomizeDialog by remember { mutableStateOf(false) }
                         var showCreateWorkspaceDialog by remember { mutableStateOf(false) }
                         var showCommandPalette by remember { mutableStateOf(false) }
@@ -663,12 +667,27 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                             },
                             workspacesDropdownOpen = workspacesDropdownOpen,
                             workspaceIcons = workspaceIcons,
+                            onPickWorkspaceIcon = { workspaceId, iconKey ->
+                                flexPrefs.setWorkspaceIcon(workspaceId, iconKey)
+                                workspaceIconsState.value = flexPrefs.workspaceIcons
+                            },
                             onDismissWorkspacesDropdown = { workspacesDropdownOpen = false },
                             onOpenChangeWorkspaces = {
                                 findNavController().navigate(R.id.flexChangeWorkspacesFragment)
                             },
                             visiblePaneCount = splitState.visiblePanes.size,
                             webAppModeActive = webAppModeActive,
+                            fastActionEnabled = fastActionEnabled,
+                            fastActionSide = fastActionSide,
+                            fastActionBolt = fastActionBolt,
+                            fastActionTap = fastActionTap,
+                            fastActionSelectedTabId = focusedTabId,
+                            onFastActionTabs = {
+                                activePanel = FlexPanelType.TABS
+                                panelVisible = true
+                                flexPrefs.activePanel = activePanel
+                                flexPrefs.panelVisible = true
+                            },
                             webAppTitle = customWebAppTitle.ifBlank { currentTitle.ifBlank { currentUrl } },
                             onWebAppHome = {
                                 val homeTarget = webAppHomeUrl.ifBlank { currentUrl }
@@ -1073,13 +1092,33 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                                     autoHideSidebar = enabled
                                     flexPrefs.autoHideSidebar = enabled
                                 },
+                                fastActionEnabled = fastActionEnabled,
+                                onUpdateFastActionEnabled = { enabled ->
+                                    fastActionEnabled = enabled
+                                    flexPrefs.fastActionEnabled = enabled
+                                },
+                                fastActionSide = fastActionSide,
+                                onUpdateFastActionSide = { side ->
+                                    fastActionSide = side
+                                    flexPrefs.fastActionSide = side
+                                },
+                                fastActionBolt = fastActionBolt,
+                                onUpdateFastActionBolt = { enabled ->
+                                    fastActionBolt = enabled
+                                    flexPrefs.fastActionBolt = enabled
+                                },
+                                fastActionTap = fastActionTap,
+                                onUpdateFastActionTap = { tap ->
+                                    fastActionTap = tap
+                                    flexPrefs.fastActionTap = tap
+                                },
                                 onDismiss = { showCustomizeDialog = false },
                             )
                         }
 
                         if (showCreateWorkspaceDialog) {
                             FlexCreateWorkspaceDialog(
-                                onConfirm = { name, accent ->
+                                onConfirm = { name, accent, iconKey ->
                                     showCreateWorkspaceDialog = false
                                     viewLifecycleOwner.lifecycleScope.launch {
                                         val ws = repository.createWorkspace(
@@ -1087,6 +1126,8 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                                             accent = accent,
                                             sidebarSide = sidebarSide,
                                         )
+                                        flexPrefs.setWorkspaceIcon(ws.id, iconKey)
+                                        workspaceIconsState.value = flexPrefs.workspaceIcons
                                         activeWorkspaceId = ws.id
                                         flexPrefs.lastWorkspaceId = ws.id
                                         // Seed the new workspace with a blank tab so New Tab and address

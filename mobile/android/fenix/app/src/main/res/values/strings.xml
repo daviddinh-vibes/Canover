@@ -4436,6 +4436,25 @@
     <string name="flex_home_title">Canover Flex</string>
     <string name="flex_home_search_hint">Search or enter address</string>
     <string name="canover_fab_new_tab_content_description">New tab</string>
+    <string name="flex_fast_action_content_description">Fast action button. Tap to switch tabs, hold for more actions</string>
+    <string name="flex_fast_action_tabs">Tabs</string>
+    <string name="flex_fast_action_settings">Settings</string>
+    <string name="flex_fast_action_reload">Reload</string>
+    <string name="flex_fast_action_more">More</string>
+    <string name="flex_fast_action_only_one_tab">Only one tab open</string>
+    <string name="flex_fast_action_title">Fast action button</string>
+    <string name="flex_fast_action_summary">Tap to switch tabs. Hold for tabs, settings, reload and more.</string>
+    <string name="flex_fast_action_side">Button side</string>
+    <string name="flex_fast_action_side_summary">Which edge it sits on.</string>
+    <string name="flex_fast_action_middle">Middle</string>
+    <string name="flex_fast_action_left">Left</string>
+    <string name="flex_fast_action_right">Right</string>
+    <string name="flex_fast_action_bolt">Lightning bolt icon</string>
+    <string name="flex_fast_action_bolt_summary">Swap the three lines on the button for a bolt.</string>
+    <string name="flex_fast_action_tap">Tap action</string>
+    <string name="flex_fast_action_tap_summary">Recent switches back to the tab you used last. Next goes down the list.</string>
+    <string name="flex_fast_action_recent">Recent</string>
+    <string name="flex_fast_action_next">Next</string>
     <string name="flex_settings_shortcut_title">Flex shortcut</string>
     <string name="flex_settings_shortcut_summary">Open the Canover Flex shortcut settings</string>
     <string name="pref_key_flex_settings_shortcut" translatable="false">pref_key_flex_settings_shortcut</string>
@@ -4468,6 +4487,8 @@
     <string name="flex_sidebar_add_website">Add website</string>
     <string name="flex_sidebar_add_extension">Add extension</string>
     <string name="flex_sidebar_reset_defaults">Reset defaults</string>
+    <string name="flex_panel_tabs_tab">Tabs</string>
+    <string name="flex_home_workspace_icon_label">Workspace icon</string>
     <string name="flex_panel_workspaces_tab">Workspaces</string>
     <string name="flex_panel_bookmarks_tab">Bookmarks</string>
     <string name="flex_panel_history_tab">History</string>

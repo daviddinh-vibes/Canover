@@ -800,6 +800,14 @@ fun FlexSidebarCustomizeDialog(
     onUpdateSide: (FlexSidebarSide) -> Unit,
     onUpdateAutoHide: (Boolean) -> Unit = {},
     onDismiss: () -> Unit,
+    fastActionEnabled: Boolean = true,
+    onUpdateFastActionEnabled: (Boolean) -> Unit = {},
+    fastActionSide: org.mozilla.fenix.flex.data.FlexFastActionSide = org.mozilla.fenix.flex.data.FlexFastActionSide.MIDDLE,
+    onUpdateFastActionSide: (org.mozilla.fenix.flex.data.FlexFastActionSide) -> Unit = {},
+    fastActionBolt: Boolean = false,
+    onUpdateFastActionBolt: (Boolean) -> Unit = {},
+    fastActionTap: org.mozilla.fenix.flex.data.FlexFastActionTap = org.mozilla.fenix.flex.data.FlexFastActionTap.RECENT,
+    onUpdateFastActionTap: (org.mozilla.fenix.flex.data.FlexFastActionTap) -> Unit = {},
 ) {
     var showAddWebsiteDialog by remember { mutableStateOf(false) }
 
@@ -830,6 +838,124 @@ fun FlexSidebarCustomizeDialog(
                             text = stringResource(R.string.flex_sidebar_position_right) +
                                 if (sidebarSide == FlexSidebarSide.RIGHT) " ✓" else "",
                         )
+                    }
+                }
+
+                // Fast action button settings
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.flex_fast_action_title),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Text(
+                            text = stringResource(R.string.flex_fast_action_summary),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = fastActionEnabled,
+                        onCheckedChange = onUpdateFastActionEnabled,
+                        modifier = Modifier.testTag("flex_fast_action_switch"),
+                    )
+                }
+
+                if (fastActionEnabled) {
+                    Text(
+                        text = stringResource(R.string.flex_fast_action_side),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.flex_fast_action_side_summary),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = { onUpdateFastActionSide(org.mozilla.fenix.flex.data.FlexFastActionSide.MIDDLE) },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.flex_fast_action_middle) +
+                                    if (fastActionSide == org.mozilla.fenix.flex.data.FlexFastActionSide.MIDDLE) " ✓" else "",
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = { onUpdateFastActionSide(org.mozilla.fenix.flex.data.FlexFastActionSide.LEFT) },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.flex_fast_action_left) +
+                                    if (fastActionSide == org.mozilla.fenix.flex.data.FlexFastActionSide.LEFT) " ✓" else "",
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = { onUpdateFastActionSide(org.mozilla.fenix.flex.data.FlexFastActionSide.RIGHT) },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.flex_fast_action_right) +
+                                    if (fastActionSide == org.mozilla.fenix.flex.data.FlexFastActionSide.RIGHT) " ✓" else "",
+                            )
+                        }
+                    }
+
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.flex_fast_action_bolt),
+                                style = MaterialTheme.typography.bodyMedium,
+                            )
+                            Text(
+                                text = stringResource(R.string.flex_fast_action_bolt_summary),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = fastActionBolt,
+                            onCheckedChange = onUpdateFastActionBolt,
+                            modifier = Modifier.testTag("flex_fast_action_bolt_switch"),
+                        )
+                    }
+
+                    Text(
+                        text = stringResource(R.string.flex_fast_action_tap),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(top = 4.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.flex_fast_action_tap_summary),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = { onUpdateFastActionTap(org.mozilla.fenix.flex.data.FlexFastActionTap.RECENT) },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.flex_fast_action_recent) +
+                                    if (fastActionTap == org.mozilla.fenix.flex.data.FlexFastActionTap.RECENT) " ✓" else "",
+                            )
+                        }
+                        OutlinedButton(
+                            onClick = { onUpdateFastActionTap(org.mozilla.fenix.flex.data.FlexFastActionTap.NEXT) },
+                            modifier = Modifier.weight(1f),
+                        ) {
+                            Text(
+                                text = stringResource(R.string.flex_fast_action_next) +
+                                    if (fastActionTap == org.mozilla.fenix.flex.data.FlexFastActionTap.NEXT) " ✓" else "",
+                            )
+                        }
                     }
                 }
 

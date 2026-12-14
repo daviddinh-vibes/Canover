@@ -66,12 +66,14 @@ fun FlexPanelHost(
     workspaces: List<FlexWorkspace>,
     activeWorkspaceId: String?,
     activeWorkspaceTabs: List<FlexTabUiItem>,
+    workspaceIcons: Map<String, String> = emptyMap(),
     bookmarks: List<FlexBookmarkItem> = emptyList(),
     history: List<FlexHistoryItem> = emptyList(),
     panelWidth: Dp = 280.dp,
     onResizePanelWidth: (deltaDp: Int) -> Unit = {},
     onSelectPanel: (FlexPanelType) -> Unit,
     onSelectWorkspace: (String) -> Unit,
+    onPickWorkspaceIcon: (workspaceId: String, iconKey: String?) -> Unit = { _, _ -> },
     onCreateWorkspace: () -> Unit,
     onDeleteWorkspace: (String) -> Unit,
     onReorderWorkspace: (fromIndex: Int, toIndex: Int) -> Unit = { _, _ -> },
@@ -83,6 +85,7 @@ fun FlexPanelHost(
     modifier: Modifier = Modifier,
 ) {
     val cardRadius = LocalFlexKustomCornerRadius.current ?: 12.dp
+    var iconPickerWorkspaceId by remember { mutableStateOf<String?>(null) }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         tonalElevation = 3.dp,
@@ -107,6 +110,12 @@ fun FlexPanelHost(
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     modifier = Modifier.weight(1f),
                 ) {
+                    PanelTabChip(
+                        label = stringResource(R.string.flex_panel_tabs_tab),
+                        selected = activePanel == FlexPanelType.TABS,
+                        tag = "flex_panel_tab_tabs",
+                        onClick = { onSelectPanel(FlexPanelType.TABS) },
+                    )
                     PanelTabChip(
                         label = stringResource(R.string.flex_panel_workspaces_tab),
                         selected = activePanel == FlexPanelType.WORKSPACES,
@@ -188,6 +197,20 @@ fun FlexPanelHost(
                                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                                 ) {
                                     Box(
+                                        contentAlignment = Alignment.Center,
+                                        modifier = Modifier
+                                            .size(30.dp)
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .clickable(role = Role.Button) { iconPickerWorkspaceId = ws.id }
+                                            .testTag("flex_ws_icon_pick_${ws.id}"),
+                                    ) {
+                                        FlexWorkspaceAssignedIcon(
+                                            iconKey = workspaceIcons[ws.id],
+                                            contentDescription = null,
+                                            size = 20.dp,
+                                        )
+                                    }
+                                    Box(
                                         modifier = Modifier
                                             .size(10.dp)
                                             .clip(CircleShape)
@@ -218,11 +241,34 @@ fun FlexPanelHost(
                             }
                         }
 
-                        if (activeWorkspaceTabs.isNotEmpty()) {
-                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                    }
+                }
+
+                FlexPanelType.TABS -> {
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
+                            .testTag("flex_tabs_panel"),
+                    ) {
+                        if (activeWorkspaceTabs.isEmpty()) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier.weight(1f).fillMaxWidth(),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.flex_tab_new),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        } else {
                             activeWorkspaceTabs.forEach { tab ->
                                 Row(
                                     verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clip(RoundedCornerShape(10.dp))
@@ -234,10 +280,18 @@ fun FlexPanelHost(
                                             },
                                         )
                                         .clickable(role = Role.Button) { onSelectTab(tab.id) }
-                                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                                        .padding(horizontal = 8.dp, vertical = 6.dp)
+                                        .testTag("flex_panel_tab_${tab.id}"),
                                 ) {
+                                    FlexTabsIconSmall(
+                                        tint = if (tab.isSelected) {
+                                            MaterialTheme.colorScheme.primary
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        },
+                                    )
                                     Text(
-                                        text = tab.title.ifBlank { tab.url },
+                                        text = tab.title.ifBlank { tab.url.ifBlank { tab.id.take(6) } },
                                         style = MaterialTheme.typography.bodySmall,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis,
@@ -355,6 +409,20 @@ fun FlexPanelHost(
             }
         }
     }
+
+    if (iconPickerWorkspaceId != null) {
+        val targetId = iconPickerWorkspaceId!!
+        val target = workspaces.firstOrNull { it.id == targetId }
+        FlexWorkspaceIconPickerDialog(
+            workspaceName = target?.name ?: "",
+            initialIconKey = workspaceIcons[targetId],
+            onConfirm = { key ->
+                onPickWorkspaceIcon(targetId, key)
+                iconPickerWorkspaceId = null
+            },
+            onDismiss = { iconPickerWorkspaceId = null },
+        )
+    }
 }
 
 @Composable
@@ -440,4 +508,113 @@ internal fun accentColorForToken(token: String): Color = when (token.lowercase()
     "amber" -> Color(0xFFFFA000)
     "violet" -> Color(0xFF7C4DFF)
     else -> Color(0xFF5C6BC0)
+}
+
+@Composable
+private fun FlexTabsIconSmall(tint: Color) {
+    androidx.compose.foundation.Canvas(modifier = Modifier.size(16.dp)) {
+        val sw = size.minDimension * 0.1f
+        drawRoundRect(
+            color = tint,
+            topLeft = androidx.compose.ui.geometry.Offset(size.width * 0.14f, size.height * 0.34f),
+            size = androidx.compose.ui.geometry.Size(size.width * 0.68f, size.height * 0.56f),
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.minDimension * 0.12f),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(width = sw),
+        )
+        drawLine(
+            color = tint,
+            start = androidx.compose.ui.geometry.Offset(size.width * 0.36f, size.height * 0.16f),
+            end = androidx.compose.ui.geometry.Offset(size.width * 0.86f, size.height * 0.16f),
+            strokeWidth = sw,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round,
+        )
+        drawLine(
+            color = tint,
+            start = androidx.compose.ui.geometry.Offset(size.width * 0.86f, size.height * 0.16f),
+            end = androidx.compose.ui.geometry.Offset(size.width * 0.86f, size.height * 0.66f),
+            strokeWidth = sw,
+            cap = androidx.compose.ui.graphics.StrokeCap.Round,
+        )
+    }
+}
+
+
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun FlexWorkspaceIconPickerDialog(
+    workspaceName: String,
+    initialIconKey: String?,
+    onConfirm: (String?) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var selectedIcon by remember(initialIconKey) { mutableStateOf(initialIconKey) }
+    FlexAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = workspaceName.ifBlank { "Workspace" }) },
+        text = {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .testTag("flex_ws_icon_picker"),
+            ) {
+                Text(
+                    text = "Workspace icon",
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                androidx.compose.foundation.layout.FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    modifier = Modifier.fillMaxWidth(),
+                    maxItemsInEachRow = 6,
+                ) {
+                    FlexWorkspaceIcons.all.forEach { spec ->
+                        val isSelected = selectedIcon == spec.key
+                        val chipBg = if (isSelected) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerHigh
+                        }
+                        Surface(
+                            shape = RoundedCornerShape(10.dp),
+                            color = chipBg,
+                            border = androidx.compose.foundation.BorderStroke(
+                                width = if (isSelected) 2.dp else 1.dp,
+                                color = if (isSelected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.outlineVariant
+                                },
+                            ),
+                            modifier = Modifier
+                                .size(42.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .clickable(role = Role.Button) { selectedIcon = spec.key }
+                                .semantics { contentDescription = spec.label }
+                                .testTag("flex_ws_icon_choice_${spec.key}"),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                FlexWorkspaceAssignedIcon(
+                                    iconKey = spec.key,
+                                    contentDescription = spec.label,
+                                    size = 20.dp,
+                                    surfaceColor = chipBg,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onConfirm(selectedIcon) },
+                modifier = Modifier.testTag("flex_ws_icon_picker_confirm"),
+            ) { Text("Save") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        },
+    )
 }

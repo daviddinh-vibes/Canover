@@ -65,6 +65,39 @@ class FlexHomeFragment : Fragment() {
 
                     FlexHomeScreen(
                         workspaces = workspaces,
+                        fastActionEnabled = flexPrefs.fastActionEnabled,
+                        fastActionSide = flexPrefs.fastActionSide,
+                        fastActionBolt = flexPrefs.fastActionBolt,
+                        fastActionTap = flexPrefs.fastActionTap,
+                        onFastAction = { action ->
+                            when (action) {
+                                FlexFastActionButtonAction.NEW_TAB -> {
+                                    viewLifecycleOwner.lifecycleScope.launch {
+                                        components.useCases.tabsUseCases.addTab(
+                                            url = "about:blank",
+                                            selectTab = true,
+                                            startLoading = false,
+                                        )
+                                        val lastId = flexPrefs.lastWorkspaceId
+                                        if (!lastId.isNullOrBlank() && repository.getWorkspace(lastId) != null) {
+                                            openWorkspace(lastId)
+                                        }
+                                    }
+                                }
+                                FlexFastActionButtonAction.OPEN_SETTINGS ->
+                                    findNavController().navigate(R.id.settingsFragment)
+                                FlexFastActionButtonAction.OPEN_TABS,
+                                FlexFastActionButtonAction.OPEN_MORE,
+                                FlexFastActionButtonAction.RELOAD -> {
+                                    val lastId = flexPrefs.lastWorkspaceId
+                                    if (!lastId.isNullOrBlank()) {
+                                        viewLifecycleOwner.lifecycleScope.launch {
+                                            if (repository.getWorkspace(lastId) != null) openWorkspace(lastId)
+                                        }
+                                    }
+                                }
+                            }
+                        },
                         onSearchOrNavigate = { raw ->
                             val url = normalizeUrl(raw)
                             viewLifecycleOwner.lifecycleScope.launch {
@@ -87,13 +120,14 @@ class FlexHomeFragment : Fragment() {
                             }
                         },
                         onOpenWorkspace = ::openWorkspace,
-                        onCreateWorkspace = { name, accent ->
+                        onCreateWorkspace = { name, accent, iconKey ->
                             viewLifecycleOwner.lifecycleScope.launch {
                                 val ws = repository.createWorkspace(
                                     name = name,
                                     accent = accent,
                                     sidebarSide = flexPrefs.sidebarSide,
                                 )
+                                flexPrefs.setWorkspaceIcon(ws.id, iconKey)
                                 openWorkspace(ws.id)
                             }
                         },
