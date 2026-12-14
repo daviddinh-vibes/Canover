@@ -214,7 +214,10 @@ code {
   border: 1px solid transparent;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.button:active {
+  transform: translateY(1px);
 }
 
 .button-primary {
@@ -513,6 +516,32 @@ code {
   padding: 4px 0;
 }
 
+/* Motion: one calm hero entrance */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-title,
+  .hero-lead,
+  .hero-note,
+  .hero-actions {
+    animation: hero-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-title { animation-delay: 0.02s; }
+  .hero-lead { animation-delay: 0.1s; }
+  .hero-note { animation-delay: 0.18s; }
+  .hero-actions { animation-delay: 0.26s; }
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .edition-grid,
@@ -603,10 +632,7 @@ code {
   html {
     scroll-behavior: auto;
   }
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  .button:active {
+    transform: none;
   }
 }
