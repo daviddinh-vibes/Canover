@@ -147,6 +147,7 @@ code {
   text-decoration: none;
   font-size: 0.95rem;
   font-weight: 500;
+  padding: 6px 0;
 }
 .nav-link:hover {
   color: var(--ink);
@@ -252,12 +253,12 @@ code {
 .downloads,
 .proof,
 .install {
-  padding: 56px 0;
+  padding: 64px 0;
   border-top: 1px solid var(--line);
 }
 
 .section-head {
-  margin-bottom: 36px;
+  margin-bottom: 40px;
   max-width: 640px;
 }
 
@@ -443,7 +444,8 @@ code {
   width: 34px;
   height: 34px;
   border: 1px solid #b9c7bf;
-  color: #3f5f50;
+  background: #eef4f1;
+  color: #2f5f49;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -505,6 +507,10 @@ code {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 22px;
+}
+
+.footer-nav .text-link {
+  padding: 4px 0;
 }
 
 /* Responsive */
@@ -576,6 +582,20 @@ code {
   .proof,
   .install {
     padding: 44px 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .edition-name {
+    font-size: 1.7rem;
+  }
+
+  .button {
+    padding: 14px 18px;
   }
 }
 
