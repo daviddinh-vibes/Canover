@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daviddinh-vibes.github.io/Canover/sitemap.xml

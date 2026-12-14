@@ -1,0 +1,27 @@
+name: Notify IndexNow
+
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+  workflow_dispatch:
+
+jobs:
+  indexnow:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send IndexNow ping
+        run: |
+          body='{"host":"daviddinh-vibes.github.io","key":"0cdf6d6be1ce6e349e0eeccf94e56d22","keyLocation":"https://daviddinh-vibes.github.io/Canover/0cdf6d6be1ce6e349e0eeccf94e56d22.txt","urlList":["https://daviddinh-vibes.github.io/Canover/"]}'
+          code=$(curl -sS -o /tmp/indexnow_body.txt -w "%{http_code}" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "$body")
+          echo "HTTP status: $code"
+          echo "Response body:"
+          cat /tmp/indexnow_body.txt || true
+          echo
+          if [ "$code" != "200" ] && [ "$code" != "202" ]; then
+            exit 1
+          fi
