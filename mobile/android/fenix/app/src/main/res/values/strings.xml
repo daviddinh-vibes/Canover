@@ -4435,6 +4435,10 @@
     <!-- Canover Flex workspace shell strings -->
     <string name="flex_home_title">Canover Flex</string>
     <string name="flex_home_search_hint">Search or enter address</string>
+    <string name="canover_fab_new_tab_content_description">New tab</string>
+    <string name="flex_settings_shortcut_title">Flex shortcut</string>
+    <string name="flex_settings_shortcut_summary">Open the Canover Flex shortcut settings</string>
+    <string name="pref_key_flex_settings_shortcut" translatable="false">pref_key_flex_settings_shortcut</string>
     <string name="flex_home_recent_workspaces">Workspaces</string>
     <string name="flex_home_new_workspace">New workspace</string>
     <string name="flex_home_empty_title">No workspaces yet</string>

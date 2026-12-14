@@ -978,10 +978,21 @@
         <action
             android:id="@+id/action_secretSettingsFragment_to_debugInfoBottomSheetFragment"
             app:destination="@id/debugInfoBottomSheetFragment" />
+        <action
+            android:id="@+id/action_secretSettingsFragment_to_flexSettingsShortcutFragment"
+            app:destination="@id/flexSettingsShortcutFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
     </fragment>
     <dialog
         android:id="@+id/debugInfoBottomSheetFragment"
         android:name="org.mozilla.fenix.debugsettings.info.DebugInfoBottomSheetFragment" />
+    <fragment
+        android:id="@+id/flexSettingsShortcutFragment"
+        android:name="org.mozilla.fenix.flex.ui.FlexSettingsShortcutFragment"
+        android:label="@string/flex_settings_shortcut_title" />
     <fragment
         android:id="@+id/secretSettingsSearchFragment"
         android:name="org.mozilla.fenix.settings.settingssearch.secretsettings.SecretSettingsSearchFragment"

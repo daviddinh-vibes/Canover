@@ -22,6 +22,12 @@ interface DefaultBrowserPromptStorage {
 
     /** Indicates whether the prompt to set the default browser has been shown during onboarding. */
     var promptToSetAsDefaultBrowserDisplayedInOnboarding: Boolean
+
+    /** Controls how many cold-starts may pass before the system "set as default browser" prompt can be retried. */
+    var coldStartsBetweenSetAsDefaultPrompts: Int
+
+    /** Called when the system prompt is (or would be) requested, to record timing and reset the retry throttle. */
+    fun recordSetAsDefaultPromptShownTime()
 }
 
 /**
@@ -39,6 +45,16 @@ class DefaultDefaultBrowserPromptStorage(val context: Context) : DefaultBrowserP
         set(value) {
             context.components.settings.promptToSetAsDefaultBrowserDisplayedInOnboarding = value
         }
+
+    override var coldStartsBetweenSetAsDefaultPrompts: Int
+        get() = context.components.settings.coldStartsBetweenSetAsDefaultPrompts
+        set(value) {
+            context.components.settings.coldStartsBetweenSetAsDefaultPrompts = value
+        }
+
+    override fun recordSetAsDefaultPromptShownTime() {
+        context.components.settings.coldStartsBetweenSetAsDefaultPrompts = 0
+    }
 }
 
 /**
@@ -57,8 +73,17 @@ class DefaultBrowserPromptManager(
         return FxNimbus.features.defaultBrowserPrompt.value().enabled &&
             !storage.isDefaultBrowser &&
             storage.isDefaultBrowserPromptSupported &&
-            !storage.promptToSetAsDefaultBrowserDisplayedInOnboarding
+            !storage.promptToSetAsDefaultBrowserDisplayedInOnboarding &&
+            canShowDueToColdStartThrottle()
     }
+
+    private fun canShowDueToColdStartThrottle(): Boolean {
+        val coldStarts = storage.coldStartsBetweenSetAsDefaultPrompts
+        if (coldStarts <= 0) return false
+        storage.recordSetAsDefaultPromptShownTime()
+        return true
+    }
+
 
     /**
      * Determines whether to show the default browser prompt during onboarding.

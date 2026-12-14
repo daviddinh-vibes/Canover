@@ -97,7 +97,11 @@ class OnboardingFragment : Fragment() {
             .toMutableStateList()
     }
 
-    private fun displayDefaultBrowserPage(context: Context): Boolean = isNotDefaultBrowser(context)
+    // Canover: never surface the "set as default browser" onboarding card.
+    // On devices like the Huawei MatePad the system path Flex would use to
+    // become the default browser is not reliable, so showing the card and
+    // prompting creates a popup that cannot be satisfied. Force the card off.
+    private fun displayDefaultBrowserPage(context: Context): Boolean = false
 
     private val telemetryRecorder by lazy {
         OnboardingTelemetryRecorder(
@@ -173,6 +177,8 @@ class OnboardingFragment : Fragment() {
             pagesToDisplay = pagesToDisplay,
             initialPageIndex = requireComponents.settings.onboardingCurrentPageIndex,
             onMakeFirefoxDefaultClick = {
+                // Card is normally not shown, but keep the callback present for any
+                // path that still emits the default browser page.
                 promptToSetAsDefaultBrowser()
             },
             onSkipDefaultClick = {
@@ -180,6 +186,9 @@ class OnboardingFragment : Fragment() {
                     pagesToDisplay.telemetrySequenceId(),
                     pagesToDisplay.sequencePosition(OnboardingPageUiData.Type.DEFAULT_BROWSER),
                 )
+                // Canover does not surface the default browser card, but keep the
+                // cold-start throttle reset so the prompt path stays suppressed.
+                requireComponents.settings.coldStartsBetweenSetAsDefaultPrompts = 0
             },
             onFinish = {
                 onFinish(it)
@@ -252,6 +261,12 @@ class OnboardingFragment : Fragment() {
         settings.recordOnboardingCompleted()
         settings.onboardingCurrentPageIndex = 0
 
+        // Canover: after onboarding completes we suppress any later "set as default browser"
+        // prompt on devices where the prompt cannot be honored (e.g. the MatePad path). The
+        // shared pref keeps the field for test compatibility; the live value is forced to 0 so
+        // the prompt path is never re-enabled.
+        settings.resetColdStartsBetweenSetAsDefaultPromptsToSuppressed()
+
         val downloadUrl = settings.rtamoAddonDownloadUrl
         if (downloadUrl.isNotBlank()) {
             requireComponents.core.store.dispatch(
@@ -294,13 +309,24 @@ class OnboardingFragment : Fragment() {
         }
     }
 
+        // Canover does not prompt to set Firefox as the default browser; the card
+    // itself is also disabled via displayDefaultBrowserPage(). Keep this stub
+    // for callers compiled against it and clear the cold-start throttle.
     private fun promptToSetAsDefaultBrowser() {
-        activity?.openSetDefaultBrowserOption(useCustomTab = true)
+        // Canover intentionally never launches the system "set as default browser" prompt.
+        // The card is disabled via displayDefaultBrowserPage(), and on MatePad there is no
+        // reliable device path to make Flex the default browser, so launching the intent would
+        // surface a resolver dialog that cannot be satisfied.
         requireComponents.settings.coldStartsBetweenSetAsDefaultPrompts = 0
-        requireComponents.settings.recordSetAsDefaultPromptShownTime()
+    }
+
+    private fun promptToSetAsDefaultBrowserTelemetry(
+        sequenceId: String,
+        sequencePosition: Int
+    ) {
         telemetryRecorder.onSetToDefaultClick(
-            sequenceId = pagesToDisplay.telemetrySequenceId(),
-            sequencePosition = pagesToDisplay.sequencePosition(OnboardingPageUiData.Type.DEFAULT_BROWSER),
+            sequenceId = sequenceId,
+            sequencePosition = sequencePosition.toString(),
         )
     }
 

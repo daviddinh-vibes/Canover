@@ -240,6 +240,9 @@ class SecretSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFra
                     true
                 }
         }
+        requirePreference<Preference>(R.string.pref_key_flex_settings_shortcut).apply {
+            isVisible = org.mozilla.fenix.flex.FlexEdition.isFlexEdition
+        }
 
         requirePreference<SwitchPreferenceCompat>(R.string.pref_key_leakcanary).apply {
             // LeakCanary is only packaged in non-release builds.
@@ -318,6 +321,9 @@ class SecretSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFra
             when (preference.key) {
                 resources.getString(R.string.pref_key_show_debug_info) -> {
                     SecretSettingsFragmentDirections.actionSecretSettingsFragmentToDebugInfoBottomSheetFragment()
+                }
+                resources.getString(R.string.pref_key_flex_settings_shortcut) -> {
+                    SecretSettingsFragmentDirections.actionSecretSettingsFragmentToFlexSettingsShortcutFragment()
                 }
 
                 // Only displayed when Hidden settings are unlocked

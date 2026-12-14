@@ -856,6 +856,27 @@ class Settings(
             default = 0L,
         )
 
+    // Canover disables the repeat "Set as default browser" prompt (BUG-036): after the user
+    // skips the onboarding default-browser card, the prompt should not reappear. The shared pref
+    // keeps the field for test compatibility, but the live value is forced to 0 so the prompt path
+    // is never re-enabled.
+        // Canover does not surface the default-browser onboarding card and never prompts
+    // to set Firefox as the default browser (BUG-036). Force the cold-start throttle
+    // to remain suppressed so the prompt path is never re-enabled.
+    fun resetColdStartsBetweenSetAsDefaultPromptsToSuppressed() {
+        coldStartsBetweenSetAsDefaultPrompts = 0
+    }
+
+    // Canover: set as default browser prompt is disabled at the source for any caller
+    // (onboarding, deep links, settings). The pref is kept for test compatibility, but
+    // the live value is forced to suppressed so shouldShowSetAsDefaultPrompt() cannot pass.
+    fun suppressSetAsDefaultPrompt() {
+        coldStartsBetweenSetAsDefaultPrompts = 0
+        promptToSetAsDefaultBrowserDisplayedInOnboarding = true
+    }
+
+    
+
     var isOverrideTPPopupsForPerformanceTest = false
 
     // We do not use `booleanPreference` because we only want the "read" part of this setting to be
@@ -3224,6 +3245,7 @@ class Settings(
     /** Records the current time as the last time the Set as default Browser prompt was shown. */
     fun recordSetAsDefaultPromptShownTime() {
         lastSetAsDefaultPromptShownTimeInMillis = currentTimeMillis()
+        coldStartsBetweenSetAsDefaultPrompts = 0
     }
 
     /** Number of times the Set as default Browser prompt has been displayed to the user. */
@@ -3296,6 +3318,9 @@ class Settings(
      * last time the prompt was shown, and resets the counter for the number of cold starts between prompts.
      */
     fun setAsDefaultPromptCalled() {
+        // Canover does not surface the default-browser onboarding card and never prompts
+        // to set Firefox as the default browser (BUG-036). Keep the counter updates for
+        // call-site compatibility, but leave the cold-start throttle suppressed.
         numberOfSetAsDefaultPromptShownTimes += 1
         recordSetAsDefaultPromptShownTime()
         coldStartsBetweenSetAsDefaultPrompts = 0

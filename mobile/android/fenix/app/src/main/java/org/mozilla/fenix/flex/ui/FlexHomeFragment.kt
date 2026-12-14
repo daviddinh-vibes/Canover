@@ -73,13 +73,17 @@ class FlexHomeFragment : Fragment() {
                                     selectTab = true,
                                     startLoading = true,
                                 )
-                                val ws = repository.createWorkspace(
-                                    name = url.removePrefix("https://").removePrefix("http://").substringBefore('/'),
-                                    initialTabIds = listOf(tabId),
-                                    initialPaneUrls = listOf(url to null),
-                                    sidebarSide = flexPrefs.sidebarSide,
-                                )
-                                openWorkspace(ws.id)
+                                // When the FAB is tapped (raw is empty), skip workspace creation
+                                // and just open the new tab directly.
+                                if (raw.isNotBlank()) {
+                                    val ws = repository.createWorkspace(
+                                        name = url.removePrefix("https://").removePrefix("http://").substringBefore('/'),
+                                        initialTabIds = listOf(tabId),
+                                        initialPaneUrls = listOf(url to null),
+                                        sidebarSide = flexPrefs.sidebarSide,
+                                    )
+                                    openWorkspace(ws.id)
+                                }
                             }
                         },
                         onOpenWorkspace = ::openWorkspace,
