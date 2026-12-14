@@ -791,16 +791,28 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                                                 lastTitle = tab.title,
                                             )
                                         }
-                                    val slots = (restored + tabsInWorkspace.values
-                                        .filterNot { tab -> restored.any { it.tabId == tab.id } }
-                                        .mapIndexed { index, tab ->
-                                            FlexPaneSlot(
-                                                paneId = (restored.size + index + 1),
-                                                tabId = tab.id,
-                                                lastUrl = tab.url,
-                                                lastTitle = tab.title,
-                                            )
-                                        }).take(org.mozilla.fenix.flex.FlexEdition.MAX_PANES)
+                                    val slots = if (restored.isNotEmpty()) {
+                                        val restoredSlots = restored.take(org.mozilla.fenix.flex.FlexEdition.MAX_PANES)
+                                        if (workspace.layout == org.mozilla.fenix.flex.data.FlexWorkspaceLayout.SINGLE) {
+                                            restoredSlots.take(1)
+                                        } else {
+                                            restoredSlots
+                                        }
+                                    } else {
+                                        val fallback = store.state.selectedTabId
+                                            ?.let { tabsInWorkspace[it] }
+                                            ?: tabsInWorkspace.values.firstOrNull()
+                                        listOfNotNull(
+                                            fallback?.let { tab ->
+                                                FlexPaneSlot(
+                                                    paneId = 1,
+                                                    tabId = tab.id,
+                                                    lastUrl = tab.url,
+                                                    lastTitle = tab.title,
+                                                )
+                                            },
+                                        )
+                                    }
                                     controller.initialize(
                                         slots,
                                         layout = workspace.layout,
