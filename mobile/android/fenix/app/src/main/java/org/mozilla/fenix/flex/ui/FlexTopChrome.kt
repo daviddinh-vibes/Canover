@@ -198,6 +198,7 @@ fun FlexAutoHideAddressBar(
     onToggleExpanded: (Boolean) -> Unit,
     onSubmitUrl: (String) -> Unit,
     modifier: Modifier = Modifier,
+    phoneMode: Boolean = false,
 ) {
     val context = LocalContext.current
     val reducedMotion = remember(context) { SystemMotionSettings.isReducedMotion(context) }
@@ -210,7 +211,7 @@ fun FlexAutoHideAddressBar(
     }
 
     Column(modifier = modifier) {
-        if (!isExpanded) {
+        if (!isExpanded && !phoneMode) {
             // Strictly compact `v` reveal handle (no URL text)
             val showDesc = stringResource(R.string.flex_address_bar_show)
             val isSpacePurple = LocalIsShinySilverPurple.current
@@ -263,7 +264,7 @@ fun FlexAutoHideAddressBar(
                 shadowElevation = 4.dp,
                 modifier = Modifier
                     .padding(start = 8.dp)
-                    .widthIn(min = 240.dp, max = 380.dp)
+                    .widthIn(min = 240.dp, max = if (phoneMode) 9999.dp else 380.dp)
                     .testTag("flex_address_bar_expanded"),
             ) {
                 Row(
@@ -305,7 +306,7 @@ fun FlexAutoHideAddressBar(
                     }
 
                     val hideDesc = stringResource(R.string.flex_address_bar_hide)
-                    Box(
+                    if (!phoneMode) Box(
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .size(28.dp)

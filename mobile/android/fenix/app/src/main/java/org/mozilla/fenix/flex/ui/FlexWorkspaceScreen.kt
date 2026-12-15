@@ -56,6 +56,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -83,6 +85,7 @@ import org.mozilla.fenix.flex.data.FlexWallpaperFitMode
 import org.mozilla.fenix.flex.data.FlexWallpaperType
 import org.mozilla.fenix.flex.data.FlexWorkspace
 import org.mozilla.fenix.flex.theme.LocalFlexKustomCornerRadius
+import org.mozilla.fenix.utils.isPhoneFormFactor
 
 /**
  * Full desktop-oriented multi-pane workspace shell for Canover Flex.
@@ -192,13 +195,17 @@ fun FlexWorkspaceScreen(
             .fillMaxSize()
             .testTag("flex_workspace_screen"),
     ) {
+        // Phone form factor: stable device-class check (smallest width), so
+        // rotating or resizing a window does not flip layouts.
+        val phoneContext = LocalContext.current
+        val isPhone = remember(phoneContext) { phoneContext.isPhoneFormFactor() }
         Box(modifier = Modifier.fillMaxSize()) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
                 .then(backgroundTextureModifier),
         ) {
-            if (!webAppModeActive && sidebarSide == FlexSidebarSide.LEFT) {
+            if (!webAppModeActive && !isPhone && sidebarSide == FlexSidebarSide.LEFT) {
                 if (showSidebar) {
                     FlexSidebarRail(
                         items = sidebarItems,
@@ -271,7 +278,12 @@ fun FlexWorkspaceScreen(
                     )
                 }
 
-                Box(modifier = Modifier.weight(1f).fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxSize()
+                        .padding(bottom = if (!webAppModeActive && isPhone) 64.dp else 0.dp),
+                ) {
                     // Keep browserContent mounted underneath so GeckoView / SessionFeature stays attached
                     // and loads immediately when navigating from the New Tab start page or toggling Web App mode.
                     browserContent()
@@ -304,14 +316,15 @@ fun FlexWorkspaceScreen(
                     if (!webAppModeActive) {
                         FlexAutoHideAddressBar(
                             currentUrl = currentUrl,
-                            isExpanded = addressBarExpanded,
+                            isExpanded = addressBarExpanded || isPhone,
+                            phoneMode = isPhone,
                             onToggleExpanded = onToggleAddressBar,
                             onSubmitUrl = onSubmitUrl,
                             modifier = Modifier.align(Alignment.TopStart),
                         )
                     }
 
-                    if (!webAppModeActive) {
+                    if (!webAppModeActive && !isPhone) {
                         FlexFastActionButton(
                             enabled = fastActionEnabled,
                             side = fastActionSide,
@@ -330,7 +343,7 @@ fun FlexWorkspaceScreen(
                 }
             }
 
-            if (!webAppModeActive && sidebarSide == FlexSidebarSide.RIGHT) {
+            if (!webAppModeActive && !isPhone && sidebarSide == FlexSidebarSide.RIGHT) {
                 if (panelVisible) {
                     FlexPanelHost(
                         activePanel = activePanel,
@@ -371,6 +384,79 @@ fun FlexWorkspaceScreen(
                         onReveal = { sidebarRevealed = true },
                     )
                 }
+            }
+        }
+
+        if (!webAppModeActive && isPhone) {
+            Column(
+                modifier = Modifier.fillMaxSize().testTag("flex_phone_layout"),
+            ) {
+                Spacer(Modifier.weight(1f))
+                // Phone-optimised bar: bookmarks / tabs (panel overlay) / menu.
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceContainer,
+                    tonalElevation = 3.dp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("flex_phone_bottom_bar"),
+                ) {
+                    Row(
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 8.dp, vertical = 8.dp),
+                    ) {
+                        for (action in listOf(
+                            Triple("flex_phone_bar_bookmarks", "Bookmarks") { wrappedCallbacks.onBookmarks() },
+                            Triple("flex_phone_bar_tabs", "Tabs") { onFastActionTabs() },
+                            Triple("flex_phone_bar_menu", "Menu") { wrappedCallbacks.onMainMenu() },
+                        )) {
+                            Box(
+                                contentAlignment = Alignment.Center,
+                                modifier = Modifier
+                                    .size(width = 72.dp, height = 48.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable(role = Role.Button, onClick = action.third)
+                                    .semantics { contentDescription = action.second }
+                                    .testTag(action.first),
+                            ) {
+                                Text(
+                                    text = action.second,
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    maxLines = 1,
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+            if (panelVisible) {
+                // Phone panel: overlay capped so the page stays usable; close returns to the page.
+                FlexPanelHost(
+                    activePanel = activePanel,
+                    workspaces = workspaces,
+                    activeWorkspaceId = activeWorkspaceId,
+                    activeWorkspaceTabs = tabs,
+                    workspaceIcons = workspaceIcons,
+                    bookmarks = bookmarks,
+                    history = history,
+                    panelWidth = ((LocalConfiguration.current.screenWidthDp * 0.85f).toInt().coerceIn(240, 360)).dp,
+                    onResizePanelWidth = onResizePanelWidth,
+                    onSelectPanel = onSelectPanel,
+                    onSelectWorkspace = onSelectWorkspace,
+                    onPickWorkspaceIcon = onPickWorkspaceIcon,
+                    onCreateWorkspace = onCreateWorkspace,
+                    onDeleteWorkspace = onDeleteWorkspace,
+                    onReorderWorkspace = onReorderWorkspace,
+                    onSelectTab = onSelectTab,
+                    onCloseTab = onCloseTab,
+                    onOpenUrlInFocusedPane = onSubmitUrl,
+                    onOpenUrlInNewPane = onOpenUrlInNewPane,
+                    onClosePanel = onClosePanel,
+                    modifier = Modifier.align(Alignment.TopStart),
+                )
             }
         }
 
