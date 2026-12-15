@@ -11,6 +11,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -388,11 +389,27 @@ fun FlexWorkspaceScreen(
         }
 
         if (!webAppModeActive && isPhone) {
+            data class PhoneBarAction(
+                val tag: String,
+                val labelRes: Int,
+                val enabled: Boolean = true,
+                val onClick: () -> Unit,
+            )
+            val phoneActions = listOf(
+                PhoneBarAction("flex_phone_bar_back", R.string.flex_sidebar_back, canGoBack) { wrappedCallbacks.onBack() },
+                PhoneBarAction("flex_phone_bar_forward", R.string.flex_sidebar_forward, canGoForward) { wrappedCallbacks.onForward() },
+                PhoneBarAction("flex_phone_bar_reload", R.string.flex_sidebar_reload) { wrappedCallbacks.onReload() },
+                PhoneBarAction("flex_phone_bar_bookmarks", R.string.flex_sidebar_bookmarks) { wrappedCallbacks.onBookmarks() },
+                PhoneBarAction("flex_phone_bar_tabs", R.string.flex_fast_action_tabs) { onFastActionTabs() },
+                PhoneBarAction("flex_phone_bar_workspaces", R.string.flex_sidebar_workspaces) { wrappedCallbacks.onWorkspaces() },
+                PhoneBarAction("flex_phone_bar_settings", R.string.flex_sidebar_settings) { wrappedCallbacks.onSettings() },
+                PhoneBarAction("flex_phone_bar_menu", R.string.flex_sidebar_menu) { wrappedCallbacks.onMainMenu() },
+            )
             Column(
                 modifier = Modifier.fillMaxSize().testTag("flex_phone_layout"),
             ) {
                 Spacer(Modifier.weight(1f))
-                // Phone-optimised bar: bookmarks / tabs (panel overlay) / menu.
+                // Phone-optimised bar: navigation + key Flex actions.
                 Surface(
                     color = MaterialTheme.colorScheme.surfaceContainer,
                     tonalElevation = 3.dp,
@@ -401,31 +418,40 @@ fun FlexWorkspaceScreen(
                         .testTag("flex_phone_bottom_bar"),
                 ) {
                     Row(
-                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        horizontalArrangement = Arrangement.spacedBy(2.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 8.dp, vertical = 8.dp),
+                            .padding(horizontal = 4.dp, vertical = 8.dp),
                     ) {
-                        for (action in listOf(
-                            Triple("flex_phone_bar_bookmarks", "Bookmarks") { wrappedCallbacks.onBookmarks() },
-                            Triple("flex_phone_bar_tabs", "Tabs") { onFastActionTabs() },
-                            Triple("flex_phone_bar_menu", "Menu") { wrappedCallbacks.onMainMenu() },
-                        )) {
+                        phoneActions.forEach { action ->
+                            val label = stringResource(action.labelRes)
+                            val tint = if (action.enabled) {
+                                MaterialTheme.colorScheme.onSurface
+                            } else {
+                                MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                            }
                             Box(
                                 contentAlignment = Alignment.Center,
                                 modifier = Modifier
-                                    .size(width = 72.dp, height = 48.dp)
+                                    .weight(1f)
+                                    .height(48.dp)
                                     .clip(RoundedCornerShape(12.dp))
-                                    .clickable(role = Role.Button, onClick = action.third)
-                                    .semantics { contentDescription = action.second }
-                                    .testTag(action.first),
+                                    .clickable(
+                                        enabled = action.enabled,
+                                        role = Role.Button,
+                                        onClick = action.onClick,
+                                    )
+                                    .semantics { contentDescription = label }
+                                    .testTag(action.tag),
                             ) {
                                 Text(
-                                    text = action.second,
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.onSurface,
+                                    text = label,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = tint,
                                     maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    textAlign = TextAlign.Center,
                                 )
                             }
                         }
