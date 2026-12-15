@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -256,6 +257,8 @@ fun FlexWorkspaceScreen(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxSize()
+                    // Edge-to-edge: keep the top tab strip below the status bar so it stays tappable.
+                    .statusBarsPadding()
                     .testTag("flex_workspace_canvas_column"),
             ) {
                 if (webAppModeActive) {
@@ -395,17 +398,26 @@ fun FlexWorkspaceScreen(
                 val tag: String,
                 val labelRes: Int,
                 val enabled: Boolean = true,
+                val icon: @Composable (Color) -> Unit,
                 val onClick: () -> Unit,
             )
             val phoneActions = listOf(
-                PhoneBarAction("flex_phone_bar_back", R.string.flex_sidebar_back, canGoBack) { wrappedCallbacks.onBack() },
-                PhoneBarAction("flex_phone_bar_forward", R.string.flex_sidebar_forward, canGoForward) { wrappedCallbacks.onForward() },
-                PhoneBarAction("flex_phone_bar_reload", R.string.flex_phone_bar_reload) { wrappedCallbacks.onReload() },
-                PhoneBarAction("flex_phone_bar_bookmarks", R.string.flex_sidebar_bookmarks) { wrappedCallbacks.onBookmarks() },
-                PhoneBarAction("flex_phone_bar_tabs", R.string.flex_fast_action_tabs) { onFastActionTabs() },
-                PhoneBarAction("flex_phone_bar_workspaces", R.string.flex_sidebar_workspaces) { wrappedCallbacks.onWorkspaces() },
-                PhoneBarAction("flex_phone_bar_settings", R.string.flex_sidebar_settings) { wrappedCallbacks.onSettings() },
-                PhoneBarAction("flex_phone_bar_menu", R.string.flex_phone_bar_menu) { wrappedCallbacks.onMainMenu() },
+                PhoneBarAction("flex_phone_bar_back", R.string.flex_sidebar_back, canGoBack, { tint -> FlexChevronIcon(tint = tint, direction = ChevronDirection.LEFT, modifier = Modifier.size(18.dp)) }) { wrappedCallbacks.onBack() },
+                PhoneBarAction("flex_phone_bar_forward", R.string.flex_sidebar_forward, canGoForward, { tint -> FlexChevronIcon(tint = tint, direction = ChevronDirection.RIGHT, modifier = Modifier.size(18.dp)) }) { wrappedCallbacks.onForward() },
+                PhoneBarAction("flex_phone_bar_reload", R.string.flex_phone_bar_reload, true, { tint -> FlexReloadIcon(tint = tint, modifier = Modifier.size(18.dp)) }) { wrappedCallbacks.onReload() },
+                PhoneBarAction("flex_phone_bar_bookmarks", R.string.flex_sidebar_bookmarks, true, { tint -> FlexBookmarksIcon(tint = tint, modifier = Modifier.size(18.dp)) }) { wrappedCallbacks.onBookmarks() },
+                PhoneBarAction("flex_phone_bar_tabs", R.string.flex_fast_action_tabs, true, { tint -> FlexPhoneTabsIcon(tint = tint, modifier = Modifier.size(18.dp)) }) { onFastActionTabs() },
+                PhoneBarAction("flex_phone_bar_workspaces", R.string.flex_sidebar_workspaces, true, { tint ->
+                    FlexWorkspaceAssignedIcon(
+                        iconKey = activeWorkspaceId?.let { workspaceIcons[it] },
+                        contentDescription = null,
+                        size = 18.dp,
+                        surfaceColor = MaterialTheme.colorScheme.surfaceContainer,
+                        fallbackTint = tint,
+                    )
+                }) { wrappedCallbacks.onWorkspaces() },
+                PhoneBarAction("flex_phone_bar_settings", R.string.flex_sidebar_settings, true, { tint -> FlexSettingsGearIcon(tint = tint, modifier = Modifier.size(18.dp)) }) { wrappedCallbacks.onSettings() },
+                PhoneBarAction("flex_phone_bar_menu", R.string.flex_phone_bar_menu, true, { tint -> FlexHamburgerMenuIcon(tint = tint, modifier = Modifier.size(18.dp)) }) { wrappedCallbacks.onMainMenu() },
             )
             Column(
                 modifier = Modifier.fillMaxSize().testTag("flex_phone_layout"),
@@ -425,7 +437,7 @@ fun FlexWorkspaceScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .navigationBarsPadding()
-                            .padding(horizontal = 4.dp, vertical = 8.dp),
+                            .padding(horizontal = 2.dp, vertical = 6.dp),
                     ) {
                         phoneActions.forEach { action ->
                             val label = stringResource(action.labelRes)
@@ -434,25 +446,29 @@ fun FlexWorkspaceScreen(
                             } else {
                                 MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
                             }
-                            Box(
-                                contentAlignment = Alignment.Center,
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center,
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(48.dp)
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .height(52.dp)
+                                    .clip(RoundedCornerShape(10.dp))
                                     .clickable(
                                         enabled = action.enabled,
                                         role = Role.Button,
                                         onClick = action.onClick,
                                     )
                                     .semantics { contentDescription = label }
-                                    .testTag(action.tag),
+                                    .testTag(action.tag)
+                                    .padding(horizontal = 1.dp, vertical = 4.dp),
                             ) {
+                                action.icon(tint)
+                                Spacer(Modifier.height(2.dp))
                                 Text(
                                     text = label,
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         fontSize = 9.sp,
-                                        lineHeight = 12.sp,
+                                        lineHeight = 11.sp,
                                         letterSpacing = (-0.3).sp,
                                     ),
                                     color = tint,
@@ -489,7 +505,9 @@ fun FlexWorkspaceScreen(
                     onOpenUrlInFocusedPane = onSubmitUrl,
                     onOpenUrlInNewPane = onOpenUrlInNewPane,
                     onClosePanel = onClosePanel,
-                    modifier = Modifier.align(Alignment.TopStart),
+                    modifier = Modifier
+                        .statusBarsPadding()
+                        .align(Alignment.TopStart),
                 )
             }
         }
@@ -1276,4 +1294,31 @@ private fun FlexWallpaperDialog(
 @Composable
 fun FlexEmptyPaneState(modifier: Modifier = Modifier) {
     FlexNewTabStartPage(onSubmitQuery = {}, modifier = modifier)
+}
+
+
+@Composable
+internal fun FlexPhoneTabsIcon(tint: Color, modifier: Modifier = Modifier.size(18.dp)) {
+    androidx.compose.foundation.Canvas(modifier = modifier) {
+        val sw = size.minDimension * 0.1f
+        val front = androidx.compose.ui.geometry.Rect(
+            left = size.width * 0.16f,
+            top = size.height * 0.34f,
+            right = size.width * 0.68f,
+            bottom = size.height * 0.84f,
+        )
+        val back = androidx.compose.ui.graphics.Path().apply {
+            moveTo(size.width * 0.34f, size.height * 0.20f)
+            lineTo(size.width * 0.80f, size.height * 0.20f)
+            lineTo(size.width * 0.80f, size.height * 0.66f)
+        }
+        drawRoundRect(
+            color = tint,
+            topLeft = front.topLeft,
+            size = front.size,
+            cornerRadius = androidx.compose.ui.geometry.CornerRadius(size.minDimension * 0.1f),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(width = sw, join = androidx.compose.ui.graphics.StrokeJoin.Round),
+        )
+        drawPath(back, tint, style = androidx.compose.ui.graphics.drawscope.Stroke(width = sw, cap = androidx.compose.ui.graphics.StrokeCap.Round, join = androidx.compose.ui.graphics.StrokeJoin.Round))
+    }
 }
