@@ -1,6 +1,8 @@
 # Canover for Android
 
-Canover is an independent Android browser derived from Mozilla Firefox for Android, Android Components, and GeckoView. It is not affiliated with or endorsed by Mozilla.
+Canover is a privacy-focused Android browser and an open-source Firefox alternative. It is built on Mozilla's Gecko engine (GeckoView). Canover has no telemetry, no analytics, and no account sign-in.
+
+Canover is an independent project. It is not affiliated with or endorsed by Mozilla.
 
 This repository builds two editions:
 
@@ -29,7 +31,10 @@ With the configured `objdir-frontend`, APK outputs are written under `objdir-fro
 
 ## Project information
 
+- Website: https://daviddinh-vibes.github.io/Canover/
+- [Download releases](https://github.com/daviddinh-vibes/Canover/releases)
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
+- [Privacy](PRIVACY.md)
 - [Third-party license inventory](THIRD_PARTY_LICENSES.md)
 - [Mozilla Public License 2.0](mobile/android/LICENSE)

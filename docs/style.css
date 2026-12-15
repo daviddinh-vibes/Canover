@@ -638,3 +638,13 @@ code {
     transform: none;
   }
 }
+
+/* New */
+.hero-kicker {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted, #6b7280);
+}
