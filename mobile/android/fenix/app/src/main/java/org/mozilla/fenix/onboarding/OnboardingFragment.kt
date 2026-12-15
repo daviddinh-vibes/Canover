@@ -33,6 +33,7 @@ import org.mozilla.fenix.components.appstate.SupportedMenuNotifications
 import org.mozilla.fenix.components.metrics.InstallReferrerHandlingService
 import org.mozilla.fenix.components.metrics.RtamoAttributionHandler
 import org.mozilla.fenix.components.metrics.installSourcePackage
+import org.mozilla.fenix.ext.alreadyOnDestination
 import org.mozilla.fenix.ext.application
 import org.mozilla.fenix.ext.components
 import org.mozilla.fenix.ext.hideToolbar
@@ -247,11 +248,21 @@ class OnboardingFragment : Fragment() {
             )
         }
 
-        findNavController()
-            .nav(
+        val navController = findNavController()
+        if (org.mozilla.fenix.flex.FlexEdition.isWorkspacesEnabled &&
+            !navController.alreadyOnDestination(R.id.flexWorkspaceFragment)
+        ) {
+            val navOptions = androidx.navigation.NavOptions.Builder()
+                .setPopUpTo(R.id.onboardingFragment, true)
+                .setLaunchSingleTop(true)
+                .build()
+            navController.navigate(R.id.flexWorkspaceFragment, null, navOptions)
+        } else {
+            navController.nav(
                 id = R.id.onboardingFragment,
                 directions = OnboardingFragmentDirections.actionHome(),
             )
+        }
 
         // finish() synchronously notifies the onboarding completed listener in HomeActivity, which replays the launch
         // intent and may navigate to the browser. Navigating home first keeps home on the back stack beneath it.

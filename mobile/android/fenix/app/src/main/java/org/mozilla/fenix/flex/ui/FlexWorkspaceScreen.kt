@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -71,6 +72,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import java.net.URL
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
@@ -398,12 +400,12 @@ fun FlexWorkspaceScreen(
             val phoneActions = listOf(
                 PhoneBarAction("flex_phone_bar_back", R.string.flex_sidebar_back, canGoBack) { wrappedCallbacks.onBack() },
                 PhoneBarAction("flex_phone_bar_forward", R.string.flex_sidebar_forward, canGoForward) { wrappedCallbacks.onForward() },
-                PhoneBarAction("flex_phone_bar_reload", R.string.flex_sidebar_reload) { wrappedCallbacks.onReload() },
+                PhoneBarAction("flex_phone_bar_reload", R.string.flex_phone_bar_reload) { wrappedCallbacks.onReload() },
                 PhoneBarAction("flex_phone_bar_bookmarks", R.string.flex_sidebar_bookmarks) { wrappedCallbacks.onBookmarks() },
                 PhoneBarAction("flex_phone_bar_tabs", R.string.flex_fast_action_tabs) { onFastActionTabs() },
                 PhoneBarAction("flex_phone_bar_workspaces", R.string.flex_sidebar_workspaces) { wrappedCallbacks.onWorkspaces() },
                 PhoneBarAction("flex_phone_bar_settings", R.string.flex_sidebar_settings) { wrappedCallbacks.onSettings() },
-                PhoneBarAction("flex_phone_bar_menu", R.string.flex_sidebar_menu) { wrappedCallbacks.onMainMenu() },
+                PhoneBarAction("flex_phone_bar_menu", R.string.flex_phone_bar_menu) { wrappedCallbacks.onMainMenu() },
             )
             Column(
                 modifier = Modifier.fillMaxSize().testTag("flex_phone_layout"),
@@ -422,6 +424,7 @@ fun FlexWorkspaceScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier
                             .fillMaxWidth()
+                            .navigationBarsPadding()
                             .padding(horizontal = 4.dp, vertical = 8.dp),
                     ) {
                         phoneActions.forEach { action ->
@@ -447,9 +450,14 @@ fun FlexWorkspaceScreen(
                             ) {
                                 Text(
                                     text = label,
-                                    style = MaterialTheme.typography.labelSmall,
+                                    style = MaterialTheme.typography.labelSmall.copy(
+                                        fontSize = 9.sp,
+                                        lineHeight = 12.sp,
+                                        letterSpacing = (-0.3).sp,
+                                    ),
                                     color = tint,
                                     maxLines = 1,
+                                    softWrap = false,
                                     overflow = TextOverflow.Ellipsis,
                                     textAlign = TextAlign.Center,
                                 )

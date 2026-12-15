@@ -4480,6 +4480,8 @@
     <string name="flex_sidebar_security_https">Connection secure (HTTPS)</string>
     <string name="flex_sidebar_security_http">Connection not secure (HTTP)</string>
     <string name="flex_sidebar_menu">Main menu</string>
+    <string name="flex_phone_bar_reload">Reload</string>
+    <string name="flex_phone_bar_menu">Menu</string>
     <string name="flex_sidebar_customize">Customize sidebar</string>
     <string name="flex_sidebar_customize_menu_locked">Main menu (☰) is always pinned at the bottom.</string>
     <string name="flex_sidebar_position_left">Left</string>
