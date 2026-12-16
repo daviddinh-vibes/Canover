@@ -9,12 +9,11 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import mozilla.components.browser.state.store.BrowserStore
 import mozilla.components.concept.engine.Engine
 import mozilla.components.feature.ipprotection.IPProtectionFeature
-import mozilla.components.feature.ipprotection.auth.gpi.IPProtectionGpiProvider
 import mozilla.components.feature.ipprotection.storage.DefaultIPProtectionLocationRepository
 import mozilla.components.feature.ipprotection.storage.IPProtectionStorageSynchronizer
 import mozilla.components.feature.ipprotection.store.IPProtectionStore
 import mozilla.components.feature.ipprotection.store.middleware.IPProtectionLocationMiddleware
-import mozilla.components.lib.integrity.googleplay.GooglePlayIntegrityClient
+import mozilla.components.concept.integrity.IntegrityClient
 import mozilla.components.service.fxa.manager.FxaAccountManager
 import mozilla.components.support.base.log.logger.Logger
 import org.mozilla.fenix.Config
@@ -36,7 +35,7 @@ import org.mozilla.fenix.utils.Settings
  */
 data class IPProtectionAuthSources(
     val fxaAccountManager: Lazy<FxaAccountManager>,
-    val integrityClient: Lazy<GooglePlayIntegrityClient>,
+    val integrityClient: Lazy<IntegrityClient>,
 )
 
 /** Provides access to IP Protection related components. */
@@ -88,7 +87,6 @@ class IPProtection(
             store = store,
             engine = engine,
             accountManager = authSources.fxaAccountManager.value,
-            extraAuthProvider = IPProtectionGpiProvider(authSources.integrityClient.value),
         )
     }
 

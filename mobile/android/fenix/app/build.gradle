@@ -22,11 +22,6 @@ plugins {
     alias(libs.plugins.protobuf.plugin)
 }
 
-// The OSS-licenses plugin is only needed for shipping builds, so skip it during
-// `mach lint` (which always passes `-Pandroid-lint`) to avoid unnecessary overhead.
-if (gradle.mozconfig.substs.MOZILLA_OFFICIAL && !project.hasProperty('android-lint')) {
-    apply plugin: 'com.google.android.gms.oss-licenses-plugin'
-}
 
 apply from: 'benchmark.gradle'
 
@@ -654,11 +649,8 @@ dependencies {
     implementation project(':components:lib-crash')
     implementation project(':components:lib-crash-sentry')
     implementation project(':components:lib-dataprotect')
-    implementation project(':components:lib-push-firebase')
     implementation project(':components:lib-state')
     implementation project(':components:lib-accelerometer-sensormanager')
-    implementation project(':components:lib-installation-blockstore')
-    implementation project(':components:lib-integrity-googleplay')
     implementation project(':components:lib-llm-mlpa')
     implementation project(':components:lib-shake')
     implementation project(':components:lib-ai-controls')
@@ -718,8 +710,7 @@ dependencies {
     implementation libs.kotlinx.coroutines
     implementation libs.kotlinx.serialization.json
     runtimeOnly project(':glean-noop')
-    implementation libs.play.review
-    implementation libs.play.review.ktx
+
     implementation libs.protobuf.javalite
     implementation libs.sentry
     implementation libs.androidx.documentfile

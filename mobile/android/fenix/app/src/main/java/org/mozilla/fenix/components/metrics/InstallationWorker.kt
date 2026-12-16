@@ -9,18 +9,11 @@ package org.mozilla.fenix.components.metrics
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import mozilla.components.lib.installation.blockstore.InstallBlockStore
 
 /** Telemetry installation worker is permanently disabled in Canover. */
-class InstallationWorker
-@JvmOverloads
-constructor(
+class InstallationWorker(
     context: Context,
     workerParameters: WorkerParameters,
-    private val blockStore: InstallBlockStore = InstallBlockStore.create(context),
-    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : CoroutineWorker(context, workerParameters) {
     override suspend fun doWork(): Result = Result.success()
 }
