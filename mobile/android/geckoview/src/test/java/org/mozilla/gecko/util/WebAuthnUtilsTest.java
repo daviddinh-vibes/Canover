@@ -6,9 +6,7 @@ package org.mozilla.gecko.util;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
-import com.google.android.gms.fido.common.Transport;
 import java.util.Arrays;
-import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.junit.Test;
@@ -115,20 +113,8 @@ public class WebAuthnUtilsTest {
   }
 
   @Test
-  public void transportValue() throws Exception {
+  public void jsonTransports() throws Exception {
     final byte transports = 31;
-
-    final List<Transport> expectedFidoTransports =
-        Arrays.asList(
-            Transport.USB,
-            Transport.NFC,
-            Transport.BLUETOOTH_LOW_ENERGY,
-            Transport.INTERNAL,
-            Transport.HYBRID);
-    assertEquals(
-        "FIDO2's transport should be matched",
-        WebAuthnUtils.getTransportsForByte(transports),
-        expectedFidoTransports);
 
     final String[] expectedJsonTransports =
         new String[] {"usb", "nfc", "ble", "internal", "hybrid"};

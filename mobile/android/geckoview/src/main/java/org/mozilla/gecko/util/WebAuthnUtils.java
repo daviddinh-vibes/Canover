@@ -7,7 +7,6 @@ package org.mozilla.gecko.util;
 import android.util.Base64;
 import android.util.Log;
 import androidx.annotation.NonNull;
-import com.google.android.gms.fido.common.Transport;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.List;
@@ -32,26 +31,6 @@ public class WebAuthnUtils {
     NONE,
     INDIRECT,
     DIRECT,
-  }
-
-  public static List<Transport> getTransportsForByte(final byte transports) {
-    final ArrayList<Transport> result = new ArrayList<Transport>();
-    if ((transports & AUTHENTICATOR_TRANSPORT_USB) == AUTHENTICATOR_TRANSPORT_USB) {
-      result.add(Transport.USB);
-    }
-    if ((transports & AUTHENTICATOR_TRANSPORT_NFC) == AUTHENTICATOR_TRANSPORT_NFC) {
-      result.add(Transport.NFC);
-    }
-    if ((transports & AUTHENTICATOR_TRANSPORT_BLE) == AUTHENTICATOR_TRANSPORT_BLE) {
-      result.add(Transport.BLUETOOTH_LOW_ENERGY);
-    }
-    if ((transports & AUTHENTICATOR_TRANSPORT_INTERNAL) == AUTHENTICATOR_TRANSPORT_INTERNAL) {
-      result.add(Transport.INTERNAL);
-    }
-    if ((transports & AUTHENTICATOR_TRANSPORT_HYBRID) == AUTHENTICATOR_TRANSPORT_HYBRID) {
-      result.add(Transport.HYBRID);
-    }
-    return result;
   }
 
   /* package */ static JSONArray getJSONTransportsForByte(final byte transports) {

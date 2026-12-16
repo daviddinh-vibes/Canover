@@ -5,6 +5,7 @@
 ### Changed
 
 - Removed Google/Firebase/Play Services proprietary components from the build (Firebase push, Play Services Blockstore, Google Play Integrity, Play Store review/Play Core, Google OSS licenses plugin). Push and Play Store review are disabled in this build.
+- Removed Google Play Services FIDO/WebAuthn (passkeys) support from GeckoView: WebAuthnTokenManager is now stubbed to return NOT_SUPPORTED, WebAuthnUtils no longer depends on com.google.android.gms.fido, and the play.services.fido dependency was dropped.
 
 ### Fixed
 
