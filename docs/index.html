@@ -148,6 +148,21 @@
         </ul>
       </section>
 
+      <section class="different" aria-labelledby="different-title">
+        <div class="section-head">
+          <h2 id="different-title" class="section-title">What Canover does differently</h2>
+          <p class="section-lead">Canover is a Firefox-based Android browser (GeckoView). Other Firefox/Gecko forks exist. Each makes different choices.</p>
+        </div>
+        <ul class="proof-list">
+          <li class="proof-item"><h3 class="proof-name">Removes Google pieces</h3><p class="proof-text">Firebase push, Play Services Blockstore, Google Play Integrity, Play Store review/Play Core, and the Google OSS licenses plugin were removed. Push and Play Store review are disabled.</p></li>
+          <li class="proof-item"><h3 class="proof-name">Removes passkeys code</h3><p class="proof-text">Google Play Services FIDO/WebAuthn (passkeys) code was removed from GeckoView and replaced with a small stub that reports "not supported".</p></li>
+          <li class="proof-item"><h3 class="proof-name">Removes Sentry</h3><p class="proof-text">The Sentry crash-reporting SDK and its build config were removed. Crash logs stay on the device.</p></li>
+          <li class="proof-item"><h3 class="proof-name">No telemetry, no account</h3><p class="proof-text">No telemetry, no analytics, no experiments in normal builds. No account and no Sync.</p></li>
+          <li class="proof-item"><h3 class="proof-name">Two editions</h3><p class="proof-text">Canover (standard) and Canover Flex (workspaces, split view). Local-only controls: App Lock PIN, local crash logs, encrypted local backups.</p></li>
+        </ul>
+        <p class="section-lead">Be honest: Canover is beta and very new. It has no long public track record yet. Check each project's source and release notes before you compare them.</p>
+      </section>
+
       <section class="install" aria-labelledby="install-title">
         <div class="section-head">
           <h2 id="install-title" class="section-title">Install an APK</h2>

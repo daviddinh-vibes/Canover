@@ -18,7 +18,7 @@ Canover does **not** collect, store, or transmit product telemetry, usage analyt
 
 ## 2. Crash Reporting
 
-- Canover crash reporting has **no upload service**. The crash reporter's service list contains only the local `CrashLogStore`, its `telemetryServices` list is empty, and the crash prompt is disabled (`Prompt.NEVER`); no Sentry, Socorro, or Glean crash service is wired. `BuildConfig.SENTRY_TOKEN` is `null` in standard Canover builds.
+- Canover crash reporting has **no upload service**. The crash reporter's service list contains only the local `CrashLogStore`, its `telemetryServices` list is empty, and the crash prompt is disabled (`Prompt.NEVER`); no Sentry, Socorro, or Glean crash service is wired. The Sentry build config was removed.
 - `BuildConfig.CRASH_REPORTING` is `true` only so that on-device crash logging can be enabled; it does not enable any upload path.
 - Unsent crash traces stay locally on your device (Extra settings → Crash logs, and `about:crashes`) and are not automatically uploaded.
 
@@ -43,7 +43,7 @@ When you use Canover as a web browser, network connections occur for features yo
 
 ## 5. Build-Time Dependency Disclosure
 
-Canover disables Nimbus experiments (the Nimbus SDK is replaced with `NimbusDisabled`, so no experiments endpoint is contacted), crash uploads (`SENTRY_TOKEN=null`), telemetry (`TELEMETRY=false`), and official Mozilla gating (`MOZILLA_OFFICIAL=false`). Upstream Fenix Gradle dependencies still declare transitive `com.google.android.gms`, `com.google.firebase`, and `com.google.android.play` artifacts (documented in `THIRD_PARTY_LICENSES.md`). In the shipped APK the only Google component retained is `com.google.android.gms.fido` (passkey/FIDO support), and the inert `io.sentry` client library is bundled with no token and no wired service; no Firebase or Play telemetry/Push code path is activated by Canover's default configuration. Stripping unused Play/Firebase transitive dependencies for standalone F-Droid-clean builds is tracked before a public store release.
+Canover disables Nimbus experiments (the Nimbus SDK is replaced with `NimbusDisabled`, so no experiments endpoint is contacted), telemetry (`TELEMETRY=false`), and official Mozilla gating (`MOZILLA_OFFICIAL=false`). Google Play Services FIDO/WebAuthn (passkeys) support was removed from GeckoView: `WebAuthnTokenManager` is stubbed to return NOT_SUPPORTED, `WebAuthnUtils` no longer depends on `com.google.android.gms.fido`, and the `play.services.fido` dependency was dropped. The Sentry crash-reporting SDK and the `lib-crash-sentry` module were removed, and the `SENTRY_TOKEN` build config was removed. Google/Firebase/Play Services proprietary components (Firebase push, Play Services Blockstore, Google Play Integrity, Play Store review/Play Core, Google OSS licenses plugin) were removed; push and Play Store review are disabled. Upstream Fenix Gradle dependencies may still declare transitive `com.google.android.gms`, `com.google.firebase`, and `com.google.android.play` artifacts (documented in `THIRD_PARTY_LICENSES.md`); no Firebase or Play telemetry/Push code path is activated by Canover's default configuration. Stripping unused Play/Firebase transitive dependencies for standalone F-Droid-clean builds is tracked before a public store release.
 
 ## 6. Device Permissions
 
