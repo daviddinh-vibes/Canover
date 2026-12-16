@@ -724,7 +724,7 @@ events:
           'com.chating.messages.chat.fun', 'org.telegram.messenger',
           'org.thoughtcrime.securesms', 'com.google.android.apps.dynamite',
           'com.whatsapp', 'com.tencent.mm', 'com.Slack', 'com.discord',
-          'com.android.bluetooth', 'com.google.android.gms',
+          'com.android.bluetooth',
           'org.mozilla.fenix.COPY_LINK_TO_CLIPBOARD
         type: string
       sent_from_firefox_enabled:

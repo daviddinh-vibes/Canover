@@ -12,25 +12,6 @@ implementation "org.mozilla.components:support-license:{latest-version}"
 
 ## Usage
 
-### License Plugin
-
-Add the license plugin directly to your **project's** `build.gradle` classpath:
-
-```groovy
-// root build.gradle
-buildscript {
-    dependencies {
-        classpath "com.google.android.gms:oss-licenses-plugin:<version>"
-    }
-}
-```
-
-Apply the plugin to the top of your **application's** `build.gradle`:
-
-```groovy
-apply plugin: 'com.google.android.gms.oss-licenses-plugin'
-```
-
 ### Display licenses
 
 Extend the abstract `LibrariesListFragment` and provide the resource location to the licenses and the metadata:

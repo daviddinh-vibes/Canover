@@ -1183,7 +1183,6 @@ projects:
     - components:feature-session
     - components:feature-tabs
     - components:lib-dataprotect
-    - components:lib-integrity-googleplay
     - components:lib-publicsuffixlist
     - components:lib-state
     - components:service-firefox-accounts
@@ -2109,28 +2108,6 @@ projects:
     - components:support-test
     - components:tooling-fetch-tests
     - components:tooling-lint
-  components:lib-installation-blockstore:
-    description: A library for checking reinstalls
-    path: components/lib/installation-blockstore
-    publish: true
-    upstream_dependencies:
-    - components:concept-base
-    - components:concept-fetch
-    - components:support-base
-    - components:support-test
-    - components:tooling-lint
-  components:lib-integrity-googleplay:
-    description: A library for verifying the integrity of an installation using Google
-      Play
-    path: components/lib/integrity-googleplay
-    publish: true
-    upstream_dependencies:
-    - components:concept-base
-    - components:concept-fetch
-    - components:concept-integrity
-    - components:support-base
-    - components:support-test
-    - components:tooling-lint
   components:lib-jexl:
     description: 'Javascript Expression Language: Powerful context-based expression
       parser and evaluator.'
@@ -2209,17 +2186,6 @@ projects:
     upstream_dependencies:
     - components:concept-base
     - components:concept-fetch
-    - components:support-base
-    - components:support-test
-    - components:tooling-lint
-  components:lib-push-firebase:
-    description: An implementation of concept-push for the Firebase Message Service.
-    path: components/lib/push-firebase
-    publish: true
-    upstream_dependencies:
-    - components:concept-base
-    - components:concept-fetch
-    - components:concept-push
     - components:support-base
     - components:support-test
     - components:tooling-lint

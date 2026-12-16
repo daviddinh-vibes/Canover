@@ -8,9 +8,6 @@ plugins {
     alias(libs.plugins.kotlin.parcelize)
 }
 
-if (gradle.mozconfig.substs.MOZILLA_OFFICIAL) {
-    apply plugin: 'com.google.android.gms.oss-licenses-plugin'
-}
 
 def isAppBundle = gradle.startParameter.taskNames.any { it.toLowerCase().contains("bundle") }
 
