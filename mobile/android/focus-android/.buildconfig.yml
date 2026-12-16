@@ -46,7 +46,6 @@ projects:
     - components:feature-webcompat-reporter
     - components:lib-auth
     - components:lib-crash
-    - components:lib-crash-sentry
     - components:lib-fetch-okhttp
     - components:lib-publicsuffixlist
     - components:lib-state

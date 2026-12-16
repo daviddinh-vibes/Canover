@@ -260,7 +260,6 @@ dependencies {
     implementation project(':components:feature-webcompat-reporter')
     implementation project(':components:lib-auth')
     implementation project(':components:lib-crash')
-    implementation project(':components:lib-crash-sentry')
     implementation project(':components:lib-publicsuffixlist')
     implementation project(':components:lib-state')
     implementation project(":components:service-glean")
@@ -311,7 +310,6 @@ dependencies {
     implementation libs.mozilla.glean
     implementation libs.play.review
     implementation libs.play.review.ktx
-    implementation libs.sentry
 
     debugImplementation libs.leakcanary
 
@@ -438,7 +436,7 @@ androidComponents {
 }
 
 // -------------------------------------------------------------------------------------------------
-// MLS and Sentry: Read tokens from local files if they exist
+// MLS: Read token from local file if it exists
 // -------------------------------------------------------------------------------------------------
 
 android.defaultConfig.with {
@@ -447,13 +445,6 @@ android.defaultConfig.with {
         buildConfigField 'String', 'MLS_TOKEN', '"' + token + '"'
     } catch (FileNotFoundException ignored) {
         buildConfigField 'String', 'MLS_TOKEN', '""'
-    }
-
-    try {
-        def token = new File("${rootDir}/.sentry_token").text.trim()
-        buildConfigField 'String', 'SENTRY_TOKEN', '"' + token + '"'
-    } catch (FileNotFoundException ignored) {
-        buildConfigField 'String', 'SENTRY_TOKEN', '""'
     }
 }
 

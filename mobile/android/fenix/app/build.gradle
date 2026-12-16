@@ -443,7 +443,7 @@ androidComponents {
 }
 
 // -------------------------------------------------------------------------------------------------
-// BuildConfig: Sentry, Crash Reporting, Telemetry, and various tokens.
+// BuildConfig: Crash Reporting, Telemetry, and various tokens.
 //
 // Non-debug values are set on defaultConfig; the debug build type (the only IS_DEBUG build type)
 // overrides the ones that differ. These were previously set per-variant via the legacy
@@ -454,13 +454,6 @@ android.defaultConfig.with {
     // Crash reports are stored locally and only collected when the user opts in. No report service uploads them.
     buildConfigField 'boolean', 'CRASH_REPORTING', 'true'
     buildConfigField 'boolean', 'TELEMETRY', 'false'
-
-    // Reading the sentry token from a local file (if it exists). In a release task on taskcluster it will be available.
-    buildConfigField 'String', 'SENTRY_TOKEN', 'null'
-    try {
-        def token = new File("${rootDir}/.sentry_token").text.trim()
-        buildConfigField 'String', 'SENTRY_TOKEN', '"' + token + '"'
-    } catch (FileNotFoundException ignored) {}
 
     // Setting buildDate with every build ID changes the generated BuildConfig and slows down the
     // build, so debug builds (overridden below) use a fixed string instead.
@@ -503,7 +496,6 @@ android.buildTypes.debug.with {
     buildConfigField 'boolean', 'CRASH_REPORTING', 'true'
     buildConfigField 'boolean', 'TELEMETRY', 'false'
     buildConfigField 'String', 'BUILD_DATE', '"debug build"'
-    buildConfigField 'String', 'SENTRY_TOKEN', 'null'
 
     if (project.hasProperty("disableLeakCanary") || gradle.hasProperty("localProperties.disableLeakCanary")) {
         buildConfigField "boolean", "LEAKCANARY", "false"
@@ -647,7 +639,6 @@ dependencies {
     implementation project(':components:lib-bookmark-parser-jsoup')
     implementation project(':components:lib-passwords-file')
     implementation project(':components:lib-crash')
-    implementation project(':components:lib-crash-sentry')
     implementation project(':components:lib-dataprotect')
     implementation project(':components:lib-state')
     implementation project(':components:lib-accelerometer-sensormanager')
@@ -712,7 +703,6 @@ dependencies {
     runtimeOnly project(':glean-noop')
 
     implementation libs.protobuf.javalite
-    implementation libs.sentry
     implementation libs.androidx.documentfile
     implementation libs.zxing
 
@@ -753,7 +743,6 @@ dependencies {
     testImplementation libs.kotlinx.coroutines.test
     testImplementation libs.mockk
     testImplementation libs.robolectric
-    testImplementation libs.play.services.ads.id
 
     androidTestImplementation project(':components:support-android-test')
     androidTestImplementation libs.androidx.benchmark.junit4

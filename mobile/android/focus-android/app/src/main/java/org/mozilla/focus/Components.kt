@@ -57,7 +57,6 @@ import mozilla.components.feature.top.sites.TopSitesUseCases
 import mozilla.components.feature.webcompat.WebCompatFeature
 import mozilla.components.feature.webcompat.reporter.WebCompatReporterFeature
 import mozilla.components.lib.crash.CrashReporter
-import mozilla.components.lib.crash.sentry.SentryService
 import mozilla.components.lib.crash.service.CrashReporterService
 import mozilla.components.lib.crash.service.GleanCrashReporterService
 import mozilla.components.lib.crash.service.MozillaSocorroService
@@ -338,25 +337,6 @@ class Components(
 
 private fun createCrashReporter(context: Context): CrashReporter {
     val services = mutableListOf<CrashReporterService>()
-
-    if (BuildConfig.SENTRY_TOKEN.isNotEmpty()) {
-        val sentryService =
-            SentryService(
-                context,
-                BuildConfig.SENTRY_TOKEN,
-                tags =
-                    mapOf(
-                        "build_flavor" to BuildConfig.FLAVOR,
-                        "build_type" to BuildConfig.BUILD_TYPE,
-                        "locale_lang_tag" to getLocaleTag(context),
-                    ),
-                environment = BuildConfig.BUILD_TYPE,
-                sendEventForNativeCrashes = false, // Do not send native crashes to Sentry
-                sendCaughtExceptions = false, // Do not send diagnostic logs
-            )
-
-        services.add(sentryService)
-    }
 
     val socorroService =
         MozillaSocorroService(
