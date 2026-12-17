@@ -5,6 +5,7 @@
 ### Changed
 
 - Canover (normal edition) now includes the floating action button (FAB) with tab switching, reload, tabs tray, and settings.
+- Extra settings now has a "FAB bolt" toggle that swaps the floating action button icon to a minimal lightning bolt.
 - Canover Flex main menu trigger now uses a "+" icon instead of the hamburger icon, so it no longer looks like the FAB.
 - Canover Flex FAB and its radial menu now share the same screen coordinate space, fixing the mismatch between FAB position and menu position.
 - Removed Google/Firebase/Play Services proprietary components from the build (Firebase push, Play Services Blockstore, Google Play Integrity, Play Store review/Play Core, Google OSS licenses plugin). Push and Play Store review are disabled in this build.

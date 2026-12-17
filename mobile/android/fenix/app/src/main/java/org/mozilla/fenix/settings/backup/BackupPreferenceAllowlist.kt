@@ -57,6 +57,7 @@ internal object BackupPreferenceAllowlist {
         // Sound & motion
         R.string.pref_key_pin_key_sounds,
         R.string.pref_key_canover_reduce_motion,
+        R.string.pref_key_fab_bolt,
     )
 
     private val STRING_KEY_RESOURCES = listOf(

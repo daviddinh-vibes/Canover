@@ -62,6 +62,11 @@ class ExtraSettingsFragment : PreferenceFragmentCompat(), SystemInsetsPaddedFrag
             onPreferenceChangeListener = SharedPreferenceUpdater()
         }
 
+        requirePreference<SwitchPreferenceCompat>(R.string.pref_key_fab_bolt).apply {
+            isChecked = settings.fabBolt
+            onPreferenceChangeListener = SharedPreferenceUpdater()
+        }
+
         // The former "Debug mode" toggle and the "Allow screenshots in sensitive areas" switch
         // moved into Hidden settings (About > tap the wordmark three times; UPDATE-317/318).
 

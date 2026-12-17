@@ -924,6 +924,13 @@ class Settings(
             default = false,
         )
 
+    /** Whether the floating action button uses a lightning-bolt icon instead of three lines. */
+    var fabBolt by
+        booleanPreference(
+            appContext.getPreferenceKey(R.string.pref_key_fab_bolt),
+            default = false,
+        )
+
     /**
      * How many minutes Canover may stay in the background (or with the screen off) before asking
      * for the PIN again. Values outside [AppLockTimeout.VALID_MINUTES] fall back to the default.

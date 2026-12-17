@@ -835,6 +835,8 @@
     <string name="pref_key_app_lock_timeout" translatable="false">pref_key_app_lock_timeout</string>
     <string name="pref_key_pin_key_sounds" translatable="false">pref_key_pin_key_sounds</string>
     <string name="pref_key_canover_reduce_motion" translatable="false">pref_key_canover_reduce_motion</string>
+    <!-- Preference key for using a lightning bolt icon on the floating action button -->
+    <string name="pref_key_fab_bolt" translatable="false">pref_key_fab_bolt</string>
     <!-- Preference key for toggling browsing history recording -->
     <string name="pref_key_save_browsing_history" translatable="false">pref_key_save_browsing_history</string>
     <!-- Preference key for automatic browsing history retention window (days, 0 = forever) -->
@@ -847,6 +849,7 @@
     <!-- Category in Extra settings for app lock -->
     <string name="preferences_extra_category_security">Security</string>
     <string name="preferences_extra_category_sound">Sound</string>
+    <string name="preferences_extra_category_fab">Floating action button</string>
     <string name="preferences_extra_category_motion">Motion</string>
     <!-- Toggle for locking the app behind the in-app PIN -->
     <string name="preferences_app_lock">App lock</string>
@@ -860,6 +863,9 @@
     <string name="preferences_pin_key_sounds_summary">Play the system click sound when a PIN keypad key is pressed</string>
     <string name="preferences_canover_reduce_motion">Reduce Canover motion</string>
     <string name="preferences_canover_reduce_motion_summary">Reduce Canover keypad and navigation motion; Android’s reduced-motion settings are always respected</string>
+    <!-- Floating action button bolt icon toggle -->
+    <string name="preferences_fab_bolt">FAB bolt</string>
+    <string name="preferences_fab_bolt_summary">Use a lightning-bolt icon instead of three lines on the floating action button</string>
     <!-- History recording and retention preferences -->
     <string name="preferences_save_browsing_history">Save browsing history</string>
     <string name="preferences_save_browsing_history_summary">Save visited pages in history; turning this off leaves existing history intact</string>

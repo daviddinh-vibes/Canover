@@ -526,13 +526,14 @@ private fun FlexThreeLinesIcon(tint: Color, modifier: Modifier = Modifier.size(2
 @Composable
 private fun FlexLightningIcon(tint: Color, modifier: Modifier = Modifier.size(24.dp)) {
     Canvas(modifier = modifier) {
+        // Minimal lightning bolt matching the HTML demo (ic-b).
         val path = Path().apply {
-            moveTo(size.width * 0.56f, size.height * 0.10f)
-            lineTo(size.width * 0.22f, size.height * 0.58f)
-            lineTo(size.width * 0.46f, size.height * 0.58f)
-            lineTo(size.width * 0.40f, size.height * 0.90f)
-            lineTo(size.width * 0.78f, size.height * 0.40f)
-            lineTo(size.width * 0.54f, size.height * 0.40f)
+            moveTo(size.width * 13f / 24f, size.height * 2f / 24f)
+            lineTo(size.width * 4f / 24f, size.height * 14f / 24f)
+            lineTo(size.width * 11f / 24f, size.height * 14f / 24f)
+            lineTo(size.width * 10f / 24f, size.height * 22f / 24f)
+            lineTo(size.width * 19f / 24f, size.height * 10f / 24f)
+            lineTo(size.width * 12f / 24f, size.height * 10f / 24f)
             close()
         }
         drawPath(path = path, color = tint, style = Fill)

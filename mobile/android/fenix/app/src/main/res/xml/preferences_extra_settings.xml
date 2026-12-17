@@ -66,6 +66,19 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:title="@string/preferences_extra_category_fab"
+        app:iconSpaceReserved="false"
+        android:layout="@layout/preference_category_no_icon_style">
+
+        <androidx.preference.SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/pref_key_fab_bolt"
+            app:iconSpaceReserved="false"
+            android:summary="@string/preferences_fab_bolt_summary"
+            android:title="@string/preferences_fab_bolt" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:title="@string/preferences_extra_category_backup"
         app:iconSpaceReserved="false"
         android:layout="@layout/preference_category_no_icon_style">

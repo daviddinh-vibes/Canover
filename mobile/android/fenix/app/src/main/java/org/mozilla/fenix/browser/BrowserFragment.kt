@@ -214,7 +214,7 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler, SystemIns
                     FlexFastActionButton(
                         enabled = true,
                         side = org.mozilla.fenix.flex.data.FlexFastActionSide.MIDDLE,
-                        bolt = false,
+                        bolt = settings.fabBolt,
                         tapMode = org.mozilla.fenix.flex.data.FlexFastActionTap.RECENT,
                         tabs = tabs,
                         selectedTabId = selectedTabId,
