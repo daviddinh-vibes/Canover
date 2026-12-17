@@ -15,11 +15,11 @@ People who want a Firefox-based Android browser with strong privacy defaults and
 ## Links
 - Website: https://daviddinh-vibes.github.io/Canover/
 - GitHub: https://github.com/daviddinh-vibes/Canover
-- Medium post: (public Medium post link)
+- Medium post: https://medium.com/@daxiddinh/canover-its-open-source-and-public-93105fd0c715
 - Privacy policy: https://github.com/daviddinh-vibes/Canover/blob/release/PRIVACY.md
 - Releases: https://github.com/daviddinh-vibes/Canover/releases
 - Canover APK (standard): https://github.com/daviddinh-vibes/Canover/releases/tag/canover-v1.0.0-beta.1
-- Canover Flex APK (workspace/tablet): https://github.com/daviddinh-vibes/Canover/releases/tag/flex-v1.0.0-beta.1
+- Canover Flex APK (workspace/tablet): https://github.com/daviddinh-vibes/Canover/releases/tag/canover-v1.0.0-beta.1
 - Feedback / issues: https://github.com/daviddinh-vibes/Canover/issues
 
 ## Download and verify (arm64)
