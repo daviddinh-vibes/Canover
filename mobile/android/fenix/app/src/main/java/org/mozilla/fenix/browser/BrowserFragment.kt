@@ -21,12 +21,18 @@ import androidx.navigation.fragment.findNavController
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.foundation.layout.fillMaxSize
 import kotlinx.coroutines.withContext
 import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.CustomTabSessionState
 import mozilla.components.browser.state.state.SessionState
 import mozilla.components.browser.state.state.TabSessionState
+import mozilla.components.lib.state.ext.flow
+import org.mozilla.fenix.flex.ui.FlexFastActionButton
 import mozilla.components.browser.state.state.selectedOrDefaultSearchEngine
 import mozilla.components.browser.thumbnails.BrowserThumbnails
 import mozilla.components.browser.thumbnails.facts.BrowserThumbnailsFacts
@@ -180,6 +186,44 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler, SystemIns
         )
 
         setupShakeDetection()
+
+        // Canover Flex floating action button overlay for the normal edition.
+        val fabComposeView = view.findViewById<androidx.compose.ui.platform.ComposeView>(R.id.flexFabComposeView)
+        fabComposeView?.setContent {
+            org.mozilla.fenix.theme.FirefoxTheme {
+                val store = components.core.store
+                val tabs by store.flow().map { state ->
+                    state.tabs.filterNot { it.content.private }.map { tab ->
+                        org.mozilla.fenix.flex.ui.FlexTabUiItem(
+                            id = tab.id,
+                            title = tab.content.title,
+                            url = tab.content.url,
+                            isSelected = tab.id == state.selectedTabId,
+                        )
+                    }
+                }.collectAsState(initial = emptyList<org.mozilla.fenix.flex.ui.FlexTabUiItem>())
+                val selectedTabId by store.flow().map { it.selectedTabId }.collectAsState(initial = null as String?)
+
+                androidx.compose.foundation.layout.Box(
+                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                ) {
+                    FlexFastActionButton(
+                        enabled = true,
+                        side = org.mozilla.fenix.flex.data.FlexFastActionSide.MIDDLE,
+                        bolt = false,
+                        tapMode = org.mozilla.fenix.flex.data.FlexFastActionTap.RECENT,
+                        tabs = tabs,
+                        selectedTabId = selectedTabId,
+                        onSwitchTab = { id -> components.useCases.tabsUseCases.selectTab(id) },
+                        onNewTab = { components.useCases.tabsUseCases.addTab("about:blank") },
+                        onOpenTabs = { components.appStore.dispatch(org.mozilla.fenix.components.appstate.AppAction.UpdateTabsTrayVisibility(true)) },
+                        onOpenSettings = { findNavController().navigate(R.id.settingsFragment) },
+                        onReload = { selectedTabId?.let { components.useCases.sessionUseCases.reload(it) } },
+                        onOpenMore = { findNavController().navigate(R.id.settingsFragment) },
+                    )
+                }
+            }
+        }
     }
 
     private fun setupToolbarSwipeBehavior(settings: Settings, components: Components) {
