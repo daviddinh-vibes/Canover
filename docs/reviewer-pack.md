@@ -22,7 +22,24 @@ People who want a Firefox-based Android browser with strong privacy defaults and
 - Canover Flex APK (workspace/tablet): https://github.com/daviddinh-vibes/Canover/releases/tag/canover-v1.0.0-beta.1
 - Feedback / issues: https://github.com/daviddinh-vibes/Canover/issues
 
-## Download and install (arm64)
+## Download and verify (arm64)
+Before install, check the SHA-256 sum.
+
+Canover (standard), `app-flagship-arm64-v8a-release.apk`:
+`2d884db000e811c34096a35186ec6c97aca3d2e14a730a9b499cb06140e1fc8c`
+
+Canover Flex, `app-flex-arm64-v8a-release.apk`:
+`e360de838865a55d6b02c0dce3afd0310321e1250641459a5692ec72dc170193`
+
+Canover Flex other ABIs:
+- `Canover-Flex-1.0.0-beta.1-armeabi-v7a-release.apk`: `9a2d2658750414e484a16506e3c949108421a3effaf78089f5d907c379e05905`
+- `Canover-Flex-1.0.0-beta.1-x86_64-release.apk`: `a779fd2ae6619d4bdfba53403139a12adbd36cf8c1c3db9dacda9f23c549d2b3`
+
+Check:
+- Linux/macOS: `sha256sum <file.apk>`
+- Windows PowerShell: `Get-FileHash <file.apk> -Algorithm SHA256`
+
+Full checksums are in `SHA256SUMS.txt` in the releases.
 
 ## What to test
 - Install the APK and open normal websites.
