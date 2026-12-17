@@ -26,6 +26,8 @@ import kotlinx.coroutines.launch
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.withContext
 import mozilla.components.browser.state.selector.selectedTab
 import mozilla.components.browser.state.state.CustomTabSessionState
@@ -205,7 +207,9 @@ class BrowserFragment : BaseBrowserFragment(), UserInteractionHandler, SystemIns
                 val selectedTabId by store.flow().map { it.selectedTabId }.collectAsState(initial = null as String?)
 
                 androidx.compose.foundation.layout.Box(
-                    modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+                    modifier = androidx.compose.ui.Modifier
+                        .fillMaxSize()
+                        .padding(bottom = 64.dp),
                 ) {
                     FlexFastActionButton(
                         enabled = true,
