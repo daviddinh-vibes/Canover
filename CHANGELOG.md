@@ -4,6 +4,8 @@
 
 ### Changed
 
+- Canover Flex main menu trigger now uses a "+" icon instead of the hamburger icon, so it no longer looks like the FAB.
+- Canover Flex FAB and its radial menu now share the same screen coordinate space, fixing the mismatch between FAB position and menu position.
 - Removed Google/Firebase/Play Services proprietary components from the build (Firebase push, Play Services Blockstore, Google Play Integrity, Play Store review/Play Core, Google OSS licenses plugin). Push and Play Store review are disabled in this build.
 - Removed Google Play Services FIDO/WebAuthn (passkeys) support from GeckoView: WebAuthnTokenManager is now stubbed to return NOT_SUPPORTED, WebAuthnUtils no longer depends on com.google.android.gms.fido, and the play.services.fido dependency was dropped.
 - Removed Sentry crash-reporting SDK and the unused lib-crash-sentry module, removed SENTRY_TOKEN build config, and removed the Google Play Services ads ID test dependency.

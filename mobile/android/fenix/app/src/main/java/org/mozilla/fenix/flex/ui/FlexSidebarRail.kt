@@ -355,7 +355,7 @@ fun FlexSidebarRail(
                 tag = "flex_rail_immutable_menu",
                 onClick = callbacks.onMainMenu,
             ) {
-                FlexHamburgerMenuIcon(tint = contentColor)
+                Text("+", style = MaterialTheme.typography.titleLarge, color = contentColor, fontWeight = FontWeight.Bold)
             }
         }
     }

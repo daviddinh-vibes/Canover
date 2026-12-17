@@ -330,22 +330,7 @@ fun FlexWorkspaceScreen(
                         )
                     }
 
-                    if (!webAppModeActive && !isPhone) {
-                        FlexFastActionButton(
-                            enabled = fastActionEnabled,
-                            side = fastActionSide,
-                            bolt = fastActionBolt,
-                            tapMode = fastActionTap,
-                            tabs = tabs,
-                            selectedTabId = fastActionSelectedTabId ?: tabs.firstOrNull { it.isSelected }?.id,
-                            onSwitchTab = onSelectTab,
-                            onNewTab = onNewTab,
-                            onOpenTabs = onFastActionTabs,
-                            onOpenSettings = sidebarCallbacks.onSettings,
-                            onReload = sidebarCallbacks.onReload,
-                            onOpenMore = sidebarCallbacks.onMainMenu,
-                        )
-                    }
+
                 }
             }
 
@@ -417,7 +402,7 @@ fun FlexWorkspaceScreen(
                     )
                 }) { wrappedCallbacks.onWorkspaces() },
                 PhoneBarAction("flex_phone_bar_settings", R.string.flex_sidebar_settings, true, { tint -> FlexSettingsGearIcon(tint = tint, modifier = Modifier.size(18.dp)) }) { wrappedCallbacks.onSettings() },
-                PhoneBarAction("flex_phone_bar_menu", R.string.flex_phone_bar_menu, true, { tint -> FlexHamburgerMenuIcon(tint = tint, modifier = Modifier.size(18.dp)) }) { wrappedCallbacks.onMainMenu() },
+                PhoneBarAction("flex_phone_bar_menu", R.string.flex_phone_bar_menu, true, { tint -> Text("+", color = tint, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold) }) { wrappedCallbacks.onMainMenu() },
             )
             Column(
                 modifier = Modifier.fillMaxSize().testTag("flex_phone_layout"),
@@ -510,6 +495,23 @@ fun FlexWorkspaceScreen(
                         .align(Alignment.TopStart),
                 )
             }
+        }
+
+        if (!webAppModeActive && !isPhone) {
+            FlexFastActionButton(
+                enabled = fastActionEnabled,
+                side = fastActionSide,
+                bolt = fastActionBolt,
+                tapMode = fastActionTap,
+                tabs = tabs,
+                selectedTabId = fastActionSelectedTabId ?: tabs.firstOrNull { it.isSelected }?.id,
+                onSwitchTab = onSelectTab,
+                onNewTab = onNewTab,
+                onOpenTabs = onFastActionTabs,
+                onOpenSettings = sidebarCallbacks.onSettings,
+                onReload = sidebarCallbacks.onReload,
+                onOpenMore = sidebarCallbacks.onMainMenu,
+            )
         }
 
         if (!webAppModeActive && workspacesDropdownOpen) {
