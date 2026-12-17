@@ -1,13 +1,23 @@
 # Third-Party Dependency, License, and Brand Asset Audit
 
-Audited against `./gradlew :app:writeRuntimeDependenciesRelease` (`release-runtime-dependencies.json`, version `1.0.0-beta.1`, **295 runtime components**) on November 15, 2026.
+The historical inventory below was audited against `./gradlew :app:writeRuntimeDependenciesRelease` (`release-runtime-dependencies.json`, version `1.0.0-beta.1`, **295 runtime components**) on November 15, 2026.
 
 ## 1. Root License & MPL-2.0 Compliance
 
 - **Project License:** Mozilla Public License 2.0 (`LICENSE` points to `mobile/android/LICENSE`).
 - **Telemetry Exclusion:** Zero `org.mozilla.telemetry` / Glean artifacts appear in `releaseRuntimeClasspath`. All runtime Glean references resolve exclusively to `:glean-noop`.
 - **New / Fork-Added Source Files:** New Kotlin sources created for Canover (`mobile/android/fenix/glean-noop/src/main/kotlin/...`, `settings/backup/*.kt`, `CanoverUiVariantTest.kt`, and UI/theme files) carry standard MPL-2.0 file headers.
-- **In-App Open-Source Libraries Notice:** `AboutLibrariesFragment` reads `res/raw/third_party_licenses` (`com.google.android.gms.oss-licenses-plugin` is currently only applied in `mobile/android/fenix/app/build.gradle` when `MOZILLA_OFFICIAL` is true). Until a FOSS license generator runs for Canover's non-`MOZILLA_OFFICIAL` release builds, this document serves as the full dependency license inventory.
+- The historical table does not describe current APKs. The build no longer loads the Google OSS licenses plugin. Refresh the license inventory from both resolved release graphs before distribution.
+
+### Checking Canover and Flex
+
+The app rejects Install Referrer, Play Billing, Play Services, Play Core, Firebase and ML Kit groups during compile and runtime dependency resolution. The unused Gemini Nano module has been removed. This check does not establish the licenses of other dependencies or inspect bundled native code.
+
+Older local GeckoView snapshots can still pull in Play Services FIDO. From a configured repository root, run `./gradlew :geckoview:publish` to refresh the local Maven artifacts from the patched sources. Rebuild both releases using the README commands with `--refresh-dependencies`. Check the newly generated SDK metadata from the repository root with
+
+```sh
+python3 mobile/android/fenix/check_release_sdks.py objdir-frontend/gradle/build/mobile/android/fenix/app/outputs/sdk-dependencies
+```
 
 ## 2. Runtime Dependency License Summary (`295` Components)
 
@@ -19,7 +29,7 @@ Audited against `./gradlew :app:writeRuntimeDependenciesRelease` (`release-runti
 | **BSD-3-Clause** | 2 | `androidx.datastore:datastore-preferences-external-protobuf:1.3.0`, `androidx.glance:glance-appwidget-external-protobuf:1.2.0` | Permissive OSS |
 | **LGPL-2.1-or-later / Apache-2.0** (dual) | 1 | `net.java.dev.jna:jna:5.18.1` | Dual-licensed |
 | **Missing `<license>` tag in POM** | 5 | `com.google.guava:guava:33.3.1-android`, `failureaccess:1.0.2`, `listenablefuture:9999.0-empty-to-avoid-conflict-with-guava`, `com.google.protobuf:protobuf-javalite:4.36.1`, `com.google.zxing:core:3.5.4` | Upstream projects under Apache-2.0 (`guava`, `zxing`) and BSD-3-Clause (`protobuf`) |
-| **Proprietary Google Play / Android SDK Terms** | 15 | **11× Android SDK License:** `com.android.installreferrer:installreferrer:2.2`, `com.google.android.gms:play-services-{ads-identifier,auth-blockstore,base,basement,cloud-messaging,fido,stats,tasks}`, `com.google.firebase:firebase-{iid-interop,measurement-connector}`<br>**3× Play Core SDK ToS:** `com.google.android.play:{core-common,review,review-ktx}`<br>**1× Play Integrity API ToS:** `com.google.android.play:integrity:1.6.0` | Retained transitively from upstream Fenix dependencies. **Action required before F-Droid / pure-FOSS distribution:** strip these `gms` / `play` / `firebase` runtime dependencies via a FOSS flavor or Gradle exclusions. |
+| **Proprietary Google Play / Android SDK Terms** | 15 | Historical Install Referrer, Play Services, Firebase, Play Core and Integrity artifacts | Counts apply only to the November audit. |
 
 ## 3. Branding & Trademark Asset Audit
 

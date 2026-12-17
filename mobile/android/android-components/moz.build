@@ -39,7 +39,6 @@ with Files(
     "components/concept/llm/**",
     "components/feature/listentopage/**",
     "components/feature/summarize/**",
-    "components/lib/llm-gemininano/**",
     "components/lib/llm-mlpa/**",
 ):
     BUG_COMPONENT = ("Firefox for Android", "Contextual AI")

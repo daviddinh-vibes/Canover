@@ -115,7 +115,6 @@ import org.mozilla.fenix.components.menu.MenuAccessPoint
 import org.mozilla.fenix.components.menu.share.QRCodeDialogFragment
 import org.mozilla.fenix.components.metrics.BreadcrumbsRecorder
 import org.mozilla.fenix.components.metrics.GrowthDataWorker
-import org.mozilla.fenix.components.metrics.InstallReferrerHandlingService
 import org.mozilla.fenix.components.metrics.fonts.FontEnumerationWorker
 import org.mozilla.fenix.components.share.QR_CODE_URI_KEY
 import org.mozilla.fenix.crashes.CrashActionDispatcher
@@ -185,7 +184,6 @@ import org.mozilla.fenix.shortcut.NewTabShortcutIntentProcessor.Companion.ACTION
 import org.mozilla.fenix.splashscreen.DefaultSplashScreenStorage
 import org.mozilla.fenix.splashscreen.NimbusDisabledSplashScreenOperation
 import org.mozilla.fenix.splashscreen.SplashScreenManager
-import org.mozilla.fenix.splashscreen.SplashScreenOperation
 import org.mozilla.fenix.tabhistory.TabHistoryDialogFragment
 import org.mozilla.fenix.theme.DefaultThemeManager
 import org.mozilla.fenix.theme.StatusBarColorManager
@@ -579,7 +577,7 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
                 }
 
         SplashScreenManager(
-                splashScreenOperation = createSplashScreenOperation(shouldShowOnboarding),
+                splashScreenOperation = NimbusDisabledSplashScreenOperation,
                 scope = lifecycleScope,
                 splashScreenTimeout = FxNimbus.features.splashScreen.value().maximumDurationMs.toLong(),
                 storage = DefaultSplashScreenStorage(components.settings),
@@ -1527,14 +1525,6 @@ open class HomeActivity : LocaleAwareAppCompatActivity(), NavHostActivity, Crash
             return it.getBooleanExtra(START_IN_RECENTS_SCREEN, false)
         }
         return false
-    }
-
-    private fun createSplashScreenOperation(shouldShowOnboarding: Boolean): SplashScreenOperation {
-        if (shouldShowOnboarding) {
-            InstallReferrerHandlingService(applicationContext).start()
-        }
-
-        return NimbusDisabledSplashScreenOperation
     }
 
     private fun setupTheme() {

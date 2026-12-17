@@ -2101,17 +2101,6 @@ projects:
     publish: true
     upstream_dependencies:
     - components:tooling-lint
-  components:lib-llm-gemininano:
-    description: A Gemini Nano implementation of the LLM concept.
-    path: components/lib/llm-gemininano
-    publish: true
-    upstream_dependencies:
-    - components:concept-base
-    - components:concept-fetch
-    - components:concept-llm
-    - components:support-base
-    - components:support-test
-    - components:tooling-lint
   components:lib-llm-mlpa:
     description: An implmentation of  that is backed by MLPA
     path: components/lib/llm-mlpa

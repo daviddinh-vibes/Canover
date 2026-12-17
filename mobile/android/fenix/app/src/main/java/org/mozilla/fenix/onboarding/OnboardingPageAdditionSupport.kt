@@ -25,11 +25,6 @@ import org.mozilla.fenix.utils.Settings
 /**
  * Adds an onboarding page if the boolean preference for [prefKey] becomes true.
  *
- * Required for onboarding pages (cards) whose eligibility depends on the
- * [org.mozilla.fenix.components.metrics.InstallReferrerHandlingService], which may resolve after the initial onboarding
- * pages have been determined. This races with onboarding completion: if onboarding completes before the referrer
- * resolves, the page will not be shown.
- *
  * @param prefKey the pref key identifier for the boolean pref that gates the page.
  * @param pagesToDisplay the mutable list of onboarding pages we display.
  * @param settings settings class that holds shared preferences.

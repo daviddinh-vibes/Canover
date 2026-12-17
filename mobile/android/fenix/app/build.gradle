@@ -697,7 +697,6 @@ dependencies {
     implementation libs.androidx.viewpager2
     implementation libs.androidx.work.runtime
     implementation libs.google.material
-    implementation libs.installreferrer
     implementation libs.kotlinx.coroutines
     implementation libs.kotlinx.serialization.json
     runtimeOnly project(':glean-noop')
@@ -793,6 +792,20 @@ dependencies {
 
 configurations.configureEach {
     exclude group: 'org.mozilla.telemetry'
+    if (name.endsWith('RuntimeClasspath') || name.endsWith('CompileClasspath')) {
+        resolutionStrategy.eachDependency { dependency ->
+            if (dependency.requested.group in [
+                'com.android.installreferrer',
+                'com.android.billingclient',
+                'com.google.android.gms',
+                'com.google.android.play',
+                'com.google.firebase',
+                'com.google.mlkit',
+            ]) {
+                throw new GradleException("Unsupported SDK in Canover: ${dependency.requested}")
+            }
+        }
+    }
 }
 
 protobuf {

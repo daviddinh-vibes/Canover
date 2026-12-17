@@ -308,8 +308,6 @@ dependencies {
     implementation libs.google.material
     implementation libs.kotlinx.coroutines
     implementation libs.mozilla.glean
-    implementation libs.play.review
-    implementation libs.play.review.ktx
 
     debugImplementation libs.leakcanary
 
