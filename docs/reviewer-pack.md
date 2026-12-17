@@ -8,7 +8,7 @@ People who want a Firefox-based Android browser with strong privacy defaults and
 
 ## Current status
 - Version: 1.0.0-beta.1 (beta)
-- Date: 2026-12-15
+- Date: 2026-12-17
 - Platforms: Android 8.0+ (arm64-v8a APKs available)
 - License: Canover's own code is MIT. Mozilla-derived files keep their original MPL 2.0 license.
 
