@@ -138,6 +138,7 @@ fun BoxScope.FlexFastActionButton(
     val outline = MaterialTheme.colorScheme.outlineVariant
 
     var ringOpen by remember { mutableStateOf(false) }
+    var selectionConsumed by remember { mutableStateOf(false) }
     val ringProgress by animateFloatAsState(
         targetValue = if (ringOpen) 1f else 0f,
         animationSpec = spring(dampingRatio = 0.72f, stiffness = 420f),
@@ -229,7 +230,9 @@ fun BoxScope.FlexFastActionButton(
     fun pickTab(pointer: Offset): String? {
         // Tab chips are shown in a row near bottom when ring is open.
         // Approximate: if pointer is in the tab-row band, select by x bucket.
-        val rowTop = boxSize.height - with(density) { (bottomPadding + fabSize + 180.dp).toPx() }
+        // Cover all wrapped rows of tab chips, not just the first row, so lower rows
+        // remain reachable by drag as well as by tap.
+        val rowTop = boxSize.height - with(density) { (bottomPadding + fabSize + 360.dp).toPx() }
         val rowBottom = boxSize.height - with(density) { (bottomPadding + fabSize + 120.dp).toPx() }
         if (pointer.y < rowTop || pointer.y > rowBottom || tabs.isEmpty()) return null
         val index = ((pointer.x / boxSize.width.coerceAtLeast(1)) * tabs.size)
@@ -317,7 +320,18 @@ fun BoxScope.FlexFastActionButton(
                                 1.dp,
                                 if (isCurrent || isHot) accent else outline,
                             ),
-                            modifier = Modifier.testTag("flex_fab_tabchip_${tab.id}"),
+                            modifier = Modifier
+                                .testTag("flex_fab_tabchip_${tab.id}")
+                                .clickable(
+                                    interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                                    indication = null,
+                                    onClick = {
+                                        selectionConsumed = true
+                                        onSwitchTab(tab.id)
+                                        ringOpen = false
+                                        activeTabId = null
+                                    },
+                                ),
                         ) {
                             Text(
                                 text = tab.title.ifBlank { tab.url.ifBlank { stringResource(R.string.flex_tab_new) } },
@@ -433,6 +447,7 @@ fun BoxScope.FlexFastActionButton(
                         var opened = false
                         activeAction = null
                         activeTabId = null
+                        selectionConsumed = false
 
                         val longPress = withTimeoutOrNull(120L) {
                             while (true) {
@@ -465,15 +480,17 @@ fun BoxScope.FlexFastActionButton(
                             val event = awaitPointerEvent()
                             val change = event.changes.firstOrNull { it.id == down.id } ?: event.changes.first()
                             val pointer = change.position + Offset(fabOffsetX, fabOffsetY)
-                            activeAction = pickAction(pointer)
-                            activeTabId = pickTab(pointer)
+                            val pickedTab = pickTab(pointer)
+                            activeTabId = pickedTab
+                            // Do not highlight/select a menu action while hovering a tab chip.
+                            activeAction = if (pickedTab != null) null else pickAction(pointer)
                             if (change.changedToUpIgnoreConsumed()) {
                                 val chosenTab = activeTabId
                                 val chosenAction = activeAction
                                 ringOpen = false
                                 activeAction = null
                                 activeTabId = null
-                                if (opened) {
+                                if (opened && !selectionConsumed) {
                                     when {
                                         chosenTab != null -> onSwitchTab(chosenTab)
                                         chosenAction != null -> runAction(chosenAction)

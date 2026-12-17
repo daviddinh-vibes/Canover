@@ -19,3 +19,4 @@
 - Default-browser onboarding card no longer appears on either edition (Canover vanilla and Canover Flex). The card was always enabled even though the app already forces it off.
 - Flex on phones now opens the workspace after onboarding ends (same as later cold starts), and its phone bottom bar sits above the system navigation bar with icon and label for all eight actions fully visible (Back, Forward, Reload, Bookmarks, Tabs, Workspaces, Settings, Menu).
 - Flex phone tab strip no longer sits under the status bar. The top bar and the phone side panel now stay below the status bar, so taps on the tabs reach the tabs.
+- FAB tab ring: tab chips are now tappable, the drag hit area covers all wrapped rows so lower tab rows are reachable, and selecting a tab no longer also triggers a FAB menu action.
