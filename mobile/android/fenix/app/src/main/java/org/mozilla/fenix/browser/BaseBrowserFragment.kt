@@ -116,7 +116,6 @@ import mozilla.components.feature.prompts.address.AddressDelegate
 import mozilla.components.feature.prompts.address.AddressSelectBar
 import mozilla.components.feature.prompts.concept.AutocompletePrompt
 import mozilla.components.feature.prompts.concept.EmailMaskPromptView
-import mozilla.components.feature.prompts.concept.PasswordPromptView
 import mozilla.components.feature.prompts.creditcard.CreditCardDelegate
 import mozilla.components.feature.prompts.creditcard.CreditCardSelectBar
 import mozilla.components.feature.prompts.dialog.FullScreenNotificationToast
@@ -128,8 +127,6 @@ import mozilla.components.feature.prompts.identitycredential.DialogColors
 import mozilla.components.feature.prompts.identitycredential.DialogColorsProvider
 import mozilla.components.feature.prompts.login.LoginDelegate
 import mozilla.components.feature.prompts.login.LoginSelectBar
-import mozilla.components.feature.prompts.login.SuggestStrongPasswordBar
-import mozilla.components.feature.prompts.login.SuggestStrongPasswordDelegate
 import mozilla.components.feature.prompts.share.ShareDelegate
 import mozilla.components.feature.pwa.feature.WebAppHideToolbarFeature
 import mozilla.components.feature.readerview.ReaderViewFeature
@@ -201,7 +198,6 @@ import org.mozilla.fenix.browser.tabstrip.ext.handleTabStripLastTabClosed
 import org.mozilla.fenix.components.AppStore
 import org.mozilla.fenix.components.FenixAutocompletePrompt
 import org.mozilla.fenix.components.FenixEmailMaskPrompt
-import org.mozilla.fenix.components.FenixSuggestStrongPasswordPrompt
 import org.mozilla.fenix.components.FindInPageIntegration
 import org.mozilla.fenix.components.accounts.FxaWebChannelIntegration
 import org.mozilla.fenix.components.appstate.AppAction
@@ -288,7 +284,6 @@ abstract class BaseBrowserFragment :
     private var loginSelectBar: AutocompletePrompt<Login>? = null
     private var addressSelectBar: AutocompletePrompt<Address>? = null
     private var creditCardSelectBar: AutocompletePrompt<CreditCardEntry>? = null
-    private var suggestStrongPasswordBar: PasswordPromptView? = null
     private var emailMaskBar: EmailMaskPromptView? = null
     internal var blackScreenOverlay: ComposeView? = null
     private lateinit var startForResult: ActivityResultLauncher<Intent>
@@ -1029,18 +1024,6 @@ abstract class BaseBrowserFragment :
                 onShow = ::onAutocompleteBarShow,
             )
 
-        suggestStrongPasswordBar =
-            FenixSuggestStrongPasswordPrompt(
-                viewProvider = {
-                    view.findViewById(R.id.suggestStrongPasswordBar)
-                        ?: binding.suggestStrongPasswordBarStub.inflate() as SuggestStrongPasswordBar
-                },
-                toolbarPositionProvider = {
-                    requireComponents.settings.toolbarPosition
-                },
-                onShow = ::onAutocompleteBarShow,
-            )
-
         emailMaskBar =
             FenixEmailMaskPrompt(
                 viewProvider = {
@@ -1125,11 +1108,6 @@ abstract class BaseBrowserFragment :
                                 findNavController().navigate(directions)
                             }
                         },
-                    suggestStrongPasswordDelegate =
-                        object : SuggestStrongPasswordDelegate {
-                            override val strongPasswordPromptViewListenerView
-                                get() = suggestStrongPasswordBar
-                        },
                     emailMaskDelegate =
                         object : EmailMaskDelegate {
                             override val emailMaskPromptViewListenerView
@@ -1165,9 +1143,7 @@ abstract class BaseBrowserFragment :
                         },
                     isEmailMaskFeatureEnabled = { context.components.settings.isEmailMaskFeatureEnabled },
                     isSuggestEmailMaskEnabled = { requireComponents.emailMasksRepository.isSuggestionEnabled() },
-                    shouldAutomaticallyShowSuggestedPassword = {
-                        context.components.settings.isFirstTimeEngagingWithSignup
-                    },
+                    shouldAutomaticallyShowSuggestedPassword = { false },
                     onFirstTimeEngagedWithSignup = {
                         context.components.settings.isFirstTimeEngagingWithSignup = false
                     },
@@ -2559,7 +2535,6 @@ abstract class BaseBrowserFragment :
         loginSelectBar = null
         addressSelectBar = null
         creditCardSelectBar = null
-        suggestStrongPasswordBar = null
         emailMaskBar = null
 
         _findInPageLauncher = null
