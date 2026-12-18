@@ -26,22 +26,22 @@ People who want a Firefox-based Android browser with strong privacy defaults and
 Before install, check the SHA-256 sum.
 
 Canover (standard), `Canover-1.0.0-beta.1-arm64-v8a-release.apk`:
-`2d884db000e811c34096a35186ec6c97aca3d2e14a730a9b499cb06140e1fc8c`
+`523e6a3e37017ffbde23c4de9115aff463b64c98571716f27f59a940576d18dd`
 
 Canover (standard), `Canover-1.0.0-beta.1-armeabi-v7a-release.apk`:
-`7c6571fea4c0f35dc9e38217db1273ebac5d9c2f5bbcbf64bf66499117d20d8e`
+`dc4f8a79310db3fb1fdb13323bfa786bcf985da0b15612d532c5f468f8cad0fe`
 
 Canover (standard), `Canover-1.0.0-beta.1-x86_64-release.apk`:
-`d4bebcef64a5d5f935b01e84d1853efbf3a2039986882c696d7135cf3d4cfeb8`
+`482ae6655788d33599cafe16f6535a485a706140ad0918ab3938f2f02d8bd045`
 
 Canover Flex, `Canover-Flex-1.0.0-beta.1-arm64-v8a-release.apk`:
-`e360de838865a55d6b02c0dce3afd0310321e1250641459a5692ec72dc170193`
+`a98455f88dfeffa482b83a6810dab945bc57f9295923793b614b2a63750df97b`
 
 Canover Flex, `Canover-Flex-1.0.0-beta.1-armeabi-v7a-release.apk`:
-`9a2d2658750414e484a16506e3c949108421a3effaf78089f5d907c379e05905`
+`0d8117a6756a189b1b19fb3bb5cfebc687824702563989a2144f78100a21df53`
 
 Canover Flex, `Canover-Flex-1.0.0-beta.1-x86_64-release.apk`:
-`a779fd2ae6619d4bdfba53403139a12adbd36cf8c1c3db9dacda9f23c549d2b3`
+`2b63b01a5b897d4acec65ec6f42a7afeaa8c0f388245babfdac6340476dafe32`
 
 Check:
 - Linux/macOS: `sha256sum <file.apk>`
