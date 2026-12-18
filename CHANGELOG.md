@@ -12,6 +12,12 @@
 - Removed Google Play Services FIDO/WebAuthn (passkeys) support from GeckoView: WebAuthnTokenManager is now stubbed to return NOT_SUPPORTED, WebAuthnUtils no longer depends on com.google.android.gms.fido, and the play.services.fido dependency was dropped.
 - Removed Sentry crash-reporting SDK and the unused lib-crash-sentry module, removed SENTRY_TOKEN build config, and removed the Google Play Services ads ID test dependency.
 
+### Removed
+
+- Removed the Play Install Referrer support from Canover and Flex: `DefaultInstallReferrerClient`, `InstallReferrerClientWrapper`, and `InstallReferrerHandlingService` are removed, and HomeActivity, DistributionTools, and the onboarding code no longer start the install referrer service.
+- Removed the Gemini Nano (LLM) module (`llm-gemininano`) and its Gradle/version catalog entries.
+- The build now rejects dependencies from the Install Referrer, Play Billing, Play Services, Play Core, Firebase, and ML Kit groups.
+
 ### Fixed
 
 - Canover Flex on phones now uses a phone-optimised layout instead of the tablet/workspaces layout: full-width page, always-visible address bar, and panel as overlay. Devices with smallest screen width 600dp or more keep the full Flex docked layout.
