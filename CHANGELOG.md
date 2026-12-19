@@ -15,6 +15,7 @@
 ### Removed
 
 - Removed the Play Install Referrer support from Canover and Flex: `DefaultInstallReferrerClient`, `InstallReferrerClientWrapper`, and `InstallReferrerHandlingService` are removed, and HomeActivity, DistributionTools, and the onboarding code no longer start the install referrer service.
+- Removed the remaining Install Referrer code: `InstallReferrerWorker`, `InstallReferrerMetricsService`, `ReferralAttribution`, `RtamoAttributionHandler`, and `UTMParams` are removed, along with the utm source/medium/campaign/term/content settings and pref keys, the `play_store_attribution` metric definitions, the `play-store-attribution` ping, and the debug referrer string.
 - Removed the Gemini Nano (LLM) module (`llm-gemininano`) and its Gradle/version catalog entries.
 - The build now rejects dependencies from the Install Referrer, Play Billing, Play Services, Play Core, Firebase, and ML Kit groups.
 - Removed the "Use strong password" prompt from Canover and Canover Flex: the suggestion bar and its confirmation dialog no longer appear when you focus a password field on a signup form.
