@@ -30,7 +30,6 @@ import mozilla.components.support.utils.Browsers
 import org.mozilla.fenix.R
 import org.mozilla.fenix.components.appstate.AppAction
 import org.mozilla.fenix.components.appstate.SupportedMenuNotifications
-import org.mozilla.fenix.components.metrics.RtamoAttributionHandler
 import org.mozilla.fenix.components.metrics.installSourcePackage
 import org.mozilla.fenix.ext.alreadyOnDestination
 import org.mozilla.fenix.ext.application
@@ -55,15 +54,6 @@ class OnboardingFragment : Fragment() {
     private val logger = Logger("OnboardingFragment")
 
     private val addMarketingFeature = ViewBoundFeatureWrapper<OnboardingPageAdditionSupport>()
-
-    private val rtamoAttributionHandler by lazy {
-        RtamoAttributionHandler(
-            requireContext(),
-            requireComponents.settings,
-            requireComponents.addonsProvider,
-            requireComponents.applicationScope,
-        )
-    }
 
     private val termsOfServiceEventHandler by lazy {
         DefaultOnboardingTermsOfServiceEventHandler(

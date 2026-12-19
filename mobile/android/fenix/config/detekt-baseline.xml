@@ -6,10 +6,8 @@
     <ID>ClassAcronymCasing:BookmarksAction.kt$EditBookmarkAction$URLChanged : EditBookmarkAction</ID>
     <ID>ClassAcronymCasing:CfrToolsStore.kt$CfrToolsAction$ResetLastCFRTimestampButtonClicked : CfrToolsAction</ID>
     <ID>ClassAcronymCasing:FenixFxAEntryPoint.kt$FenixFxAEntryPoint$CREATOR : Creator</ID>
-    <ID>ClassAcronymCasing:InstallReferrerWorker.kt$UTMParams</ID>
     <ID>ClassAcronymCasing:MARSUseCases.kt$MARSUseCases</ID>
     <ID>ClassAcronymCasing:PersistStoryUTMRequestInterceptor.kt$PersistStoryUTMRequestInterceptor : RequestInterceptor</ID>
-    <ID>ClassAcronymCasing:RtamoAttributionHandler.kt$RtamoAttributionHandler.Companion$RTAMOFailReason</ID>
     <ID>ClassAcronymCasing:SaveToPDFInteractor.kt$SaveToPDFInteractor</ID>
     <ID>ClassAcronymCasing:SaveToPDFMiddleware.kt$SaveToPDFMiddleware : Middleware</ID>
     <ID>ClassAcronymCasing:SnackbarState.kt$SnackbarState$URLCopiedToClipboard : SnackbarState</ID>

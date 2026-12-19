@@ -13,7 +13,6 @@ import mozilla.components.support.base.log.logger.Logger
 import mozilla.components.support.utils.ext.PackageManagerWrapper
 import org.mozilla.fenix.Config
 import org.mozilla.fenix.components.metrics.MetricController
-import org.mozilla.fenix.components.metrics.UTMParams
 
 /**
  * This file will be present on vivo devices that have Firefox preinstalled. Note: The file is added by the
@@ -21,8 +20,6 @@ import org.mozilla.fenix.components.metrics.UTMParams
  */
 private const val VIVO_PREINSTALLED_FIREFOX_FILE_PATH = "/data/yzfswj/another/vivo_firefox.txt"
 private const val VIVO_MANUFACTURER = "vivo"
-
-private const val VIVO_INDIA_UTM_CAMPAIGN = "vivo-india-preinstall"
 
 private const val DT_PROVIDER = "digital_turbine"
 private const val DT_TELEFONICA_PACKAGE = "com.dti.telefonica"
@@ -99,24 +96,6 @@ class DistributionIdManager(
      */
     suspend fun getDistribution(): Distribution {
         return Distribution.fromId(getDistributionId())
-    }
-
-    /**
-     * Checks the campaign UTM parameters from the google play install referrer response and updates the distribution ID
-     * if necessary
-     *
-     * @param utmParams the UTM parameters from the google play install referrer response
-     */
-    fun updateDistributionIdFromUtmParams(utmParams: UTMParams) {
-        when {
-            utmParams.campaign.contains(VIVO_INDIA_UTM_CAMPAIGN) -> {
-                setDistribution(Distribution.VIVO_001)
-            }
-
-            utmParams.campaign.contains(Distribution.XIAOMI_001.id) -> {
-                setDistribution(Distribution.XIAOMI_001)
-            }
-        }
     }
 
     /**

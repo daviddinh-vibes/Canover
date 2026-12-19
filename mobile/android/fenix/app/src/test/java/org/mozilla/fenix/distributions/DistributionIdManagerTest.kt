@@ -15,7 +15,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mozilla.fenix.components.fake.FakeMetricController
 import org.mozilla.fenix.components.metrics.MetricServiceType
-import org.mozilla.fenix.components.metrics.UTMParams
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.shadows.ShadowBuild
 
@@ -475,99 +474,6 @@ class DistributionIdManagerTest {
             val distribution = subject.getDistribution()
 
             assertEquals(DistributionIdManager.Distribution.DT_003, distribution)
-        }
-
-    @Test
-    fun `WHEN the play install referrer response has a vivo india campaign THEN the distribution ID is updated`() =
-        runBlocking {
-            val subject =
-                DistributionIdManager(
-                    packageManager = testContext.packageManagerWrapper,
-                    testBrowserStoreProvider,
-                    distributionProviderChecker = testDistributionProviderChecker,
-                    distributionSettings = testDistributionSettings,
-                    metricController = FakeMetricController(),
-                )
-
-            subject.updateDistributionIdFromUtmParams(
-                UTMParams(
-                    source = "source",
-                    medium = "medium",
-                    campaign = "adj_tracker%3D1234%26adj_campaign%3Dvivo-india-preinstall",
-                    content = "content",
-                    term = "term",
-                )
-            )
-
-            val distributionId = subject.getDistributionId()
-
-            assertEquals("vivo-001", distributionId)
-
-            val distribution = subject.getDistribution()
-
-            assertEquals(DistributionIdManager.Distribution.VIVO_001, distribution)
-        }
-
-    @Test
-    fun `WHEN the play install referrer response has a xiaomi campaign THEN the distribution ID is updated`() =
-        runBlocking {
-            val subject =
-                DistributionIdManager(
-                    packageManager = testContext.packageManagerWrapper,
-                    testBrowserStoreProvider,
-                    distributionProviderChecker = testDistributionProviderChecker,
-                    distributionSettings = testDistributionSettings,
-                    metricController = FakeMetricController(),
-                )
-
-            subject.updateDistributionIdFromUtmParams(
-                UTMParams(
-                    source = "source",
-                    medium = "medium",
-                    campaign = "xiaomi-001",
-                    content = "content",
-                    term = "term",
-                )
-            )
-
-            val distributionId = subject.getDistributionId()
-
-            assertEquals("xiaomi-001", distributionId)
-
-            val distribution = subject.getDistribution()
-
-            assertEquals(DistributionIdManager.Distribution.XIAOMI_001, distribution)
-        }
-
-    @Test
-    fun `WHEN the play install referrer response does not have a distribution campaign THEN the distribution ID is not updated`() =
-        runBlocking {
-            val subject =
-                DistributionIdManager(
-                    packageManager = testContext.packageManagerWrapper,
-                    testBrowserStoreProvider,
-                    distributionProviderChecker = testDistributionProviderChecker,
-                    distributionSettings = testDistributionSettings,
-                    metricController = FakeMetricController(),
-                )
-
-            subject.updateDistributionIdFromUtmParams(
-                UTMParams(
-                    source = "source",
-                    medium = "medium",
-                    campaign = "campaign",
-                    content = "content",
-                    term = "term",
-                )
-            )
-
-            val distributionId = subject.getDistributionId()
-
-            assertEquals("Mozilla", distributionId)
-
-            val distribution = subject.getDistribution()
-
-            assertEquals(DistributionIdManager.Distribution.DEFAULT, distribution)
         }
 
     @Test

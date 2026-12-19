@@ -799,7 +799,6 @@ configurations.configureEach {
     if (name.endsWith('RuntimeClasspath') || name.endsWith('CompileClasspath')) {
         resolutionStrategy.eachDependency { dependency ->
             if (dependency.requested.group in [
-                'com.android.installreferrer',
                 'com.android.billingclient',
                 'com.google.android.gms',
                 'com.google.android.play',
