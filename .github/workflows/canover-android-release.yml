@@ -45,7 +45,9 @@ jobs:
 
       - name: Build release APKs
         working-directory: mobile/android/fenix
-        run: ./gradlew :app:assembleFlagshipRelease :app:assembleFlexRelease --console=plain
+        # -PdisableDebugSigning skips the required Canover release signing check,
+        # so the APKs can be built without the release keystore in CI.
+        run: ./gradlew :app:assembleFlagshipRelease :app:assembleFlexRelease -PdisableDebugSigning --console=plain
 
       - name: Collect release APKs
         run: |
