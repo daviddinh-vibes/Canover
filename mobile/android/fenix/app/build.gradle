@@ -387,8 +387,12 @@ androidComponents {
         // their buildConfigField. The legacy variant API exposed buildConfigFields on the build type
         // object so we could read the flag directly; onVariants only gives us the build type name, so
         // we gate on the names instead.
-        def canoverBaseVersionName = project.hasProperty("versionName") ? project.property("versionName").toString() : "1.0.0-beta.1"
-        def canoverVersionCodeBase = project.hasProperty("versionCode") ? Integer.parseInt(project.property("versionCode").toString()) : 2020000100
+        // Use command-line -P properties only. The root build script sets ext.versionName/ext.versionCode
+        // on every project (e.g. "162.0a1-default"), so project.hasProperty("versionName") is always true.
+        def canoverCliVersionName = gradle.startParameter.projectProperties.get("versionName")
+        def canoverCliVersionCode = gradle.startParameter.projectProperties.get("versionCode")
+        def canoverBaseVersionName = canoverCliVersionName ? canoverCliVersionName.toString() : "1.0.0-beta.1"
+        def canoverVersionCodeBase = canoverCliVersionCode ? Integer.parseInt(canoverCliVersionCode.toString()) : 2020000100
         def canoverAbiOffset = { String abi ->
             switch (abi) {
                 case "armeabi-v7a": return 0

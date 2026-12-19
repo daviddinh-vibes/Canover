@@ -155,9 +155,11 @@ class FlexFocusController(
         focused?.let { onSelectTab(it.tabId) }
     }
 
-    fun restore(saved: FlexSplitState) {
+    fun restore(saved: FlexSplitState, selectFocused: Boolean = true) {
         update(saved)
-        saved.focusedPane?.let { onSelectTab(it.tabId) }
+        if (selectFocused) {
+            saved.focusedPane?.let { onSelectTab(it.tabId) }
+        }
     }
 
     /** Opens [tabId] in a new split pane (up to [FlexEdition.MAX_PANES] = 3). */

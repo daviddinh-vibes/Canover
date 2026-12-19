@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -40,6 +41,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -64,6 +67,7 @@ data class FlexTabUiItem(
     val title: String,
     val url: String,
     val isSelected: Boolean,
+    val isPrivate: Boolean = false,
 )
 
 /**
@@ -80,6 +84,30 @@ fun FlexTopTabStrip(
 ) {
     val kustomRadius = LocalFlexKustomCornerRadius.current
     val tabShape = remember(kustomRadius) { FlexCurvedTabShape(cornerRadius = kustomRadius ?: 14.dp) }
+    val scrollState = rememberScrollState()
+    val tabBounds = remember { mutableStateMapOf<String, Pair<Float, Float>>() }
+    val selectedTabId = tabs.firstOrNull { it.isSelected }?.id
+    val selectedBounds = selectedTabId?.let { tabBounds[it] }
+
+    // Keep the selected tab (for example a site just migrated from a custom tab) in view
+    // when it lands at the end of a long strip.
+    LaunchedEffect(
+        scrollState.maxValue,
+        scrollState.viewportSize,
+        tabs.map { it.id },
+        selectedTabId,
+        selectedBounds,
+    ) {
+        val id = selectedTabId ?: return@LaunchedEffect
+        val bounds = tabBounds[id] ?: return@LaunchedEffect
+        val viewport = scrollState.viewportSize
+        if (viewport <= 0) return@LaunchedEffect
+        if (bounds.first < scrollState.value) {
+            scrollState.animateScrollTo(bounds.first.toInt().coerceAtLeast(0))
+        } else if (bounds.second > scrollState.value + viewport) {
+            scrollState.animateScrollTo((bounds.second.toInt() - viewport).coerceAtLeast(0))
+        }
+    }
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -94,7 +122,7 @@ fun FlexTopTabStrip(
             modifier = Modifier
                 .fillMaxWidth()
                 .then(LocalFlexKustomTextureModifier.current)
-                .horizontalScroll(rememberScrollState())
+                .horizontalScroll(scrollState)
                 .padding(start = 8.dp, end = 8.dp, top = 4.dp),
         ) {
             tabs.forEach { tab ->
@@ -122,6 +150,12 @@ fun FlexTopTabStrip(
                     modifier = Modifier
                         .height(38.dp)
                         .widthIn(min = 112.dp, max = 200.dp)
+                        .onGloballyPositioned { coordinates ->
+                            val start = coordinates.positionInParent().x
+                            val end = start + coordinates.size.width
+                            val next = start to end
+                            if (tabBounds[tab.id] != next) tabBounds[tab.id] = next
+                        }
                         .clip(tabShape)
                         .clickable(role = Role.Tab) { onSelectTab(tab.id) }
                         .semantics { selected = tab.isSelected }

@@ -8,7 +8,7 @@ People who want a Firefox-based Android browser with strong privacy defaults and
 
 ## Current status
 - Version: 1.0.0-beta.1 (beta)
-- Date: 2026-12-17
+- Date: 2026-12-19
 - Platforms: Android 8.0+ (arm64-v8a APKs available)
 - License: Canover's own code is MIT. Mozilla-derived files keep their original MPL 2.0 license.
 
@@ -35,13 +35,13 @@ Canover (standard), `Canover-1.0.0-beta.1-x86_64-release.apk`:
 `482ae6655788d33599cafe16f6535a485a706140ad0918ab3938f2f02d8bd045`
 
 Canover Flex, `Canover-Flex-1.0.0-beta.1-arm64-v8a-release.apk`:
-`a98455f88dfeffa482b83a6810dab945bc57f9295923793b614b2a63750df97b`
+`9aa94e70edafc564c07b39dc06832c449749c0296fd745f42aa932074a7e67ce`
 
 Canover Flex, `Canover-Flex-1.0.0-beta.1-armeabi-v7a-release.apk`:
-`0d8117a6756a189b1b19fb3bb5cfebc687824702563989a2144f78100a21df53`
+`4179bea2768a29e2574c460263c07bd3a87c5d3ad07edda536501947bc6b6f4f`
 
 Canover Flex, `Canover-Flex-1.0.0-beta.1-x86_64-release.apk`:
-`2b63b01a5b897d4acec65ec6f42a7afeaa8c0f388245babfdac6340476dafe32`
+`0fe7cbb28c6f2ba58166cf761422391421e42d10471275fbd2bf671fafb4c4f1`
 
 Check:
 - Linux/macOS: `sha256sum <file.apk>`

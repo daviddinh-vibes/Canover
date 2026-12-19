@@ -221,10 +221,18 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
 
         val restoredSplit = FlexSplitState.readFromBundle(savedInstanceState)
         if (restoredSplit != null) {
-            controller.restore(restoredSplit)
+            // The view can be restored after "Open in Canover" migrated a custom tab into the
+            // store (a private custom tab flips the app mode and recreates the activity). Select
+            // the saved pane tab only when the store's selected tab is already one of the saved
+            // panes; otherwise keep the migrated tab selected so the adopt effect below shows it.
+            val selectedId = store.state.selectedTabId
+            val keepStoreTab = selectedId != null &&
+                store.state.findTab(selectedId) != null &&
+                restoredSplit.panes.none { it.tabId == selectedId }
+            controller.restore(restoredSplit, selectFocused = !keepStoreTab)
         } else {
             val initialTab = store.state.selectedTabId?.let { store.state.findTab(it) }
-            val initialPanes = if (initialTab != null && !initialTab.content.private) {
+            val initialPanes = if (initialTab != null) {
                 listOf(
                     FlexPaneSlot(
                         paneId = 1,
@@ -275,6 +283,7 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                         var showCustomizeDialog by remember { mutableStateOf(false) }
                         var showCreateWorkspaceDialog by remember { mutableStateOf(false) }
                         var showCommandPalette by remember { mutableStateOf(false) }
+                        var resumeTick by remember { mutableStateOf(0) }
                         var showDevTools by remember { mutableStateOf(false) }
                         var showSecurityDialog by remember { mutableStateOf(false) }
                         var showKustomThemes by remember { mutableStateOf(false) }
@@ -304,6 +313,21 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                                 if (CanoverDesktopControlsBus.activeOverlayId == desktopControlsOverlayId) {
                                     desktopControlsVisible = !desktopControlsVisible
                                 }
+                            }
+                        }
+
+                        // Re-adopt the selected tab every time Flex comes to the foreground. A custom
+                        // tab migrated by "Open in Canover" is already the selected tab in the store
+                        // while Flex is stopped, so its id does not change on resume.
+                        DisposableEffect(viewLifecycleOwner) {
+                            val observer = androidx.lifecycle.LifecycleEventObserver { _, event ->
+                                if (event == androidx.lifecycle.Lifecycle.Event.ON_RESUME) {
+                                    resumeTick += 1
+                                }
+                            }
+                            viewLifecycleOwner.lifecycle.addObserver(observer)
+                            onDispose {
+                                viewLifecycleOwner.lifecycle.removeObserver(observer)
                             }
                         }
                         var bookmarks by remember { mutableStateOf<List<FlexBookmarkItem>>(emptyList()) }
@@ -359,30 +383,34 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                             }
                         }
 
-                        val allNormalTabs by store.flow()
+                        val browserTabs by store.flow()
                             .map { state ->
-                                state.tabs
-                                    .filterNot { it.content.private }
-                                    .map { tab ->
-                                        FlexTabUiItem(
-                                            id = tab.id,
-                                            title = tab.content.title,
-                                            url = tab.content.url,
-                                            isSelected = tab.id == state.selectedTabId,
-                                        )
-                                    }
+                                state.tabs.map { tab ->
+                                    FlexTabUiItem(
+                                        id = tab.id,
+                                        title = tab.content.title,
+                                        url = tab.content.url,
+                                        isSelected = tab.id == state.selectedTabId,
+                                        isPrivate = tab.content.private,
+                                    )
+                                }
                             }
                             .collectAsState(initial = emptyList())
+                        val allNormalTabs = browserTabs.filterNot { it.isPrivate }
 
                         val currentWsId = activeWorkspaceId ?: workspaces.firstOrNull()?.id
                         // Reading the pending map subscribes this composition to membership edits.
                         val pendingMembershipSnapshot = pendingMembership.toMap()
-                        val workspaceTabs = if (currentWsId == null) {
-                            allNormalTabs
-                        } else {
-                            // Unassigned tabs opened while a workspace is selected belong to it.
-                            allNormalTabs.filter { tab ->
-                                ownerOf(tab.id, currentWsId) == currentWsId
+                        val paneTabIds = splitState.panes.map { it.tabId }.toSet()
+                        val workspaceTabs = browserTabs.filter { tab ->
+                            when {
+                                // Private tabs are never saved in a workspace, but a private tab migrated
+                                // from a custom tab ("Open in Canover") must still own a visible tab in
+                                // the strip while it is shown in one of the workspace panes.
+                                tab.isPrivate -> tab.id in paneTabIds
+                                currentWsId == null -> true
+                                // Tabs opened while this workspace is selected belong to it.
+                                else -> ownerOf(tab.id, currentWsId) == currentWsId
                             }
                         }
 
@@ -417,38 +445,55 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                             .map { it.selectedTabId }
                             .collectAsState(initial = store.state.selectedTabId)
 
-                        // Sync externally opened/selected tabs (e.g. VIEW intents or target="_blank" links)
-                        // into the active pane so FlexPaneHostView never stays blank or stuck on the old tab.
-                        LaunchedEffect(storeSelectedTabId) {
-                            val extId = storeSelectedTabId ?: return@LaunchedEffect
-                            val extTab = store.state.findTab(extId) ?: return@LaunchedEffect
-                            if (extTab.content.private) return@LaunchedEffect
-                            val alreadyBound = controller.state.panes.any { it.tabId == extId }
-                            if (!alreadyBound) {
-                                val ownerWorkspace = currentWsId
-                                if (
-                                    ownerWorkspace != null &&
-                                    pendingMembership[extId] == null &&
-                                    persistedMembership[extId] == null
-                                ) {
-                                    rememberTabInWorkspace(extId, ownerWorkspace)
-                                }
-                                val focusedPane = controller.state.focusedPane
-                                if (focusedPane != null) {
-                                    controller.moveTabToPane(
-                                        tabId = extId,
-                                        targetPaneId = focusedPane.paneId,
-                                        url = extTab.content.url,
-                                        title = extTab.content.title,
-                                    )
-                                } else {
-                                    controller.openInNewPane(
-                                        tabId = extId,
-                                        url = extTab.content.url,
-                                        title = extTab.content.title,
-                                    )
+                        fun adoptSelectedTab(tabId: String?) {
+                            val extId = tabId ?: return
+                            val extTab = store.state.findTab(extId) ?: return
+                            val wsId = currentWsId
+                            val activeWorkspaceIds = workspaces.map { it.id }.toSet()
+                            val ownerId = pendingMembership[extId] ?: persistedMembership[extId]
+                            if (!extTab.content.private) {
+                                if (wsId == null) return
+                                when {
+                                    ownerId == wsId -> Unit
+                                    ownerId == null -> rememberTabInWorkspace(extId, wsId)
+                                    // Wait until the workspace list has loaded before judging an owner.
+                                    workspacesOrNull == null -> return
+                                    // A selected tab that belongs to another live workspace keeps
+                                    // its owner; Flex only shows the active workspace.
+                                    ownerId in activeWorkspaceIds -> return
+                                    // Tabs whose stored workspace no longer exists are adopted by
+                                    // the workspace shown in Flex.
+                                    else -> rememberTabInWorkspace(extId, wsId)
                                 }
                             }
+                            val boundPane = controller.state.panes.firstOrNull { it.tabId == extId }
+                            if (boundPane != null) {
+                                controller.focusPane(boundPane.paneId)
+                                return
+                            }
+                            val focusedPane = controller.state.focusedPane
+                            if (focusedPane != null) {
+                                controller.moveTabToPane(
+                                    tabId = extId,
+                                    targetPaneId = focusedPane.paneId,
+                                    url = extTab.content.url,
+                                    title = extTab.content.title,
+                                )
+                            } else {
+                                controller.openInNewPane(
+                                    tabId = extId,
+                                    url = extTab.content.url,
+                                    title = extTab.content.title,
+                                )
+                            }
+                        }
+
+                        // Sync externally opened/selected tabs (e.g. VIEW intents, custom-tab
+                        // migrations from "Open in Canover", or target="_blank" links) into the
+                        // active pane and workspace so the tab strip, the pane and the stored
+                        // membership always agree. Also runs on every resume of Flex.
+                        LaunchedEffect(storeSelectedTabId, resumeTick) {
+                            adoptSelectedTab(storeSelectedTabId)
                         }
 
                         val focusedTabId = splitState.focusedPane?.tabId
@@ -541,6 +586,40 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                                 } else {
                                     controller.openInNewPane(newId, url = url, title = "New tab")
                                 }
+                            }
+                        }
+
+                        fun closeFlexTab(tabId: String) {
+                            val boundPane = controller.state.panes.firstOrNull { it.tabId == tabId }
+                            forgetTab(tabId)
+                            components.useCases.tabsUseCases.removeTab(tabId)
+                            if (boundPane == null) return
+                            val panesNow = controller.state.panes
+                            if (panesNow.size > 1) {
+                                // Drop the pane whose tab was closed; the remaining panes stay live.
+                                controller.closePane(boundPane.paneId)
+                                return
+                            }
+                            val wsId = currentWsId
+                            val boundIds = panesNow.map { it.tabId }.toSet() - tabId
+                            fun isCandidate(tab: mozilla.components.browser.state.state.TabSessionState): Boolean =
+                                tab.id != tabId &&
+                                    tab.id !in boundIds &&
+                                    !tab.content.private &&
+                                    ownerOf(tab.id, wsId) == wsId
+                            val nextTab = store.state.selectedTabId
+                                ?.let { store.state.findTab(it) }
+                                ?.takeIf(::isCandidate)
+                                ?: store.state.tabs.firstOrNull(::isCandidate)
+                            if (nextTab != null) {
+                                controller.moveTabToPane(
+                                    tabId = nextTab.id,
+                                    targetPaneId = boundPane.paneId,
+                                    url = nextTab.content.url,
+                                    title = nextTab.content.title,
+                                )
+                            } else {
+                                controller.initialize(emptyList())
                             }
                         }
 
@@ -753,10 +832,7 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                                     controller.openInNewPane(tabId)
                                 }
                             },
-                            onCloseTab = { tabId ->
-                                forgetTab(tabId)
-                                components.useCases.tabsUseCases.removeTab(tabId)
-                            },
+                            onCloseTab = { tabId -> closeFlexTab(tabId) },
                             onNewTab = {
                                 createRealNewTab(url = "about:blank", openInSplit = false)
                             },
@@ -873,10 +949,7 @@ class FlexWorkspaceFragment : Fragment(), UserInteractionHandler {
                                         FlexMenuItemType.NEW_TAB ->
                                             createRealNewTab(url = "about:blank", openInSplit = false)
                                         FlexMenuItemType.CLOSE_TAB -> {
-                                            selectedTab?.id?.let { id ->
-                                                forgetTab(id)
-                                                components.useCases.tabsUseCases.removeTab(id)
-                                            }
+                                            selectedTab?.id?.let { id -> closeFlexTab(id) }
                                         }
                                         FlexMenuItemType.DEVTOOLS ->
                                             showDevTools = true

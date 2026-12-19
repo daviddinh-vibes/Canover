@@ -27,3 +27,6 @@
 - Flex on phones now opens the workspace after onboarding ends (same as later cold starts), and its phone bottom bar sits above the system navigation bar with icon and label for all eight actions fully visible (Back, Forward, Reload, Bookmarks, Tabs, Workspaces, Settings, Menu).
 - Flex phone tab strip no longer sits under the status bar. The top bar and the phone side panel now stay below the status bar, so taps on the tabs reach the tabs.
 - FAB tab ring: tab chips are now tappable, the drag hit area covers all wrapped rows so lower tab rows are reachable, and selecting a tab no longer also triggers a FAB menu action.
+- Canover Flex: pressing "Open in Canover" in a custom tab no longer leaves the site without a tab. The migrated site now gets its own tab in the workspace tab strip and is shown in the focused pane, also when the custom tab is private. The tab strip scrolls the new tab into view.
+- Canover Flex: tabs stay closable after opening a site from another app. Closing a tab now clears or refills the pane that held it, so a pane never stays bound to a closed tab.
+- Canover Flex: a private custom tab no longer drops its migrated tab when the app mode change recreates the Flex screen. Flex now keeps the migrated tab selected when it restores the saved panes.
