@@ -1,0 +1,75 @@
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+# Note: `.github/workflows/README` reflects upstream Mozilla GitHub policy.
+# This workflow defines local/GitHub CI release APK builds for the independent Canover fork.
+name: Canover Android Release Build
+
+on:
+  pull_request:
+    branches: ["fork/first", "main"]
+    paths:
+      - "mobile/android/**"
+      - ".github/workflows/canover-android-release.yml"
+  push:
+    branches: ["fork/first", "main"]
+    paths:
+      - "mobile/android/**"
+      - ".github/workflows/canover-android-release.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: canover-android-release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  release-apks:
+    name: Build Release APKs (Flagship & Flex)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install the app compile SDK
+        run: sdkmanager "platforms;android-37"
+
+      - name: Build release APKs
+        working-directory: mobile/android/fenix
+        run: ./gradlew :app:assembleFlagshipRelease :app:assembleFlexRelease --console=plain
+
+      - name: Collect release APKs
+        run: |
+          set -euo pipefail
+          APKS=$(find "$GITHUB_WORKSPACE" -type f -name "*.apk" -not -path "*/.git/*")
+          test -n "$APKS"
+          echo "$APKS"
+          printf '%s\n' "$APKS" > /tmp/canover-release-apks.txt
+
+      - name: Verify no Install Referrer in release APKs
+        run: |
+          set -euo pipefail
+          while IFS= read -r apk; do
+            if unzip -p "$apk" | grep -q "com.android.installreferrer"; then
+              echo "Install referrer found in $apk"
+              exit 1
+            fi
+          done < /tmp/canover-release-apks.txt
+          echo "No Install Referrer found in any APK"
+
+      - name: Upload release APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: canover-release-apks
+          path: |
+            **/outputs/apk/**/*.apk
+          if-no-files-found: error
