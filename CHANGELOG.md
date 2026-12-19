@@ -4,6 +4,7 @@
 
 ### Changed
 
+- Added a GitHub Actions workflow (`.github/workflows/canover-android-release.yml`) that builds the Canover and Flex release APKs and fails if any APK still contains the Install Referrer.
 - Canover (normal edition) now includes the floating action button (FAB) with tab switching, reload, tabs tray, and settings.
 - Extra settings now has a "FAB bolt" toggle that swaps the floating action button icon to a minimal lightning bolt.
 - Canover Flex main menu trigger now uses a "+" icon instead of the hamburger icon, so it no longer looks like the FAB.
