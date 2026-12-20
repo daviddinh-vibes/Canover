@@ -123,31 +123,25 @@ jobs:
         working-directory: mobile/android/fenix
         run: |
           ./gradlew :app:writeRuntimeDependenciesFlagshipRelease :app:writeRuntimeDependenciesFlexRelease --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
-          for VARIANT in flagshipRelease flexRelease; do
-            SBOM=$(find "$GITHUB_WORKSPACE" -type f -path "*/app/sbom/${VARIANT}-runtime-dependencies.json" -print -quit)
-            test -n "$SBOM"
-            python3 - "$SBOM" "$VARIANT" <<'PY'
-            import json
-            import sys
-            from pathlib import Path
+          python3 - "$GITHUB_WORKSPACE" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
 
-            sbom = Path(sys.argv[1])
-            variant = sys.argv[2]
-            if not sbom.is_file() or sbom.stat().st_size == 0:
-                raise SystemExit(f"Missing {variant} runtime dependency report: {sbom}")
-
-            components = json.loads(sbom.read_text()).get("components")
-            if not isinstance(components, list):
-                raise SystemExit(f"{variant} runtime dependency report has no components list")
-
-            telemetry = [item for item in components if item.get("group") == "org.mozilla.telemetry"]
-            if telemetry:
-                names = ", ".join(f"{item.get('group')}:{item.get('name')}:{item.get('version')}" for item in telemetry)
-                raise SystemExit(f"Telemetry dependencies found in {variant} runtime classpath: {names}")
-
-            print(f"Verified zero telemetry artifacts among {len(components)} {variant} runtime dependencies")
-            PY
-          done
+          workspace = Path(sys.argv[1])
+          for variant in ("flagshipRelease", "flexRelease"):
+              sbom = next((path for path in workspace.rglob(f"app/sbom/{variant}-runtime-dependencies.json")), None)
+              if sbom is None or sbom.stat().st_size == 0:
+                  raise SystemExit(f"Missing {variant} runtime dependency report")
+              components = json.loads(sbom.read_text()).get("components")
+              if not isinstance(components, list):
+                  raise SystemExit(f"{variant} runtime dependency report has no components list")
+              telemetry = [item for item in components if item.get("group") == "org.mozilla.telemetry"]
+              if telemetry:
+                  names = ", ".join(f"{item['group']}:{item['name']}:{item['version']}" for item in telemetry)
+                  raise SystemExit(f"Telemetry dependencies found in {variant} runtime classpath: {names}")
+              print(f"Verified zero telemetry artifacts among {len(components)} {variant} runtime dependencies")
+          PY
 
   emulator-smoke:
     name: Android Emulator UI Smoke Test (${{ matrix.device.form_factor }})
