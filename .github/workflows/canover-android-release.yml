@@ -44,6 +44,15 @@ jobs:
       - name: Install the app compile SDK
         run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
+      - name: Configure GeckoView
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/mozconfig-ci" <<'EOF'
+          ac_add_options --enable-project=mobile/android
+          ac_add_options --enable-artifact-builds
+          EOF
+          MOZCONFIG="$RUNNER_TEMP/mozconfig-ci" ./mach configure
+
       - name: Build release APKs
         working-directory: mobile/android/fenix
         # -PdisableDebugSigning skips the required Canover release signing check,
