@@ -55,6 +55,11 @@ jobs:
           EOF
           MOZCONFIG="$RUNNER_TEMP/mozconfig-ci" ./mach configure
 
+      - name: Generate GeckoView build files
+        run: |
+          set -euo pipefail
+          MOZCONFIG="$RUNNER_TEMP/mozconfig-ci" ./mach build pre-export export
+
       - name: Build release APKs
         working-directory: mobile/android/fenix
         # -PdisableDebugSigning skips the required Canover release signing check,
