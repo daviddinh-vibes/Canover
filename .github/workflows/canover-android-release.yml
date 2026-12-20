@@ -30,6 +30,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MOZ_OBJDIR: ${{ github.workspace }}/objdir-release
+      # Match the build ID of the GeckoView artifact used by this workflow.
+      MOZ_BUILD_DATE: "20261122080046"
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -59,6 +61,14 @@ jobs:
         run: |
           set -euo pipefail
           MOZCONFIG="$RUNNER_TEMP/mozconfig-ci" ./mach build pre-export export
+
+      - name: Download GeckoView artifact
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/geckoview.tar.gz" \
+            "https://github.com/${{ github.repository }}/releases/download/canover-v1.0.0-beta.1/geckoview-default-omni-162.0.20261122080046-SNAPSHOT.tar.gz"
+          mkdir -p "$MOZ_OBJDIR/gradle/maven"
+          tar -xzf "$RUNNER_TEMP/geckoview.tar.gz" -C "$MOZ_OBJDIR/gradle/maven"
 
       - name: Build release APKs
         working-directory: mobile/android/fenix
