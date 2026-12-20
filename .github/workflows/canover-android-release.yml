@@ -4,6 +4,7 @@
 
 # Note: `.github/workflows/README` reflects upstream Mozilla GitHub policy.
 # This workflow defines local/GitHub CI release APK builds for the independent Canover fork.
+# Run it on pushes to main, pull requests, or manually from the Actions tab.
 name: Canover Android Release Build
 
 on:
