@@ -27,9 +27,13 @@ jobs:
   verify:
     name: Build, Unit Tests & Zero-Telemetry Guard
     runs-on: ubuntu-latest
+    env:
+      MOZ_OBJDIR: ${{ github.workspace }}/objdir-release
+      # Match the build ID of the GeckoView artifact used by this workflow.
+      MOZ_BUILD_DATE: "20261122080046"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK 25
         uses: actions/setup-java@v4
@@ -38,7 +42,10 @@ jobs:
           java-version: "25"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+
+      - name: Install the app compile SDK
+        run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
       - name: Static Zero-Telemetry & Trademark Guard
         run: |
@@ -49,9 +56,31 @@ jobs:
           # 2. Firefox legacy launcher icons must not return in variant res trees
           ! find mobile/android/fenix/app/src -path '*/mipmap-*/ic_launcher*.webp' -o -path '*/mipmap-*/ic_launcher*.png' | grep -q .
 
+      - name: Configure GeckoView
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/mozconfig-ci" <<'EOF'
+          ac_add_options --enable-project=mobile/android
+          ac_add_options --enable-artifact-builds
+          EOF
+          MOZCONFIG="$RUNNER_TEMP/mozconfig-ci" ./mach configure
+
+      - name: Generate GeckoView build files
+        run: |
+          set -euo pipefail
+          MOZCONFIG="$RUNNER_TEMP/mozconfig-ci" ./mach build pre-export export
+
+      - name: Download GeckoView artifact
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/geckoview.tar.gz" \
+            "https://github.com/${{ github.repository }}/releases/download/canover-v1.0.0-beta.1/geckoview-default-omni-162.0.20261122080046-SNAPSHOT.tar.gz"
+          mkdir -p "$MOZ_OBJDIR/gradle/maven"
+          tar -xzf "$RUNNER_TEMP/geckoview.tar.gz" -C "$MOZ_OBJDIR/gradle/maven"
+
       - name: Compile Fenix Flagship & Flex Debug Unit Test Sources
         working-directory: mobile/android/fenix
-        run: ./gradlew :app:compileFlagshipDebugUnitTestKotlin :app:compileFlexDebugUnitTestKotlin --console=plain
+        run: ./gradlew :app:compileFlagshipDebugUnitTestKotlin :app:compileFlexDebugUnitTestKotlin --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
 
       - name: Run Fenix Flagship Core & Canover Unit Tests
         working-directory: mobile/android/fenix
@@ -69,31 +98,31 @@ jobs:
             --tests "org.mozilla.fenix.home.StardustParallaxTest" \
             --tests "org.mozilla.fenix.extension.WebExtensionPromptFeatureTest" \
             --tests "org.mozilla.fenix.flex.FlexEditionIdentityTest" \
-            --console=plain
+            --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
 
       - name: Run Canover Flex Edition Unit & Compose Tests
         working-directory: mobile/android/fenix
-        run: ./gradlew :app:testFlexDebugUnitTest --tests "org.mozilla.fenix.flex.*" --console=plain
+        run: ./gradlew :app:testFlexDebugUnitTest --tests "org.mozilla.fenix.flex.*" --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
 
       - name: Run Add-on Permission Prompt Unit Tests
         working-directory: mobile/android/android-components
         run: |
           ./gradlew :components:feature-addons:testDebugUnitTest \
             --tests "mozilla.components.feature.addons.ui.PermissionsDialogFragmentTest" \
-            --console=plain
+            --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
 
       - name: Run Search Component Unit Tests
         working-directory: mobile/android/android-components
-        run: ./gradlew :components:feature-search:testDebugUnitTest --console=plain
+        run: ./gradlew :components:feature-search:testDebugUnitTest --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
 
       - name: Run Flagship & Flex Release Variant Lint
         working-directory: mobile/android/fenix
-        run: ./gradlew :app:lintVitalReportFlagshipRelease :app:lintVitalReportFlexRelease --console=plain
+        run: ./gradlew :app:lintVitalReportFlagshipRelease :app:lintVitalReportFlexRelease --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
 
       - name: Verify Zero Glean in Flagship & Flex Release Runtime Classpaths
         working-directory: mobile/android/fenix
         run: |
-          ./gradlew :app:writeRuntimeDependenciesFlagshipRelease :app:writeRuntimeDependenciesFlexRelease --console=plain
+          ./gradlew :app:writeRuntimeDependenciesFlagshipRelease :app:writeRuntimeDependenciesFlexRelease --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
           for VARIANT in flagshipRelease flexRelease; do
             SBOM=$(find "$GITHUB_WORKSPACE" -type f -path "*/app/sbom/${VARIANT}-runtime-dependencies.json" -print -quit)
             test -n "$SBOM"
@@ -133,9 +162,13 @@ jobs:
             form_factor: phone
           - profile: pixel_tablet
             form_factor: tablet
+    env:
+      MOZ_OBJDIR: ${{ github.workspace }}/objdir-release
+      # Match the build ID of the GeckoView artifact used by this workflow.
+      MOZ_BUILD_DATE: "20261122080046"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up JDK 25
         uses: actions/setup-java@v4
@@ -144,10 +177,32 @@ jobs:
           java-version: "25"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install the app compile SDK
-        run: sdkmanager "platforms;android-37"
+        run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+
+      - name: Configure GeckoView
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/mozconfig-ci" <<'EOF'
+          ac_add_options --enable-project=mobile/android
+          ac_add_options --enable-artifact-builds
+          EOF
+          MOZCONFIG="$RUNNER_TEMP/mozconfig-ci" ./mach configure
+
+      - name: Generate GeckoView build files
+        run: |
+          set -euo pipefail
+          MOZCONFIG="$RUNNER_TEMP/mozconfig-ci" ./mach build pre-export export
+
+      - name: Download GeckoView artifact
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/geckoview.tar.gz" \
+            "https://github.com/${{ github.repository }}/releases/download/canover-v1.0.0-beta.1/geckoview-default-omni-162.0.20261122080046-SNAPSHOT.tar.gz"
+          mkdir -p "$MOZ_OBJDIR/gradle/maven"
+          tar -xzf "$RUNNER_TEMP/geckoview.tar.gz" -C "$MOZ_OBJDIR/gradle/maven"
 
       - name: Enable KVM
         run: |
@@ -164,4 +219,4 @@ jobs:
           profile: ${{ matrix.device.profile }}
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: cd mobile/android/fenix && ./gradlew :app:connectedFlagshipDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=org.mozilla.fenix.tabstray.ui.tabitems.TabGridTabItemTest --console=plain
+          script: cd mobile/android/fenix && ./gradlew :app:connectedFlagshipDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=org.mozilla.fenix.tabstray.ui.tabitems.TabGridTabItemTest --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
