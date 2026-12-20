@@ -42,7 +42,7 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install the app compile SDK
-        run: sdkmanager "platforms;android-37"
+        run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
       - name: Build release APKs
         working-directory: mobile/android/fenix
