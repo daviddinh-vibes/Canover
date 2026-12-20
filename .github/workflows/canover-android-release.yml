@@ -26,8 +26,16 @@ concurrency:
 
 jobs:
   release-apks:
-    name: Build Release APKs (Flagship & Flex)
+    name: Build ${{ matrix.edition }} release APK
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - edition: Flagship
+            task: ":app:assembleFlagshipRelease"
+          - edition: Flex
+            task: ":app:assembleFlexRelease"
     env:
       MOZ_OBJDIR: ${{ github.workspace }}/objdir-release
       # Match the build ID of the GeckoView artifact used by this workflow.
@@ -70,13 +78,15 @@ jobs:
           mkdir -p "$MOZ_OBJDIR/gradle/maven"
           tar -xzf "$RUNNER_TEMP/geckoview.tar.gz" -C "$MOZ_OBJDIR/gradle/maven"
 
-      - name: Build release APKs
+      - name: Build release APK
         working-directory: mobile/android/fenix
         # -PdisableDebugSigning skips the required Canover release signing check,
-        # so the APKs can be built without the release keystore in CI.
-        run: ./gradlew :app:assembleFlagshipRelease :app:assembleFlexRelease -PdisableDebugSigning --console=plain
+        # so the APK can be built without the release keystore in CI.
+        # The Gradle heap is capped below the repository default so that R8 fits
+        # in a standard GitHub-hosted runner.
+        run: ./gradlew ${{ matrix.task }} -PdisableDebugSigning --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
 
-      - name: Collect release APKs
+      - name: Collect release APK
         run: |
           set -euo pipefail
           APKS=$(find "$GITHUB_WORKSPACE" -type f -name "*.apk" -not -path "*/.git/*")
@@ -84,7 +94,7 @@ jobs:
           echo "$APKS"
           printf '%s\n' "$APKS" > /tmp/canover-release-apks.txt
 
-      - name: Verify no Install Referrer in release APKs
+      - name: Verify no Install Referrer in release APK
         run: |
           set -euo pipefail
           while IFS= read -r apk; do
@@ -95,10 +105,10 @@ jobs:
           done < /tmp/canover-release-apks.txt
           echo "No Install Referrer found in any APK"
 
-      - name: Upload release APKs
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: canover-release-apks
+          name: canover-${{ matrix.edition }}-release-apks
           path: |
             **/outputs/apk/**/*.apk
           if-no-files-found: error
