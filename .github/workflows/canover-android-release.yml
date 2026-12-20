@@ -28,6 +28,8 @@ jobs:
   release-apks:
     name: Build Release APKs (Flagship & Flex)
     runs-on: ubuntu-latest
+    env:
+      MOZ_OBJDIR: ${{ github.workspace }}/objdir-release
     steps:
       - name: Checkout
         uses: actions/checkout@v7
