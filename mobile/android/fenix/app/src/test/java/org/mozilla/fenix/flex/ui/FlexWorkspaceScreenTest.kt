@@ -45,6 +45,7 @@ import org.mozilla.fenix.flex.devtools.FlexElementDetails
 import org.mozilla.fenix.flex.devtools.FlexStorageSnapshot
 import org.mozilla.fenix.flex.theme.FlexKustomTheme
 import org.mozilla.fenix.flex.theme.FlexKustomThemesDialog
+import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
 class FlexWorkspaceScreenTest {
@@ -53,6 +54,7 @@ class FlexWorkspaceScreenTest {
     val composeRule = createComposeRule()
 
     @Test
+    @Config(qualifiers = "sw800dp")
     fun `auto-hide address bar starts hidden, expands on chevron tap, and auto-hides on Go`() {
         var expanded by mutableStateOf(false)
         var submittedUrl = ""

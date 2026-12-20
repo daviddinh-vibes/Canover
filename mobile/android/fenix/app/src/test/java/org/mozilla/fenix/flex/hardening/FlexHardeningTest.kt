@@ -35,6 +35,7 @@ import org.mozilla.fenix.flex.ui.FlexSidebarCallbacks
 import org.mozilla.fenix.flex.ui.FlexTabUiItem
 import org.mozilla.fenix.flex.ui.FlexWorkspaceError
 import org.mozilla.fenix.flex.ui.FlexWorkspaceScreen
+import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
 class FlexHardeningTest {
@@ -90,6 +91,7 @@ class FlexHardeningTest {
     }
 
     @Test
+    @Config(qualifiers = "sw800dp")
     fun `workspace shell renders cleanly under RTL, Right sidebar, and 200 percent font scale`() {
         composeRule.setContent {
             CompositionLocalProvider(
