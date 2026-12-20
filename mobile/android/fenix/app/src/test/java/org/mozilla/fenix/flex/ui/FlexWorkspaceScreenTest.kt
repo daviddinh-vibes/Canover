@@ -145,7 +145,7 @@ class FlexWorkspaceScreenTest {
                     workspaces = emptyList(),
                     onSearchOrNavigate = {},
                     onOpenWorkspace = {},
-                    onCreateWorkspace = { name, _ -> createdName = name },
+                    onCreateWorkspace = { name, _, _ -> createdName = name },
                 )
             }
         }

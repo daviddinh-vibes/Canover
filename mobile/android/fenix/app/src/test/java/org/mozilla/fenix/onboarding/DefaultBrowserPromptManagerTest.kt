@@ -130,6 +130,10 @@ class DefaultBrowserPromptManagerTest {
             override val isDefaultBrowserPromptSupported: Boolean = isDefaultBrowserPromptSupported
             override var promptToSetAsDefaultBrowserDisplayedInOnboarding =
                 promptToSetAsDefaultBrowserDisplayedInOnboarding
+            override var coldStartsBetweenSetAsDefaultPrompts: Int = 0
+            override fun recordSetAsDefaultPromptShownTime() {
+                coldStartsBetweenSetAsDefaultPrompts = 0
+            }
         }
 
     private fun enableDefaultBrowserPromptFeature() {

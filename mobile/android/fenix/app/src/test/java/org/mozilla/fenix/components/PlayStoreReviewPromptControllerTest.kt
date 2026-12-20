@@ -39,21 +39,21 @@ class PlayStoreReviewPromptControllerTest {
     }
 
     @Test
-    fun `WHEN review info contains isNoOp=false THEN prompt was displayed`() {
-        val displayState = ReviewPromptAttemptResult.from(createReviewInfoString("isNoOp=false"))
+    fun `WHEN review result is 1 THEN prompt was displayed`() {
+        val displayState = ReviewPromptAttemptResult.from("1")
         assertEquals(Displayed, displayState)
     }
 
     @Test
-    fun `WHEN review info contains isNoOp=true THEN prompt was not displayed`() {
-        val displayState = ReviewPromptAttemptResult.from(createReviewInfoString("isNoOp=true"))
+    fun `WHEN review result is 0 THEN prompt was not displayed`() {
+        val displayState = ReviewPromptAttemptResult.from("0")
         assertEquals(NotDisplayed, displayState)
     }
 
     @Test
-    fun `WHEN review info does not contain isNoOp THEN prompt display state is unknown`() {
-        val displayState = ReviewPromptAttemptResult.from(createReviewInfoString())
-        assertEquals(Unknown, displayState)
+    fun `WHEN review result is unknown THEN prompt display state is unknown`() {
+        val displayState = ReviewPromptAttemptResult.from("unexpected")
+        assertEquals(Unknown("unexpected"), displayState)
     }
 
     @Test
@@ -72,7 +72,4 @@ class PlayStoreReviewPromptControllerTest {
         assertFalse(quotaHit)
     }
 
-    private fun createReviewInfoString(optionalArg: String? = ""): String {
-        return "ReviewInfo{pendingIntent=PendingIntent{5b613b1: android.os.BinderProxy@46c8096}, $optionalArg}"
-    }
 }
