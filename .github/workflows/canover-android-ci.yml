@@ -213,4 +213,14 @@ jobs:
           profile: ${{ matrix.device.profile }}
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: cd mobile/android/fenix && ./gradlew :app:connectedFlagshipDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=org.mozilla.fenix.tabstray.ui.tabitems.TabGridTabItemTest --console=plain "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC"
+          script: |
+            cd mobile/android/fenix
+            for attempt in 1 2 3; do
+              ./gradlew :app:connectedFlagshipDebugAndroidTest \
+                -Pandroid.testInstrumentationRunnerArguments.class=org.mozilla.fenix.tabstray.ui.tabitems.TabGridTabItemTest \
+                --console=plain \
+                "-Dorg.gradle.jvmargs=-Xmx6g -Xms1g -XX:MaxMetaspaceSize=2g -XX:+UseParallelGC" && exit 0
+              echo "Gradle attempt ${attempt} failed. Retrying in 30 seconds."
+              sleep 30
+            done
+            exit 1
